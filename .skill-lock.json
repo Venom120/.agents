@@ -1460,6 +1460,26 @@
       "skillFolderHash": "48b1d39f317db181b75c8c4dafba6b78bb8f17a4",
       "installedAt": "2026-11-27T17:07:12.469Z",
       "updatedAt": "2026-11-27T17:07:12.469Z"
+    },
+    "dimensional-drawing": {
+      "source": "enesozturk/dimensional-drawing",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/enesozturk/dimensional-drawing.git",
+      "commit": "5c457437c8c83524308aad3b7443e81adcc13153",
+      "skillPath": "skills/dimensional-drawing/SKILL.md",
+      "skillFolderHash": "35ea1d610551df8202e2b0c9b66824ffd2ca2a8a",
+      "installedAt": "2026-11-28T15:35:25.576Z",
+      "updatedAt": "2026-11-28T15:35:25.576Z"
+    },
+    "dimensional-drawing-motion": {
+      "source": "enesozturk/dimensional-drawing",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/enesozturk/dimensional-drawing.git",
+      "commit": "5c457437c8c83524308aad3b7443e81adcc13153",
+      "skillPath": "skills/dimensional-drawing-motion/SKILL.md",
+      "skillFolderHash": "6829bcc45cf83edf2bce5aa341d19d97b55251c8",
+      "installedAt": "2026-11-28T15:35:25.581Z",
+      "updatedAt": "2026-11-28T15:35:25.581Z"
     }
   },
   "dismissed": {

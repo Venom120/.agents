@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (265)
+## Skills (269)
 
 - [ ] `adding-guardrails` — `skills\adding-guardrails`
 - [ ] `agent-health-timeout` — `skills\agent-health-timeout`
@@ -69,6 +69,8 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `design-taste-frontend` — `skills\design-taste-frontend`
 - [ ] `design-taste-frontend-v1` — `skills\design-taste-frontend-v1`
 - [ ] `dialogue-systems` — `skills\dialogue-systems`
+- [ ] `dimensional-drawing` — `skills\dimensional-drawing`
+- [ ] `dimensional-drawing-motion` — `skills\dimensional-drawing-motion`
 - [ ] `document-loaders` — `skills\document-loaders`
 - [ ] `document-reranking` — `skills\document-reranking`
 - [ ] `documentation-and-adrs` — `skills\documentation-and-adrs`
@@ -243,6 +245,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `token-usage-budget` — `skills\token-usage-budget`
 - [ ] `tool-function-calling` — `skills\tool-function-calling`
 - [ ] `tower-defense` — `skills\tower-defense`
+- [ ] `train-skill` — `skills\train-skill`
 - [ ] `triage` — `skills\triage`
 - [ ] `unity-animation` — `skills\unity-animation`
 - [ ] `unity-build-pipeline` — `skills\unity-build-pipeline`
@@ -251,6 +254,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `unity-input-system` — `skills\unity-input-system`
 - [ ] `unity-navmesh` — `skills\unity-navmesh`
 - [ ] `unity-physics` — `skills\unity-physics`
+- [ ] `unslop` — `skills\unslop`
 - [ ] `using-agent-skills` — `skills\using-agent-skills`
 - [ ] `vector-store-integration` — `skills\vector-store-integration`
 - [ ] `vercel-cli-with-tokens` — `skills\vercel-cli-with-tokens`

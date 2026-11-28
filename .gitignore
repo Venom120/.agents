@@ -9,6 +9,8 @@ reports/
 node_modules/
 skills/*/node_modules/
 skills/*/.git/
+# Personal skill examples never reach the public branch
+skills/*/examples/private/
 # Generated canonical copies extracted from nested skill submodules by sync.py
 skills/agent-reach-skill/
 skills/karpathy-guidelines/
