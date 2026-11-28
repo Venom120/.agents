@@ -19,9 +19,8 @@ skills/karpathy-guidelines/
 .env
 .env.local
 .env.*.local
-.claude-flow/data/
-.claude-flow/logs/
-.claude-flow/sessions/
+.claude-flow/
+.claude/helpers/
 .swarm
 .serena
 apps/AI-Video-Factory/
