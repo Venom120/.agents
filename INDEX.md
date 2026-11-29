@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (271)
+## Skills (278)
 
 - [ ] `adding-guardrails` — `skills\adding-guardrails`
 - [ ] `agent-health-timeout` — `skills\agent-health-timeout`
@@ -31,8 +31,10 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `async-agent-background` — `skills\async-agent-background`
 - [ ] `audio-design` — `skills\audio-design`
 - [ ] `awwwards` — `skills\awwwards`
+- [ ] `banner-design` — `skills\banner-design`
 - [ ] `be-ambitious` — `skills\be-ambitious`
 - [ ] `bevy-ecs` — `skills\bevy-ecs`
+- [ ] `brand` — `skills\brand`
 - [ ] `brandkit` — `skills\brandkit`
 - [ ] `browser-testing-with-devtools` — `skills\browser-testing-with-devtools`
 - [ ] `building-agents` — `skills\building-agents`
@@ -66,6 +68,8 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `defold-core` — `skills\defold-core`
 - [ ] `deploy-to-vercel` — `skills\deploy-to-vercel`
 - [ ] `deprecation-and-migration` — `skills\deprecation-and-migration`
+- [ ] `design` — `skills\design`
+- [ ] `design-system` — `skills\design-system`
 - [ ] `design-taste-frontend` — `skills\design-taste-frontend`
 - [ ] `design-taste-frontend-v1` — `skills\design-taste-frontend-v1`
 - [ ] `dialogue-systems` — `skills\dialogue-systems`
@@ -226,6 +230,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `shader-programming` — `skills\shader-programming`
 - [ ] `shipping-and-launch` — `skills\shipping-and-launch`
 - [ ] `skill-cleanup` — `skills\skill-cleanup`
+- [ ] `slides` — `skills\slides`
 - [ ] `source-driven-development` — `skills\source-driven-development`
 - [ ] `spec-driven-development` — `skills\spec-driven-development`
 - [ ] `sqlmodel` — `skills\sqlmodel`
@@ -248,6 +253,8 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `tower-defense` — `skills\tower-defense`
 - [ ] `train-skill` — `skills\train-skill`
 - [ ] `triage` — `skills\triage`
+- [ ] `ui-styling` — `skills\ui-styling`
+- [ ] `ui-ux-pro-max` — `skills\ui-ux-pro-max`
 - [ ] `unity-animation` — `skills\unity-animation`
 - [ ] `unity-build-pipeline` — `skills\unity-build-pipeline`
 - [ ] `unity-build-size` — `skills\unity-build-size`
