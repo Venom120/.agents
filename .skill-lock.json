@@ -1490,6 +1490,16 @@
       "skillFolderHash": "971a4557746b7fbdefadc11023a83549ca7b7609",
       "installedAt": "2026-11-29T15:12:21.279Z",
       "updatedAt": "2026-11-29T15:12:21.279Z"
+    },
+    "liquid-glass": {
+      "source": "bilalgursen/liquid-glass",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/bilalgursen/liquid-glass.git",
+      "commit": "96b14d1532fd20517763b7aa1479091a5e4803d4",
+      "skillPath": "skills/liquid-glass/SKILL.md",
+      "skillFolderHash": "0bc829a3b081272861ba4ae8b96d721ca66b4872e7ef8579c5bbac4f44bef7ce",
+      "installedAt": "2026-11-29T15:36:28.657Z",
+      "updatedAt": "2026-11-29T15:36:28.657Z"
     }
   },
   "dismissed": {

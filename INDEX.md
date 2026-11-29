@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (269)
+## Skills (271)
 
 - [ ] `adding-guardrails` — `skills\adding-guardrails`
 - [ ] `agent-health-timeout` — `skills\agent-health-timeout`
@@ -152,6 +152,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `li-profile` — `skills\li-profile`
 - [ ] `li-reply` — `skills\li-reply`
 - [ ] `li-repurpose` — `skills\li-repurpose`
+- [ ] `liquid-glass` — `skills\liquid-glass`
 - [ ] `llm-council` — `skills\llm-council`
 - [ ] `llm-provider-connection` — `skills\llm-provider-connection`
 - [ ] `llm-rate-limiting` — `skills\llm-rate-limiting`
@@ -264,6 +265,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `vercel-react-native-skills` — `skills\vercel-react-native-skills`
 - [ ] `vercel-react-view-transitions` — `skills\vercel-react-view-transitions`
 - [ ] `visual-novel` — `skills\visual-novel`
+- [ ] `watch` — `skills\watch`
 - [ ] `wayfinder` — `skills\wayfinder`
 - [ ] `web-design-guidelines` — `skills\web-design-guidelines`
 - [ ] `web-search-tool` — `skills\web-search-tool`
