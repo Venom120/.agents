@@ -1385,11 +1385,11 @@
       "source": "nexu-io/openmotion",
       "sourceType": "github",
       "sourceUrl": "https://github.com/nexu-io/openmotion.git",
-      "commit": "dcd36bb43ead472e16a010295892bd94778c43dd",
+      "commit": "05a28737dc8e12da3909219b81eda812c99a112e",
       "skillPath": "skills/openmotion/SKILL.md",
-      "skillFolderHash": "31310cf0560c84268b66f758ff8fbc1f9683b909",
+      "skillFolderHash": "7c5457ad509a33a49f8342d8b9c69afc5849b23e",
       "installedAt": "2026-11-26T14:16:27.009Z",
-      "updatedAt": "2026-11-26T14:16:27.009Z"
+      "updatedAt": "2026-11-28T18:37:17.226Z"
     },
     "earshot": {
       "source": "Leonxlnx/earshot",
