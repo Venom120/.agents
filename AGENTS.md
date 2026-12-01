@@ -32,6 +32,8 @@ equivalents, keep the discipline.
 6. **Verify** — run the project's real checks (§7); fix root causes, not symptoms (grep every caller of what you change).
 7. **Review & report** — review the diff; then summarise (what / verified / risks); ask about docs.
 
+**Task routing — Spec Kit vs EGM:** before any implementation work, size the change. Small/medium tasks with limited blast radius → suggest Spec Kit: in the target project run `specify init <project> --integration opencode` once, then `/speckit-constitution`, `/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-converge` (one at a time, reviewing each). Complex work with a large blast radius → EGM only (`/egm-*` skills, §3); do not substitute Spec Kit for it. This does not replace §2 approval gates or §3 `PLAN.md`/`TODO.md`.
+
 **Subagents:** may write tests but **never run suites** — only the parent runs them. Put `ONLY YOU (the parent) WILL RUN THE TESTS` in every subagent prompt that touches tests, and repeat the relevant rules in the prompt (they do not inherit this file).
 
 ## 3. Planning documents (`PLAN.md` + `TODO.md`)

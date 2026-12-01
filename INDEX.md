@@ -13,9 +13,10 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (278)
+## Skills (298)
 
 - [ ] `adding-guardrails` — `skills\adding-guardrails`
+- [ ] `afk` — `skills\afk`
 - [ ] `agent-health-timeout` — `skills\agent-health-timeout`
 - [ ] `agent-permission-scoping` — `skills\agent-permission-scoping`
 - [ ] `agent-reach-skill` — `skills\agent-reach-skill`
@@ -33,10 +34,22 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `awwwards` — `skills\awwwards`
 - [ ] `banner-design` — `skills\banner-design`
 - [ ] `be-ambitious` — `skills\be-ambitious`
+- [ ] `better-accessibility` — `skills\better-accessibility`
+- [ ] `better-colors` — `skills\better-colors`
+- [ ] `better-interface` — `skills\better-interface`
+- [ ] `better-layout` — `skills\better-layout`
+- [ ] `better-motion` — `skills\better-motion`
+- [ ] `better-typography` — `skills\better-typography`
+- [ ] `better-ui` — `skills\better-ui`
+- [ ] `better-writing` — `skills\better-writing`
 - [ ] `bevy-ecs` — `skills\bevy-ecs`
+- [ ] `brag` — `skills\brag`
+- [ ] `brag-slim` — `skills\brag-slim`
 - [ ] `brand` — `skills\brand`
 - [ ] `brandkit` — `skills\brandkit`
+- [ ] `break` — `skills\break`
 - [ ] `browser-testing-with-devtools` — `skills\browser-testing-with-devtools`
+- [ ] `build-design` — `skills\build-design`
 - [ ] `building-agents` — `skills\building-agents`
 - [ ] `building-teams` — `skills\building-teams`
 - [ ] `building-tools` — `skills\building-tools`
@@ -90,6 +103,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `egm-review-loop` — `skills\egm-review-loop`
 - [ ] `email-notification-tool` — `skills\email-notification-tool`
 - [ ] `embedding-model-ingestion` — `skills\embedding-model-ingestion`
+- [ ] `explain-interface` — `skills\explain-interface`
 - [ ] `fallback-model-chain` — `skills\fallback-model-chain`
 - [ ] `fastapi` — `skills\fastapi`
 - [ ] `fastapi-templates` — `skills\fastapi-templates`
@@ -128,6 +142,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `hr-round` — `skills\hr-round`
 - [ ] `human-in-the-loop` — `skills\human-in-the-loop`
 - [ ] `hybrid-search` — `skills\hybrid-search`
+- [ ] `i-have-adhd` — `skills\i-have-adhd`
 - [ ] `idea-refine` — `skills\idea-refine`
 - [ ] `image-to-code` — `skills\image-to-code`
 - [ ] `imagegen-frontend-mobile` — `skills\imagegen-frontend-mobile`
@@ -141,6 +156,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `input-systems` — `skills\input-systems`
 - [ ] `inspecting-streams` — `skills\inspecting-streams`
 - [ ] `integrating-with-lauren` — `skills\integrating-with-lauren`
+- [ ] `interface-review` — `skills\interface-review`
 - [ ] `jd-match` — `skills\jd-match`
 - [ ] `json-schema-enforcement` — `skills\json-schema-enforcement`
 - [ ] `karpathy-guidelines` — `skills\karpathy-guidelines`
@@ -234,6 +250,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `source-driven-development` — `skills\source-driven-development`
 - [ ] `spec-driven-development` — `skills\spec-driven-development`
 - [ ] `sqlmodel` — `skills\sqlmodel`
+- [ ] `state-machine` — `skills\state-machine`
 - [ ] `stitch-design-taste` — `skills\stitch-design-taste`
 - [ ] `stop-slop` — `skills\stop-slop`
 - [ ] `streaming-response-handler` — `skills\streaming-response-handler`
@@ -263,7 +280,9 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `unity-navmesh` — `skills\unity-navmesh`
 - [ ] `unity-physics` — `skills\unity-physics`
 - [ ] `unslop` — `skills\unslop`
+- [ ] `upskill` — `skills\upskill`
 - [ ] `using-agent-skills` — `skills\using-agent-skills`
+- [ ] `variant` — `skills\variant`
 - [ ] `vector-store-integration` — `skills\vector-store-integration`
 - [ ] `vercel-cli-with-tokens` — `skills\vercel-cli-with-tokens`
 - [ ] `vercel-composition-patterns` — `skills\vercel-composition-patterns`
@@ -273,6 +292,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `vercel-react-view-transitions` — `skills\vercel-react-view-transitions`
 - [ ] `visual-novel` — `skills\visual-novel`
 - [ ] `watch` — `skills\watch`
+- [ ] `watch-editor` — `skills\watch-editor`
 - [ ] `wayfinder` — `skills\wayfinder`
 - [ ] `web-design-guidelines` — `skills\web-design-guidelines`
 - [ ] `web-search-tool` — `skills\web-search-tool`
