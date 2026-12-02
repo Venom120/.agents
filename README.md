@@ -13,6 +13,41 @@ Place the repository at `~/.agents` so supported harnesses can discover the
 shared skills. Use the linking scripts and the harness-specific instructions
 under [AGENTS.md](AGENTS.md) when enabling skills.
 
+### Enable Git hooks on each laptop
+
+The repository hooks live in `.githooks`, but Git does not activate them
+automatically. Hook configuration is local to each clone, so repeat this setup
+after cloning on every laptop. From the repository root, run the one-time setup
+command in [SETUP.md](SETUP.md). This enables the post-pull harness sync hooks
+and the pre-push guard that blocks publishing the private `local` branch:
+
+PowerShell on Windows:
+
+```powershell
+python scripts/postpull.py --install
+git config --show-origin --get core.hooksPath
+```
+
+Git for Windows supplies the shell needed by these hooks; no `chmod` command is
+needed from PowerShell or Command Prompt. The setup command configures
+`core.hooksPath` as `.githooks` and also performs the initial branch, submodule,
+and harness-sync setup described in `SETUP.md`.
+
+On macOS or Linux, use the same setup command with `python3`. The hook files are
+tracked with their executable bit, so a normal Git clone does not need `chmod`.
+If permissions were lost when copying the checkout or extracting an archive,
+run this from the repository root before setup:
+
+```sh
+chmod +x .githooks/post-merge .githooks/post-rewrite .githooks/pre-push
+python3 scripts/postpull.py --install
+git config --show-origin --get core.hooksPath
+```
+
+To enable only the hooks in an existing clone without rerunning the full
+one-time setup, run `git config --local core.hooksPath .githooks` from the
+repository root. The verification command should print `.githooks`.
+
 ### Link a manually added skill on Windows
 
 After adding a skill directory under `C:\Users\<username>\.agents\skills`,
