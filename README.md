@@ -18,8 +18,9 @@ under [AGENTS.md](AGENTS.md) when enabling skills.
 The repository hooks live in `.githooks`, but Git does not activate them
 automatically. Hook configuration is local to each clone, so repeat this setup
 after cloning on every laptop. From the repository root, run the one-time setup
-command in [SETUP.md](SETUP.md). This enables the post-pull harness sync hooks
-and the pre-push guard that blocks publishing the private `local` branch:
+command in [SETUP.md](SETUP.md). This enables the post-pull harness sync hooks,
+blocks direct commits to public `main`, and blocks publishing the private
+`local` branch:
 
 PowerShell on Windows:
 
@@ -39,7 +40,7 @@ If permissions were lost when copying the checkout or extracting an archive,
 run this from the repository root before setup:
 
 ```sh
-chmod +x .githooks/post-merge .githooks/post-rewrite .githooks/pre-push
+chmod +x .githooks/post-merge .githooks/post-rewrite .githooks/pre-commit .githooks/pre-push
 python3 scripts/postpull.py --install
 git config --show-origin --get core.hooksPath
 ```
@@ -149,11 +150,17 @@ repository.
 ## Branch workflow
 
 - `local` is the private working branch used by local harnesses. It is not
-  pushed to `origin`.
+  pushed to `origin` and intentionally has no upstream. Run
+  `python scripts/postpull.py` from `local` to fetch the latest `main` and merge
+  it into the private branch.
 - `main` is the sanitized public branch. Changes are copied to it explicitly,
   never merged from `local`, and only `main` is pushed.
 - Keep the working tree on `local` when running harnesses that need local
   manifests or other ignored files.
+- The pre-commit hook blocks direct commits on `main` while allowing CP
+  cherry-picks. The pre-push hook rejects pushes from `local`; VS Code's Sync or
+  Publish action cannot publish the private branch, though the UI action itself
+  may remain visible.
 
 The `cp` flow is: work and commit on `local` → copy the approved commit to
 `main` with cherry-pick → push only `main` → switch back to `local` immediately.

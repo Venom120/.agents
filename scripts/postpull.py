@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""After `git pull`: keep `main` and the private `local` branch in step, then re-sync links.
+"""Sync the private `local` branch from `main`, then re-sync harness links.
 
 Run by the tracked hooks in .githooks (post-merge, post-rewrite) once installed:
 
     python scripts/postpull.py --install      # one time per clone: enable the hooks, run once
+    python scripts/postpull.py                # manually refresh local from origin/main
 
 Steps: stash uncommitted work -> update `main` -> merge `main` into `local` (created
 from `main` on a fresh clone) -> init submodules -> scripts/sync.py --apply -> restore
@@ -43,15 +44,22 @@ def install() -> None:
     say("hooks enabled (core.hooksPath=.githooks)")
 
 
-def prepare_local() -> None:
-    """Create `local` from `main` on a fresh clone; make `git pull` on it follow origin/main."""
+def prepare_local() -> bool:
+    """Create `local` from `main` if needed and ensure it has no upstream."""
     if not has_ref("refs/heads/local"):
         base = "refs/heads/main" if has_ref("refs/heads/main") else "refs/remotes/origin/main"
         if has_ref(base):
             git("branch", "local", base)
             say("created private branch local from main")
-    if has_ref("refs/heads/local") and has_ref("refs/remotes/origin/main"):
-        git("branch", "--set-upstream-to=origin/main", "local")
+    if has_ref("refs/heads/local"):
+        upstream = git("rev-parse", "--abbrev-ref", "local@{upstream}")
+        if upstream.returncode == 0:
+            removed = git("branch", "--unset-upstream", "local")
+            if removed.returncode != 0:
+                say(f"could not remove upstream from private branch local: {removed.stderr.strip()}")
+                return False
+            say("removed upstream tracking from private branch local")
+    return True
 
 
 def run(skip_submodules: bool, skip_sync: bool) -> int:
@@ -75,10 +83,11 @@ def run(skip_submodules: bool, skip_sync: bool) -> int:
 
     code = 0
     try:
-        prepare_local()
-        if branch != "main" and has_ref("refs/remotes/origin/main"):
+        if not prepare_local():
+            code = 1
+        if code == 0 and branch != "main" and has_ref("refs/remotes/origin/main"):
             git("fetch", "origin", "main:main")  # fast-forward only; fails quietly if main diverged
-        if has_ref("refs/heads/local"):
+        if code == 0 and has_ref("refs/heads/local"):
             if out("symbolic-ref", "--short", "-q", "HEAD") != "local":
                 moved = git("checkout", "local")
                 if moved.returncode != 0:

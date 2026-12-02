@@ -1,0 +1,7 @@
+#!/bin/sh
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+
+if [ "$branch" = "main" ] && ! git rev-parse -q --verify CHERRY_PICK_HEAD >/dev/null 2>&1; then
+  echo "pre-commit: direct commits to public main are blocked; commit on local and use the CP flow" >&2
+  exit 1
+fi

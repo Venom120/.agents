@@ -131,7 +131,7 @@ there, copy the approved commit to `main` with cherry-pick, push only `main`,
 then switch back to `local`. Never publish `local` or leave the checkout on
 `main` after pushing.
 - **Never** `commit`, `push`, `tag`, publish a release or bump a version unless explicitly asked in the current conversation; approval does not carry over. When asked to commit, stage everything that belongs to the change (including the user's own edits and deletions) and use a message that explains why.
-- **No scratch files in commits** (run logs, `*.out`, `*.tmp`, `*.bak`, test/validate logs, caches). A pre-commit hook enforces it.
+- **No scratch files in commits** (run logs, `*.out`, `*.tmp`, `*.bak`, test/validate logs, caches); check the staged diff before committing.
 - **Confirmation-gated:** deploys, restores, schema/data migrations, any delete, `drop_all`/`TRUNCATE`/`DROP`, force-push, volume wipes, secret/env edits, production or server access. Recommended hooks: (a) a shell hook that asks before destructive commands (`git reset --hard`, `git clean`, force-push, `docker … prune`, `down -v`, `TRUNCATE`, `DROP TABLE`, `DELETE FROM`, restore commands); (b) a hook that blocks `git commit`/`push` while temp files are present.
 - If the container daemon is down, stop and ask. Use `127.0.0.1` rather than `localhost` on Windows. Never mutate a production stack from a dev session.
 
@@ -160,10 +160,13 @@ put a symlink or junction inside the canonical `.agents/skills` or `.agents/mods
 directories; import external sources as real directories first.
 
 For a laptop installation or post-pull synchronization, the agent must read
-`SETUP.md`. A fresh clone runs `python scripts/postpull.py --install` once; after
-that the tracked hooks (`post-merge`, `post-rewrite`, `pre-push`) make every
-`git pull` stash uncommitted work, merge `main` into `local`, run
-`scripts/sync.py --apply` and restore the stash. When the output contains
+`SETUP.md`. A fresh clone runs `python scripts/postpull.py --install` once; the
+tracked hooks (`post-merge`, `post-rewrite`, `pre-commit`, `pre-push`) keep
+`local` untracked, block direct commits on `main`, prevent publishing `local`,
+and run the sync pipeline after pulls on `main`. To update `local`, run
+`python scripts/postpull.py`; it stashes uncommitted work, merges the latest
+`main` into `local`, runs `scripts/sync.py --apply` and restores the stash.
+When the output contains
 `CHOICE_REQUIRED: harnesses`, the user has not chosen harnesses yet: ask once
 (multi-select over the detected list, flag `"verified": false` ones), then run
 `scripts/sync.py --harness <answers> --apply`. The script saves the answer in

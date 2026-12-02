@@ -18,17 +18,30 @@ python scripts/postpull.py --install
 ```
 
 It enables the tracked hooks in `.githooks`, creates the private `local` branch
-from `main` (following `origin/main`), initializes submodules, and runs
-`scripts/sync.py --apply`. From then on every `git pull`, on `main` or `local`:
+from `main` without an upstream, initializes submodules, and runs
+`scripts/sync.py --apply`. The private branch intentionally does not track
+`origin/main`, so it has no default pull target or ahead/behind counts. VS Code
+may still show a Publish action; the pre-push hook rejects any attempt to push
+the private branch.
+
+On `main`, `git pull` runs the post-pull sync hooks. To update the private
+working branch while on `local`, run `python scripts/postpull.py`; it fetches
+the latest public `main`, merges it into `local`, and refreshes the harness
+links. The sync flow:
 
 1. stashes uncommitted work (untracked files included);
-2. fast-forwards `main` and merges it into `local`; a conflicting merge is
+2. fast-forwards local `main` from `origin/main` when needed and merges it into
+   `local`; a conflicting merge is
    aborted and reported, never left half done;
 3. runs `scripts/sync.py --apply` with the harness choices saved for this clone;
 4. restores the stash and leaves the checkout on `local`.
 
-`pre-push` refuses to publish `local`. To skip the submodule download on every
-pull: `git config agents.submodules false`.
+The pre-commit hook blocks direct commits on public `main` but allows CP
+cherry-picks. The pre-push hook refuses pushes from `local` or pushes targeting
+the remote `local` branch. On an existing clone, rerun
+`python scripts/postpull.py --install` to enable the hooks and remove any
+existing upstream from `local`. To skip the submodule download:
+`git config agents.submodules false`.
 
 ## Pipeline
 
