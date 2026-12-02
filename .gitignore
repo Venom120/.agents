@@ -25,3 +25,5 @@ skills/karpathy-guidelines/
 .serena
 temp.txt
 reports
+.coverage
+coverage-*.json
