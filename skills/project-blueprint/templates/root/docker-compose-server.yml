@@ -1,0 +1,30 @@
+# SERVER compose (repo root). No bind mounts, no reload, no host ports except the gateway.
+# RULE: env values come from env_file (Backend/.env.server etc.). Only a container name used as a host
+# may appear under `environment:`; no IP address, no full URL, no password or key.
+# Frontend build args are `${VAR}` references, resolved with:
+#   docker compose -f docker-compose-server.yml --env-file Frontend/.env.server build frontend
+# The database is managed outside this file; its host lives only in Backend/.env.server.
+services:
+  backend:
+    build: ./Backend                    # same Dockerfile as local; default CMD = server start
+    env_file: [./Backend/.env.server]
+    restart: unless-stopped
+    expose: ["5000"]
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: server.Dockerfile     # builds the bundle, then serves it
+      args:
+        VITE_BACKEND_URL: ${VITE_BACKEND_URL}
+        VITE_USE_MOCK_DATA: ${VITE_USE_MOCK_DATA}
+    env_file: [./Frontend/.env.server]
+    restart: unless-stopped
+    expose: ["3000"]
+    depends_on: [backend]
+
+  nginx:
+    build: ./nginx
+    restart: unless-stopped
+    ports: ["80:8080"]
+    depends_on: [backend, frontend]

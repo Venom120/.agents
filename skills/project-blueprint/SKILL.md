@@ -5,7 +5,13 @@ description: Audit any codebase against the reusable "blueprint" folder structur
 
 # project-blueprint
 
-Stack-agnostic. The `templates/` are reference implementations (TypeScript/React/Docker shown); translate to the project's stack, keep the rule behind each file. Rules live in `reference/rules.md`; read it first.
+## Stack rule (never force a stack)
+This skill works for any project. **Always follow the project's own stack**: its languages, frameworks, package manager, folder names, naming style, test runner and ORM. Never introduce a framework, library, database or tool the project does not already use.
+- Detect first: `audit.py` reports each module's stack from its manifests and files. Use the project's real folder names (for example `handlers/` instead of `routes/`).
+- The files in `templates/` only illustrate a rule (shown in TypeScript, Python and Docker). Translate the idea into the project's own language and conventions; copy a template literally only when the project already uses that stack.
+- Rules that need a part the project lacks are `N/A` (no frontend means no theme or mock-switch checks and no frontend nodes on the canvas). Say so; never add the missing part just to satisfy the blueprint.
+- For a new project, ask the user for the stack of each module before writing any file.
+- Rules live in `reference/rules.md`; read it first.
 
 The project's own instructions (CLAUDE.md etc.) still apply. Defaults if it has none: ask instead of assuming; ask the change size; never commit or push unasked; no code before an approved spec (Spec-Kit if installed, otherwise a written plan the user approves).
 
@@ -26,7 +32,7 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 
 ### Mode A: scaffold a new project
 1. Ask: project name, target dir, stack per module (backend / frontend / docker / nginx), roles (RBAC yes/no).
-2. Copy only the `templates/` files that fit; rename and translate to the stack; skip what the user declines.
+2. Use `templates/` as illustrations only: write each file in the stack the user named (language, framework, tooling), skip what does not apply, and skip what the user declines.
 3. Create the module READMEs from `templates/MODULE_README.md` and `docs/guides/` (one guide per flow).
 4. Report what was copied and what was left out. No commit.
 
@@ -44,7 +50,7 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 - `reference/flow.md`: data-flow diagrams (backend and frontend).
 - `reference/validate-and-tests.md`: validator order, fixtures vs bulk mock, test cadence.
 - `reference/adr-catalog.md`: reusable architectural decisions with one-line why.
-- `templates/`: api switch, DTO, mock, theme (palette + context + toggle), docker, compose, env, post-receive, nginx, README skeletons.
+- `templates/`: `api/`, `dto/`, `mock/`, `theme/` (palette + context + toggle); `modules/<backend|frontend|nginx>/` (Dockerfile, server.Dockerfile where needed, `.env.example`, `.env.server.example`); `root/` (docker-compose.yml, docker-compose-server.yml, post-receive); `MODULE_README.md`.
 - `canvas/blueprint-canvas.html`: the editable canvas (no dependencies, no network).
 - `scripts/audit.py`: stdlib-only auditor and canvas generator.
 

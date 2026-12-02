@@ -1,0 +1,14 @@
+#!/bin/sh
+# Bare-repo git hook (server). A push syncs code and builds; restarting production stays a manual, confirmed step.
+set -eu
+APP_DIR="$HOME/app"
+BRANCH=Production
+
+while read oldrev newrev ref; do
+  [ "$ref" = "refs/heads/$BRANCH" ] || continue
+  # Overwrite code but keep server-only env files (they are untracked, so checkout leaves them).
+  git --work-tree="$APP_DIR" checkout -f "$BRANCH"
+  cd "$APP_DIR"
+  docker compose -f docker-compose-server.yml --env-file Frontend/.env.server build
+  echo "Synced $newrev and built. Review, then run: $APP_DIR/deploy.sh"
+done

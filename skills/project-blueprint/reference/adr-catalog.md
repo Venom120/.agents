@@ -14,7 +14,8 @@
 | Fixtures (small, removed) + bulk layer (on demand) | Fast tests, realistic demos |
 | Validator: top-down, horizontal, bottom-up, residue check | Proves create, use and delete across all roles |
 | Scoped tests while iterating, full gate once per batch | Fast loop, honest final check |
-| Dev and server Dockerfiles/compose/env split | No dev tooling or secrets in production images |
+| Dockerfile per module, compose files in root, server.Dockerfile only where the server image differs (frontend builds a bundle; backend reuses its Dockerfile) | Each module owns its image; compose decides dev (bind mounts, reload) versus server |
+| Compose carries no env values except container-name hosts; IPs, full URLs and secrets stay in env files | Secrets stay in gitignored env files; Docker DNS names are safe to pin |
 | `.env*` ignored, `*.example` committed | Secrets never in git |
 | `post-receive` rehearses on staging; production deploy is manual | A push can never break production |
 | Module README + numbered guides | New people (and agents) find rules where the code is |
