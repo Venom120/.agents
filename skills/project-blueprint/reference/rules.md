@@ -1,0 +1,58 @@
+# Blueprint rules (generic)
+
+## 1. Backend layering
+- Flow: `routes -> services -> repositories -> models`. One direction only; no circular imports.
+- Only repositories touch the database. Services never write SQL or call the session.
+- A DTO sits on each boundary: repository <-> service, service <-> route. Models never leave the repository.
+- Services are named by functionality, not by role. Every service function has a docstring: what / who / required permissions.
+
+## 2. DTOs
+- One file per endpoint: `dto/<domain>/<Endpoint>.<ext>` holds the request AND the response of that endpoint.
+- Every endpoint response is a union: `type XResponse = XOk | MessageResponse | ErrorResponse`.
+  `MessageResponse` (`{detail}`) and `ErrorResponse` live once at the dto root and are never redefined.
+- Frontend DTOs mirror the backend exactly (same field names, same casing), with a header comment naming the backend DTO.
+- Enums: const objects, same values as the backend.
+
+## 3. RBAC and shared folders
+- If the app has roles: `routes/<role>/`, `api/<role>/`, `pages/<role>/`. Anything used by two or more roles goes to `shared/` at the same level.
+- Authorization lives in one helper (`require_roles`, `require_perms`), never inline in a route.
+- Every "who may see or do X" rule gets a test while built: the refused case and each role/permission combination.
+
+## 4. Frontend
+- Server calls only in `src/api/`. Pages and components never import the HTTP client.
+- An api function is `async function name(...)`, returns the DTO, has no try/catch and no toast. A comment states verb + path.
+- A page = data fetching + layout. Visual pieces are components under `components/<area>/`. Aim for pages under ~200 lines; extract a component when a block repeats or has its own state.
+- URL holds list state (filters, page). Shared state only in contexts when truly shared.
+
+## 5. Mock switch (see templates/api/)
+- `USE_MOCK_DATA` comes from an env var (`VITE_USE_MOCK_DATA`), development builds only: a production bundle can never read mock data.
+- Each api function: `if (USE_MOCK_DATA) return mockX(...)`, else call the server.
+- Optional fallback: when the server answers 5xx and `VITE_MOCK_FALLBACK=true` (development only), use the mock and log a visible console warning. Never fall back on 4xx; that hides real validation and permission errors.
+- `mock/<domain>.ts` returns data in the same shape as the DTO (the mock is typed with the DTO, so drift fails the build).
+
+## 6. Mock data on the backend
+- Two layers: small fixtures (tests, always fast, removed after the run) and a bulk/demo layer (realistic volume, loaded on demand).
+- One seed source of truth; tests count only their fixture ids, never whole tables.
+
+## 7. Tests and validation
+See `validate-and-tests.md`: scoped tests while iterating, full suite once per batch, validator top-down -> horizontal -> bottom-up.
+
+## 8. Theme (see templates/theme/)
+- `styles.ts`: `lightColors`, `darkColors`, and `createThemedStyles(colors, isDark)` returning style objects.
+- `ThemeContext.tsx`: `ThemeProvider` + `useTheme()` -> `{theme, isDark, setTheme, colors}`; modes light/dark/system; persisted in localStorage; writes CSS variables on `<html>`.
+- `ThemeToggle.tsx`: dropdown for light/dark/system.
+- A screen does `const { colors, isDark } = useTheme(); const styles = createThemedStyles(colors, isDark);`. No hex values in screens.
+- Persisting the theme in storage is optional cookie-like storage: check the project's consent rules first.
+
+## 9. Docker, env, deploy
+- `Dockerfile` (local: reload, bind mounts) and `server.Dockerfile` (production: no reload, no dev deps).
+- `docker-compose.yml` (dev) and `docker-compose-server.yml` (server). The server compose has no secrets and no database password in YAML.
+- `.env.example` (dev) and `.env.server.example`. Real `.env*` files are gitignored; only examples are committed.
+- `post-receive` git hook: sync code on push, build, health-check; production restart stays a manual, confirmed step.
+- nginx is the single gateway; security headers in one include.
+
+## 10. Docs
+- Each module (backend, frontend, each backend folder) has a `README.md`: purpose, layout, how to run, rules specific to it.
+- `docs/guides/NN-flow-name.md`: one guide per business flow, indexed in `docs/guides/README.md`.
+- Architectural decisions: one ADR per decision (`docs/adr/NNN-title.md`: context, decision, consequence). See `adr-catalog.md`.
+- A rule learned from a bug is added to the rules file, after a failing test.

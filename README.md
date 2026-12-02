@@ -120,6 +120,9 @@ repository.
 - Keep the working tree on `local` when running harnesses that need local
   manifests or other ignored files.
 
+The `cp` flow is: work and commit on `local` → copy the approved commit to
+`main` with cherry-pick → push only `main` → switch back to `local` immediately.
+
 The public branch must not contain credentials, personal contact information,
 machine-specific paths, generated manifests, or local cleanup reports.
 

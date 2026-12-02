@@ -15,7 +15,7 @@ skills/*/examples/private/
 skills/agent-reach-skill/
 skills/karpathy-guidelines/
 
-# Ruflo local secrets and runtime data
+# local secrets and runtime data
 .env
 .env.local
 .env.*.local
@@ -23,6 +23,4 @@ skills/karpathy-guidelines/
 .claude/helpers/
 .swarm
 .serena
-apps/AI-Video-Factory/
-elephant-goldfish-model/
-skills/egm-*/
+temp.txt

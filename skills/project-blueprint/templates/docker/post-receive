@@ -1,0 +1,15 @@
+#!/bin/sh
+# Bare-repo git hook (server). Push syncs code and rehearses; production restart stays manual.
+set -eu
+APP_DIR="$HOME/app"
+BRANCH=Production
+
+while read oldrev newrev ref; do
+  [ "$ref" = "refs/heads/$BRANCH" ] || continue
+  # Sync code but keep server-only env files.
+  git --work-tree="$APP_DIR" checkout -f "$BRANCH"
+  cd "$APP_DIR"
+  # Build + health check (staging or dry run). Add your own rehearsal here.
+  docker compose -f docker-compose-server.yml build
+  echo "Synced $newrev. Review, then run: $APP_DIR/deploy.sh"
+done

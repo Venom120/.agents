@@ -125,6 +125,11 @@ Performance is a requirement: assess it for every feature and implement what is 
 - Keep this instruction file short: rules here, explanations in docs. Remove a rule when the code enforces it.
 
 ## 13. Git, releases and dangerous operations
+
+**CP flow:** when explicitly asked for `cp`, begin on private `local`, commit
+there, copy the approved commit to `main` with cherry-pick, push only `main`,
+then switch back to `local`. Never publish `local` or leave the checkout on
+`main` after pushing.
 - **Never** `commit`, `push`, `tag`, publish a release or bump a version unless explicitly asked in the current conversation; approval does not carry over. When asked to commit, stage everything that belongs to the change (including the user's own edits and deletions) and use a message that explains why.
 - **No scratch files in commits** (run logs, `*.out`, `*.tmp`, `*.bak`, test/validate logs, caches). A pre-commit hook enforces it.
 - **Confirmation-gated:** deploys, restores, schema/data migrations, any delete, `drop_all`/`TRUNCATE`/`DROP`, force-push, volume wipes, secret/env edits, production or server access. Recommended hooks: (a) a shell hook that asks before destructive commands (`git reset --hard`, `git clean`, force-push, `docker … prune`, `down -v`, `TRUNCATE`, `DROP TABLE`, `DELETE FROM`, restore commands); (b) a hook that blocks `git commit`/`push` while temp files are present.

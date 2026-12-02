@@ -133,6 +133,13 @@ Keep the checkout at `~/.agents`. The `local` branch is private and is never
 pushed; `main` is the sanitized public branch. A laptop sync may read and link
 files, but it must not commit or push unless the user separately asks.
 
+When the user asks for `cp`, follow this exact flow: start on `local`, commit
+there, switch to `main`, cherry-pick the approved local commit, push only
+`main`, then switch back to `local`. Never leave the checkout on `main` after
+the push. Users should use only these two branches for this repository: do all
+work on `local`; use `main` only as the sanitized branch that is published to
+the remote. In this setup, `cp` means “commit and push” using that exact flow.
+
 Never put secrets in this repository. External plugin checkouts should remain
 ignored unless their distributable source is intentionally added under the
 documented source directories. Copy imported skill directories into

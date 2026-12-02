@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (298)
+## Skills (383)
 
 - [ ] `adding-guardrails` — `skills\adding-guardrails`
 - [ ] `afk` — `skills\afk`
@@ -27,12 +27,15 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `ai-behavior-trees-utility-ai` — `skills\ai-behavior-trees-utility-ai`
 - [ ] `anatomy` — `skills\anatomy`
 - [ ] `api-and-interface-design` — `skills\api-and-interface-design`
+- [ ] `apk-redteam-pipeline` — `skills\apk-redteam-pipeline`
 - [ ] `ask-matt` — `skills\ask-matt`
 - [ ] `astryx` — `skills\astryx`
 - [ ] `async-agent-background` — `skills\async-agent-background`
 - [ ] `audio-design` — `skills\audio-design`
 - [ ] `awwwards` — `skills\awwwards`
 - [ ] `banner-design` — `skills\banner-design`
+- [ ] `bb-local-toolkit` — `skills\bb-local-toolkit`
+- [ ] `bb-methodology` — `skills\bb-methodology`
 - [ ] `be-ambitious` — `skills\be-ambitious`
 - [ ] `better-accessibility` — `skills\better-accessibility`
 - [ ] `better-colors` — `skills\better-colors`
@@ -49,6 +52,8 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `brandkit` — `skills\brandkit`
 - [ ] `break` — `skills\break`
 - [ ] `browser-testing-with-devtools` — `skills\browser-testing-with-devtools`
+- [ ] `bug-bounty` — `skills\bug-bounty`
+- [ ] `bugcrowd-reporting` — `skills\bugcrowd-reporting`
 - [ ] `build-design` — `skills\build-design`
 - [ ] `building-agents` — `skills\building-agents`
 - [ ] `building-teams` — `skills\building-teams`
@@ -61,6 +66,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `chat-model-configuration` — `skills\chat-model-configuration`
 - [ ] `ci-cd-and-automation` — `skills\ci-cd-and-automation`
 - [ ] `claude-animated-shorts` — `skills\claude-animated-shorts`
+- [ ] `cloud-iam-deep` — `skills\cloud-iam-deep`
 - [ ] `code-execution-sandbox` — `skills\code-execution-sandbox`
 - [ ] `code-review-and-quality` — `skills\code-review-and-quality`
 - [ ] `code-simplification` — `skills\code-simplification`
@@ -103,7 +109,10 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `egm-review-loop` — `skills\egm-review-loop`
 - [ ] `email-notification-tool` — `skills\email-notification-tool`
 - [ ] `embedding-model-ingestion` — `skills\embedding-model-ingestion`
+- [ ] `enterprise-vpn-attack` — `skills\enterprise-vpn-attack`
+- [ ] `evidence-hygiene` — `skills\evidence-hygiene`
 - [ ] `explain-interface` — `skills\explain-interface`
+- [ ] `exploit-completion` — `skills\exploit-completion`
 - [ ] `fallback-model-chain` — `skills\fallback-model-chain`
 - [ ] `fastapi` — `skills\fastapi`
 - [ ] `fastapi-templates` — `skills\fastapi-templates`
@@ -141,6 +150,64 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `high-end-visual-design` — `skills\high-end-visual-design`
 - [ ] `hr-round` — `skills\hr-round`
 - [ ] `human-in-the-loop` — `skills\human-in-the-loop`
+- [ ] `hunt-api-misconfig` — `skills\hunt-api-misconfig`
+- [ ] `hunt-aspnet` — `skills\hunt-aspnet`
+- [ ] `hunt-ato` — `skills\hunt-ato`
+- [ ] `hunt-auth-bypass` — `skills\hunt-auth-bypass`
+- [ ] `hunt-brute-force` — `skills\hunt-brute-force`
+- [ ] `hunt-business-logic` — `skills\hunt-business-logic`
+- [ ] `hunt-cache-poison` — `skills\hunt-cache-poison`
+- [ ] `hunt-captcha-bypass` — `skills\hunt-captcha-bypass`
+- [ ] `hunt-cicd` — `skills\hunt-cicd`
+- [ ] `hunt-clickjacking` — `skills\hunt-clickjacking`
+- [ ] `hunt-cloud-misconfig` — `skills\hunt-cloud-misconfig`
+- [ ] `hunt-cors` — `skills\hunt-cors`
+- [ ] `hunt-csrf` — `skills\hunt-csrf`
+- [ ] `hunt-deserialization` — `skills\hunt-deserialization`
+- [ ] `hunt-dispatch` — `skills\hunt-dispatch`
+- [ ] `hunt-dom` — `skills\hunt-dom`
+- [ ] `hunt-exceptional-conditions` — `skills\hunt-exceptional-conditions`
+- [ ] `hunt-file-upload` — `skills\hunt-file-upload`
+- [ ] `hunt-fintech-graphql` — `skills\hunt-fintech-graphql`
+- [ ] `hunt-forgot-password` — `skills\hunt-forgot-password`
+- [ ] `hunt-graphql` — `skills\hunt-graphql`
+- [ ] `hunt-grpc` — `skills\hunt-grpc`
+- [ ] `hunt-host-header` — `skills\hunt-host-header`
+- [ ] `hunt-html-injection` — `skills\hunt-html-injection`
+- [ ] `hunt-http-smuggling` — `skills\hunt-http-smuggling`
+- [ ] `hunt-idor` — `skills\hunt-idor`
+- [ ] `hunt-jwt-crypto` — `skills\hunt-jwt-crypto`
+- [ ] `hunt-k8s` — `skills\hunt-k8s`
+- [ ] `hunt-laravel` — `skills\hunt-laravel`
+- [ ] `hunt-ldap` — `skills\hunt-ldap`
+- [ ] `hunt-lfi` — `skills\hunt-lfi`
+- [ ] `hunt-llm-ai` — `skills\hunt-llm-ai`
+- [ ] `hunt-mfa-bypass` — `skills\hunt-mfa-bypass`
+- [ ] `hunt-misc` — `skills\hunt-misc`
+- [ ] `hunt-nextjs` — `skills\hunt-nextjs`
+- [ ] `hunt-nodejs` — `skills\hunt-nodejs`
+- [ ] `hunt-nosqli` — `skills\hunt-nosqli`
+- [ ] `hunt-ntlm-info` — `skills\hunt-ntlm-info`
+- [ ] `hunt-oauth` — `skills\hunt-oauth`
+- [ ] `hunt-open-redirect` — `skills\hunt-open-redirect`
+- [ ] `hunt-race-condition` — `skills\hunt-race-condition`
+- [ ] `hunt-rag-vector` — `skills\hunt-rag-vector`
+- [ ] `hunt-rce` — `skills\hunt-rce`
+- [ ] `hunt-saml` — `skills\hunt-saml`
+- [ ] `hunt-session` — `skills\hunt-session`
+- [ ] `hunt-shadow-api` — `skills\hunt-shadow-api`
+- [ ] `hunt-sharepoint` — `skills\hunt-sharepoint`
+- [ ] `hunt-source-leak` — `skills\hunt-source-leak`
+- [ ] `hunt-spa-api` — `skills\hunt-spa-api`
+- [ ] `hunt-springboot` — `skills\hunt-springboot`
+- [ ] `hunt-sqli` — `skills\hunt-sqli`
+- [ ] `hunt-ssrf` — `skills\hunt-ssrf`
+- [ ] `hunt-ssti` — `skills\hunt-ssti`
+- [ ] `hunt-subdomain` — `skills\hunt-subdomain`
+- [ ] `hunt-tls-network` — `skills\hunt-tls-network`
+- [ ] `hunt-websocket` — `skills\hunt-websocket`
+- [ ] `hunt-xss` — `skills\hunt-xss`
+- [ ] `hunt-xxe` — `skills\hunt-xxe`
 - [ ] `hybrid-search` — `skills\hybrid-search`
 - [ ] `i-have-adhd` — `skills\i-have-adhd`
 - [ ] `idea-refine` — `skills\idea-refine`
@@ -157,6 +224,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `inspecting-streams` — `skills\inspecting-streams`
 - [ ] `integrating-with-lauren` — `skills\integrating-with-lauren`
 - [ ] `interface-review` — `skills\interface-review`
+- [ ] `ios-redteam-pipeline` — `skills\ios-redteam-pipeline`
 - [ ] `jd-match` — `skills\jd-match`
 - [ ] `json-schema-enforcement` — `skills\json-schema-enforcement`
 - [ ] `karpathy-guidelines` — `skills\karpathy-guidelines`
@@ -178,9 +246,12 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `llm-rate-limiting` — `skills\llm-rate-limiting`
 - [ ] `long-term-vector-memory` — `skills\long-term-vector-memory`
 - [ ] `love2d-core` — `skills\love2d-core`
+- [ ] `m365-entra-attack` — `skills\m365-entra-attack`
 - [ ] `make-it-hireable` — `skills\make-it-hireable`
 - [ ] `managing-memory` — `skills\managing-memory`
 - [ ] `mcp-builder` — `skills\mcp-builder`
+- [ ] `meme-coin-audit` — `skills\meme-coin-audit`
+- [ ] `mid-engagement-ir-detection` — `skills\mid-engagement-ir-detection`
 - [ ] `migrating-to-lauren-ai` — `skills\migrating-to-lauren-ai`
 - [ ] `minimalist-ui` — `skills\minimalist-ui`
 - [ ] `multi-agent-delegation` — `skills\multi-agent-delegation`
@@ -188,10 +259,13 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `multi-turn-tool-state` — `skills\multi-turn-tool-state`
 - [ ] `oa-sim` — `skills\oa-sim`
 - [ ] `observability-and-instrumentation` — `skills\observability-and-instrumentation`
+- [ ] `offensive-osint` — `skills\offensive-osint`
 - [ ] `offer-decode` — `skills\offer-decode`
+- [ ] `okta-attack` — `skills\okta-attack`
 - [ ] `open-code-review` — `skills\open-code-review`
 - [ ] `open-code-review-delegate` — `skills\open-code-review-delegate`
 - [ ] `openmotion` — `skills\openmotion`
+- [ ] `osint-methodology` — `skills\osint-methodology`
 - [ ] `output-guardrails` — `skills\output-guardrails`
 - [ ] `pattern-coach` — `skills\pattern-coach`
 - [ ] `performance-optimization` — `skills\performance-optimization`
@@ -217,8 +291,13 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `react-agent-loop` — `skills\react-agent-loop`
 - [ ] `real-sound` — `skills\real-sound`
 - [ ] `reanimate` — `skills\reanimate`
+- [ ] `recon-scope-triage` — `skills\recon-scope-triage`
+- [ ] `redteam-mindset` — `skills\redteam-mindset`
+- [ ] `redteam-report-template` — `skills\redteam-report-template`
 - [ ] `referral-dm` — `skills\referral-dm`
+- [ ] `regression-hunting` — `skills\regression-hunting`
 - [ ] `rejection-review` — `skills\rejection-review`
+- [ ] `report-writing` — `skills\report-writing`
 - [ ] `response-validation-retry` — `skills\response-validation-retry`
 - [ ] `rest-api-tool` — `skills\rest-api-tool`
 - [ ] `resume-blueprint` — `skills\resume-blueprint`
@@ -238,6 +317,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `save-systems` — `skills\save-systems`
 - [ ] `securing-agents` — `skills\securing-agents`
 - [ ] `security-and-hardening` — `skills\security-and-hardening`
+- [ ] `security-arsenal` — `skills\security-arsenal`
 - [ ] `security-audit` — `skills\security-audit`
 - [ ] `semantic-cache` — `skills\semantic-cache`
 - [ ] `session-teams` — `skills\session-teams`
@@ -256,6 +336,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `streaming-response-handler` — `skills\streaming-response-handler`
 - [ ] `structured-output-parsing` — `skills\structured-output-parsing`
 - [ ] `sub-agent-spawning` — `skills\sub-agent-spawning`
+- [ ] `supply-chain-attack-recon` — `skills\supply-chain-attack-recon`
 - [ ] `survival-crafting` — `skills\survival-crafting`
 - [ ] `system-design-mock` — `skills\system-design-mock`
 - [ ] `system-prompt-templating` — `skills\system-prompt-templating`
@@ -270,6 +351,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `tower-defense` — `skills\tower-defense`
 - [ ] `train-skill` — `skills\train-skill`
 - [ ] `triage` — `skills\triage`
+- [ ] `triage-validation` — `skills\triage-validation`
 - [ ] `ui-styling` — `skills\ui-styling`
 - [ ] `ui-ux-pro-max` — `skills\ui-ux-pro-max`
 - [ ] `unity-animation` — `skills\unity-animation`
@@ -291,11 +373,14 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `vercel-react-native-skills` — `skills\vercel-react-native-skills`
 - [ ] `vercel-react-view-transitions` — `skills\vercel-react-view-transitions`
 - [ ] `visual-novel` — `skills\visual-novel`
+- [ ] `vmware-vcenter-attack` — `skills\vmware-vcenter-attack`
 - [ ] `watch` — `skills\watch`
 - [ ] `watch-editor` — `skills\watch-editor`
 - [ ] `wayfinder` — `skills\wayfinder`
 - [ ] `web-design-guidelines` — `skills\web-design-guidelines`
 - [ ] `web-search-tool` — `skills\web-search-tool`
+- [ ] `web2-recon` — `skills\web2-recon`
+- [ ] `web3-audit` — `skills\web3-audit`
 - [ ] `webapp-testing` — `skills\webapp-testing`
 - [ ] `what-if-animation` — `skills\what-if-animation`
 - [ ] `writing-beats` — `skills\writing-beats`

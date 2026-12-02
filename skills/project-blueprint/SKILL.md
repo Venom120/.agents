@@ -1,0 +1,52 @@
+---
+name: project-blueprint
+description: Audit any codebase against the reusable "blueprint" folder structure (DTO-first layering, mock/real API switch, RBAC shared folders, themed UI, docker dev/server, validator order, module READMEs), draw the current vs target data flow on an editable canvas, then turn the canvas into a Spec-Kit conversion plan. Also scaffolds a new project from bundled templates. Use when the user says "blueprint", "convert this project to our structure", "sync folder structure", "start a new project with our rules", or "draw the data flow".
+---
+
+# project-blueprint
+
+Stack-agnostic. The `templates/` are reference implementations (TypeScript/React/Docker shown); translate to the project's stack, keep the rule behind each file. Rules live in `reference/rules.md`; read it first.
+
+The project's own instructions (CLAUDE.md etc.) still apply. Defaults if it has none: ask instead of assuming; ask the change size; never commit or push unasked; no code before an approved spec (Spec-Kit if installed, otherwise a written plan the user approves).
+
+## Modes
+
+| User says | Do |
+|---|---|
+| "new project" / "scaffold" | Mode A |
+| "audit" / "is it synced" | Mode B steps 1-2 only |
+| "convert" / "blueprint this" | Mode B all steps |
+
+### Step 0 (both modes): instructions preflight
+Check the target repo root for `CLAUDE.md` (or `AGENTS.md`).
+- **Found:** continue.
+- **Missing:** ask the user to run the `init-playbook` skill on the repo first (it generates the project's instructions and tooling playbook; it is read-only until the user approves). Wait; do not continue until it is done or the user says to skip.
+- **`init-playbook` itself not installed** (no `~/.agents/skills/init-playbook` or `~/.claude/skills/init-playbook`): ask the user whether to install it automatically. On yes, find and install it with the `find-skills` skill (it asks before installing), then ask the user to run it. On no, continue without it.
+For a new project (Mode A) the repo may not exist yet: do this check after the target dir is created in step 3.
+
+### Mode A: scaffold a new project
+1. Ask: project name, target dir, stack per module (backend / frontend / docker / nginx), roles (RBAC yes/no).
+2. Copy only the `templates/` files that fit; rename and translate to the stack; skip what the user declines.
+3. Create the module READMEs from `templates/MODULE_README.md` and `docs/guides/` (one guide per flow).
+4. Report what was copied and what was left out. No commit.
+
+### Mode B: audit and convert an existing project
+1. **Audit.** Run `python <skill>/scripts/audit.py <repo>`. It writes `<repo>/.blueprint/audit.json` and a pre-filled `<repo>/.blueprint/canvas.html` (current structure on the left, target on the right, the standard data flow in the middle). Show the checklist: per module, `OK` / `MISSING` / `DIFFERENT`.
+2. **Research.** Read the code the audit points to (use `graphify` if installed). Trace the real data flow: DB -> repository -> service -> route -> api function -> page. Note where DTOs, mocks, roles, theme, docker, env and hooks live today. Write findings to `<repo>/.blueprint/research.md` (short: flow, gaps, risks).
+3. **Canvas.** Tell the user to open `<repo>/.blueprint/canvas.html` in a browser (`start` on Windows). They drag nodes, add nodes (type free text; one file or folder per line), draw one-way or two-way arrows, then press **Save** (writes `blueprint.json`; it is also downloaded as a fallback). Ask for the saved path. Wait.
+4. **Read the drawing.** Load `blueprint.json`: `nodes[{id,title,body,x,y}]`, `edges[{from,to,dir:uni|bi,label}]`. Each node is a target folder or file group; each arrow is an allowed dependency or data flow, and `bi` means two-way. Report anything unclear.
+5. **Clarify.** Ask the user (AskUserQuestion, recommended option first) about every gap: the change size (surgical / broader / ambitious), naming collisions, what to keep, what to delete, risky moves (schema, deploy, routes), test cadence. No open question may remain.
+6. **Plan via Spec-Kit** (if the speckit skills are not installed, write the same spec, plan and task list as markdown under `specs/` and ask for approval). Run `speckit-specify` -> `speckit-clarify` -> `speckit-plan` -> `speckit-tasks`. The plan must contain: a move table (old path -> new path), import fixes, DTO merges, mock switch wiring, docker/env/hook changes, README/guide creation, and a verification step per slice (`incremental-implementation`). Stop and wait for approval. Never run `speckit-implement` or move files in this skill.
+7. Report: skills used, files written in `.blueprint/`, open risks.
+
+## Files
+- `reference/rules.md`: the generic rules (layering, DTOs, RBAC, mock, tests, docker, docs).
+- `reference/flow.md`: data-flow diagrams (backend and frontend).
+- `reference/validate-and-tests.md`: validator order, fixtures vs bulk mock, test cadence.
+- `reference/adr-catalog.md`: reusable architectural decisions with one-line why.
+- `templates/`: api switch, DTO, mock, theme (palette + context + toggle), docker, compose, env, post-receive, nginx, README skeletons.
+- `canvas/blueprint-canvas.html`: the editable canvas (no dependencies, no network).
+- `scripts/audit.py`: stdlib-only auditor and canvas generator.
+
+## Learn
+When the user corrects what this skill produced, propose a one-line change here (`train-skill`).

@@ -19,3 +19,6 @@
 [submodule "skills/what-if-animation"]
 	path = skills/what-if-animation
 	url = https://github.com/kelano86/what-if-animation.git
+[submodule "elephant-goldfish-model"]
+	path = elephant-goldfish-model
+	url = https://github.com/google/elephant-goldfish-model.git
