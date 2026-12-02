@@ -1,7 +1,7 @@
 #!/bin/sh
-# local is private: refuse any push of it, including `git push` with upstream origin/main.
+# local is private: refuse pushing it as a source or targeting the remote local branch.
 while read local_ref local_sha remote_ref remote_sha; do
-  if [ "$local_ref" = "refs/heads/local" ]; then
+  if [ "$local_ref" = "refs/heads/local" ] || [ "$remote_ref" = "refs/heads/local" ]; then
     echo "pre-push: refusing to publish the private local branch (push main only)" >&2
     exit 1
   fi
