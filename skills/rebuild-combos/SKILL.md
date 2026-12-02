@@ -1,20 +1,23 @@
 ---
 name: rebuild-combos
-description: Rebuild My-Agents OmniRoute COMBOS from the latest model and provider CSV exports.
+description: Rebuild and validate the six My-Agents OmniRoute model combos from current model and provider exports. Use when asked to rebuild, refresh, or run `/rebuild-combos`.
 ---
 
+# Rebuild OmniRoute Combos
+
 Rebuild the `COMBOS` variable in the My-Agents repository from the latest
-OmniRoute CSV exports.
+OmniRoute CSV exports, then validate the selected models and combo strategies.
 
 ## Required workflow
 
 1. Locate the `~/.agents` checkout and find:
+   - `omniroute-setup/README.md`
    - `omniroute-setup/INSTRUCTIONS.md`
    - `omniroute-setup/omniroute_free_combos.py`
    - `omniroute-setup/omniroute_models.csv`
    - `omniroute-setup/omniroute_providers.csv`
-2. Read `omniroute-setup/README.md`, `INSTRUCTIONS.md`, the complete combo
-   builder, and both CSV files before editing.
+2. Read the README, instructions, complete combo builder, and both CSV files
+   before editing.
 3. Follow `INSTRUCTIONS.md` exactly:
    - `working=true` is eligible.
    - `failure_reason=quota_exceeded` or `rate_limited` is eligible as a
