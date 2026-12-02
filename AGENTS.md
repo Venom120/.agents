@@ -160,9 +160,16 @@ put a symlink or junction inside the canonical `.agents/skills` or `.agents/mods
 directories; import external sources as real directories first.
 
 For a laptop installation or post-pull synchronization, the agent must read
-`SETUP.md`, discover harnesses, ask which supported harnesses to configure, and
-run `scripts/sync.py --harness <confirmed-harnesses> --apply`. The script then
-refreshes `INDEX.md` and the inventory; do not silently choose a harness.
+`SETUP.md`. A fresh clone runs `python scripts/postpull.py --install` once; after
+that the tracked hooks (`post-merge`, `post-rewrite`, `pre-push`) make every
+`git pull` stash uncommitted work, merge `main` into `local`, run
+`scripts/sync.py --apply` and restore the stash. When the output contains
+`CHOICE_REQUIRED: harnesses`, the user has not chosen harnesses yet: ask once
+(multi-select over the detected list, flag `"verified": false` ones), then run
+`scripts/sync.py --harness <answers> --apply`. The script saves the answer in
+`.git/agents-sync.json`, refreshes `INDEX.md` and the inventory, and never asks
+again; do not silently choose a harness, and re-ask only after
+`--reset-choices`.
 
 **Two slash skills:**
 - `/skill-cleanup [harness|category|project <dir>]` — audit (usage, redundancy, token overhead, health), review items in batches with pros/cons and a KEEP/MERGE/CENTRALIZE/MOVE/DISABLE/REMOVE/INVESTIGATE recommendation, execute only approved decisions, verify, write a report with rollback lines. Idempotent.

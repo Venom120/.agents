@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Synchronize this checkout's skills, commands, and Claude mods.
 
-The script is deliberately opt-in: without --apply it only discovers harnesses
-and prints the proposed targets. Existing real files are never overwritten.
+Harness choices are asked once and remembered per clone (in the Git directory,
+never committed). Run by hand, by an AI agent (``--harness a,b --apply``) or by
+the post-pull hook (``--apply`` reuses the saved choices). Existing real files
+are never overwritten.
+
+Exit codes: 0 ok, 2 error, 3 harness choice still needed (nothing was linked).
 """
 from __future__ import annotations
 
@@ -13,22 +17,29 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path.home()
-
-HARNESS_HOMES = {
-    "claude": HOME / ".claude",
-    "opencode": HOME / ".config" / "opencode",
-    "codex": HOME / ".codex",
-    "antigravity": HOME / ".gemini",
-    "copilot": HOME / ".copilot",
-    "cursor": HOME / ".cursor",
-    "kiro": HOME / ".kiro",
-}
-SUPPORTED = {"claude", "opencode", "codex", "antigravity"}
 REPARSE_POINT = 0x400
+NEED_CHOICE = 3
+
+# name -> (home dir, skills dir or None for "reads ~/.agents directly", mode, verified)
+# mode: native = reads the shared folder, folder = one link to the whole folder,
+# per-skill = one link per skill. Unverified entries are standard guesses.
+KNOWN = {
+    "claude": (HOME / ".claude", HOME / ".claude" / "skills", "per-skill", True),
+    "opencode": (HOME / ".config" / "opencode", HOME / ".config" / "opencode" / "skills", "per-skill", True),
+    "codex": (HOME / ".codex", None, "native", True),
+    "antigravity": (HOME / ".gemini", HOME / ".gemini" / "config" / "skills", "folder", True),
+    "hermes": (HOME / ".hermes", HOME / ".hermes" / "skills", "per-skill", False),
+    "copilot": (HOME / ".copilot", HOME / ".copilot" / "skills", "per-skill", False),
+    "cursor": (HOME / ".cursor", HOME / ".cursor" / "skills", "per-skill", False),
+    "kiro": (HOME / ".kiro", HOME / ".kiro" / "skills", "per-skill", False),
+}
+# Folders that hold a `skills` directory but are not a harness to link into.
+NOT_HARNESS = {".agents", ".git", ".github", ".cache", ".npm", ".cargo", ".rustup", ".vscode"}
 
 
 def is_link(path: Path) -> bool:
@@ -40,19 +51,115 @@ def is_link(path: Path) -> bool:
     return path.is_symlink() or is_junction() or bool(attributes & REPARSE_POINT)
 
 
-def discover() -> dict[str, bool]:
-    result = {}
-    for name, path in HARNESS_HOMES.items():
+def discover() -> dict[str, dict]:
+    """Detected harnesses: the known table plus any ~/.<x>/skills or ~/.config/<x>/skills."""
+    found: dict[str, dict] = {}
+    homes: set[str] = set()
+    for name, (home, skills, mode, verified) in KNOWN.items():
         try:
-            result[name] = path.exists()
+            if home.exists():
+                found[name] = {"path": str(skills or ROOT / "skills"), "mode": mode, "verified": verified}
+                homes.add(str(home))
         except OSError:
-            result[name] = False
-    return result
+            pass
+    for base in (HOME, HOME / ".config"):
+        try:
+            entries = sorted(base.iterdir())
+        except OSError:
+            continue
+        for entry in entries:
+            name = entry.name.lstrip(".")
+            if str(entry) in homes or entry.name in NOT_HARNESS or name in found or not name:
+                continue
+            if base == HOME and not entry.name.startswith("."):
+                continue
+            try:
+                if (entry / "skills").is_dir():
+                    found[name] = {"path": str(entry / "skills"), "mode": "per-skill", "verified": False}
+            except OSError:
+                continue
+    return found
+
+
+def choices_path() -> Path:
+    try:
+        git_dir = subprocess.run(
+            ["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.strip()
+        return Path(git_dir) / "agents-sync.json"
+    except (OSError, subprocess.CalledProcessError):
+        return ROOT / ".agents-sync.json"
+
+
+def load_choices() -> dict | None:
+    try:
+        return json.loads(choices_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def save_choices(harnesses: list[str], exclude: list[str]) -> None:
+    data = {"version": 1, "harnesses": harnesses, "exclude": exclude, "saved": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    choices_path().write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def ask_block(found: dict[str, dict]) -> str:
+    names = ", ".join(sorted(found)) or "none detected"
+    return "\n".join([
+        "CHOICE_REQUIRED: harnesses",
+        f"Detected: {names}",
+        "Ask the user which of these to link (also 'all' or 'none'), then run:",
+        "  python scripts/sync.py --harness <comma-separated-list> --apply",
+        "The answer is saved for this clone, so this is asked only once.",
+        json.dumps({"choice_required": True, "detected": found}),
+    ])
+
+
+def prompt_choice(found: dict[str, dict]) -> list[str] | None:
+    """Ask on a terminal. Empty input asks again next time instead of saving."""
+    names = sorted(found)
+    print("Which harnesses should get links? (asked once, remembered for this clone)")
+    for number, name in enumerate(names, 1):
+        note = "" if found[name]["verified"] else "  (path not verified)"
+        print(f"  {number}. {name}  {found[name]['path']}{note}")
+    answer = input("Names or numbers, comma-separated, or 'all' / 'none': ").strip().lower()
+    if not answer:
+        return None
+    if answer == "all":
+        return names
+    if answer == "none":
+        return []
+    picked = []
+    for part in (p.strip() for p in answer.split(",") if p.strip()):
+        picked.append(names[int(part) - 1] if part.isdigit() and 0 < int(part) <= len(names) else part)
+    return picked
+
+
+def make_link(source: Path, target: Path) -> None:
+    if os.name != "nt":
+        target.symlink_to(source, target_is_directory=True)
+        return
+    try:
+        import _winapi
+        _winapi.CreateJunction(str(source), str(target))
+    except (ImportError, AttributeError, OSError):
+        target_arg = str(target).replace("'", "''")
+        source_arg = str(source).replace("'", "''")
+        subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             f"New-Item -ItemType Junction -Path '{target_arg}' -Target '{source_arg}' | Out-Null"],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
 
 
 def link_directory(source: Path, target: Path, label: str, apply: bool) -> str:
     if not source.is_dir():
         return f"SKIP {label}: source missing ({source})"
+    try:
+        if target.parent.exists() and target.parent.resolve() == (ROOT / "skills").resolve():
+            return f"OK {label}: target folder is the shared source itself"
+    except OSError:
+        pass
     if target.exists() or target.is_symlink():
         if is_link(target):
             try:
@@ -72,22 +179,7 @@ def link_directory(source: Path, target: Path, label: str, apply: bool) -> str:
         return f"PLAN {label}: {target} -> {source}"
     target.parent.mkdir(parents=True, exist_ok=True)
     try:
-        if os.name == "nt":
-            target_arg = str(target).replace("'", "''")
-            source_arg = str(source).replace("'", "''")
-            subprocess.run(
-                [
-                    "powershell",
-                    "-NoProfile",
-                    "-Command",
-                    f"New-Item -ItemType Junction -Path '{target_arg}' -Target '{source_arg}' | Out-Null",
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-        else:
-            target.symlink_to(source, target_is_directory=True)
+        make_link(source, target)
     except (OSError, subprocess.CalledProcessError) as exc:
         return f"MANUAL {label}: create link {target} -> {source} ({exc})"
     return f"LINK {label}: {target} -> {source}"
@@ -155,20 +247,23 @@ def canonical_link_issues() -> list[Path]:
     return sorted(issues)
 
 
-def sync_harness(name: str, apply: bool) -> list[str]:
+def sync_harness(name: str, found: dict[str, dict], exclude: set[str], apply: bool) -> list[str]:
     shared_skills = ROOT / "skills"
     shared_commands = ROOT / "commands"
+    info = found[name]
     out: list[str] = []
-    if name == "codex":
-        out.append(f"OK codex: reads {shared_skills} directly")
-    elif name == "antigravity":
-        out.append(link_directory(shared_skills, HOME / ".gemini" / "config" / "skills", "antigravity skills", apply))
-    elif name in {"claude", "opencode"}:
-        skill_target = HOME / (".claude" if name == "claude" else ".config/opencode") / "skills"
-        command_target = HOME / (".claude" if name == "claude" else ".config/opencode") / "commands"
+    if info["mode"] == "native":
+        out.append(f"OK {name}: reads {shared_skills} directly")
+    elif info["mode"] == "folder":
+        out.append(link_directory(shared_skills, Path(info["path"]), f"{name} skills", apply))
+    else:
+        skill_target = Path(info["path"])
         for skill in source_skills():
+            if skill.name in exclude:
+                continue
             out.append(link_directory(skill, skill_target / skill.name, f"{name} skill {skill.name}", apply))
-        out.append(link_directory(shared_commands, command_target, f"{name} commands", apply))
+        if name in {"claude", "opencode"}:
+            out.append(link_directory(shared_commands, skill_target.parent / "commands", f"{name} commands", apply))
     if name == "claude":
         mod_target = HOME / ".claude" / "mods"
         for mod in source_mods():
@@ -212,14 +307,25 @@ def refresh_index() -> None:
     (ROOT / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def split(value: str | None) -> list[str]:
+    return [part.strip().lower() for part in (value or "").split(",") if part.strip()]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--harness", help="comma-separated harnesses: claude,opencode,codex,antigravity")
+    parser.add_argument("--harness", help="comma-separated harness names, 'all' or 'none'; saved on --apply")
+    parser.add_argument("--exclude", help="comma-separated skill names never linked on this machine; saved on --apply")
     parser.add_argument("--apply", action="store_true", help="create links and refresh inventory/index")
     parser.add_argument("--refresh-index", action="store_true", help="refresh INDEX.md without changing links")
+    parser.add_argument("--reset-choices", action="store_true", help="forget the saved harness choices")
     args = parser.parse_args()
     found = discover()
-    print(json.dumps({"detected": found, "supported": sorted(SUPPORTED)}, indent=2))
+    saved = load_choices()
+    print(json.dumps({"detected": found, "saved_choices": saved}, indent=2))
+    if args.reset_choices:
+        choices_path().unlink(missing_ok=True)
+        print("Saved harness choices cleared.")
+        return 0
     if args.refresh_index:
         for line in materialize_nested_skills():
             print(line)
@@ -235,24 +341,46 @@ def main() -> int:
         for issue in issues:
             print(f"- {issue}", file=sys.stderr)
         return 2
-    selected = [h.strip().lower() for h in args.harness.split(",")] if args.harness else []
-    if not selected:
-        print("Ask the user which detected supported harnesses to configure, then rerun with --harness ... --apply.")
-        return 0
-    invalid = sorted(set(selected) - SUPPORTED)
+
+    selected = split(args.harness)
+    if "all" in selected:
+        selected = sorted(found)
+    elif "none" in selected:
+        selected = []
+    elif not args.harness and saved is not None:
+        selected = list(saved.get("harnesses", []))
+        gone = [h for h in selected if h not in found]
+        if gone:
+            print(f"WARN saved harness not detected on this machine, skipped: {', '.join(gone)}")
+            selected = [h for h in selected if h in found]
+    elif not args.harness:
+        if args.apply and sys.stdin.isatty() and sys.stdout.isatty():
+            picked = prompt_choice(found)
+            if picked is None:
+                print(ask_block(found))
+                return NEED_CHOICE
+            selected = picked
+        else:
+            print(ask_block(found))
+            return NEED_CHOICE if args.apply else 0
+    invalid = sorted(set(selected) - set(found))
     if invalid:
-        print(f"ERROR unsupported harness: {', '.join(invalid)}", file=sys.stderr)
+        print(f"ERROR unknown or undetected harness: {', '.join(invalid)}. Detected: {', '.join(sorted(found))}", file=sys.stderr)
         return 2
+    exclude = split(args.exclude) if args.exclude is not None else list((saved or {}).get("exclude", []))
+    if args.apply and (args.harness is not None or saved is None or args.exclude is not None):
+        save_choices(selected, exclude)
+        print(f"Saved choices to {choices_path()}")
     for harness in selected:
         print(f"## {harness}")
-        for line in sync_harness(harness, args.apply):
+        for line in sync_harness(harness, found, set(exclude), args.apply):
             print(line)
     if args.apply:
         refresh_inventory()
         refresh_index()
         print("Refreshed manifests and INDEX.md. Restart configured desktop agents.")
     else:
-        print("Dry run only. Add --apply after the user confirms the harness selection.")
+        print("Dry run only. Add --apply to create the links.")
     return 0
 
 

@@ -1,0 +1,10 @@
+#!/bin/sh
+# After `git pull` merges: keep main and local in step and re-sync the harness links.
+# Enabled per clone with: python scripts/postpull.py --install
+root=$(git rev-parse --show-toplevel) || exit 0
+for py in python3 python py; do
+  if "$py" -c "" >/dev/null 2>&1; then
+    exec "$py" "$root/scripts/postpull.py"
+  fi
+done
+echo "postpull: python not found; run scripts/postpull.py by hand" >&2

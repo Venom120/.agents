@@ -9,6 +9,27 @@ agent after cloning or pulling this repository and say:
 The agent must ask before installing or changing anything. It must not print,
 copy, or modify credentials, OAuth files, `.env` files, or MCP secrets.
 
+## One-time setup after cloning
+
+A fresh clone sits on `main`. Run this once, with or without an agent:
+
+```powershell
+python scripts/postpull.py --install
+```
+
+It enables the tracked hooks in `.githooks`, creates the private `local` branch
+from `main` (following `origin/main`), initializes submodules, and runs
+`scripts/sync.py --apply`. From then on every `git pull`, on `main` or `local`:
+
+1. stashes uncommitted work (untracked files included);
+2. fast-forwards `main` and merges it into `local`; a conflicting merge is
+   aborted and reported, never left half done;
+3. runs `scripts/sync.py --apply` with the harness choices saved for this clone;
+4. restores the stash and leaves the checkout on `local`.
+
+`pre-push` refuses to publish `local`. To skip the submodule download on every
+pull: `git config agents.submodules false`.
+
 ## Pipeline
 
 ```text
@@ -69,12 +90,22 @@ The supported harness targets are:
 | Codex | `~/.codex` | Reads `~/.agents/skills` directly |
 | Antigravity | `~/.gemini` | Whole-folder link at `~/.gemini/config/skills` |
 
-The discovery also reports common unsupported or not-yet-configured harness
-directories such as Cursor, Kiro, and Copilot. Do not configure those unless a
-future adapter is documented here.
+Discovery also lists harnesses whose folder layout is not verified here: Hermes,
+Copilot, Cursor and Kiro at their standard `~/.<name>/skills` path, plus any
+`~/.<name>/skills` or `~/.config/<name>/skills` folder it finds. They get one
+link per skill and are marked `"verified": false`; mention that when asking.
 
-Ask the user which detected supported harnesses to configure. Do not infer
-consent from detection alone. Example answer: `claude,codex,antigravity`.
+Ask the user which detected harnesses to configure. Do not infer consent from
+detection alone. Example answer: `claude,codex,antigravity`; `all` and `none`
+also work.
+
+When no choice is saved, `scripts/sync.py --apply` (by hand, by the post-pull
+hook, or by an agent) links nothing, prints `CHOICE_REQUIRED: harnesses` with the
+detected list, and exits with code 3. The agent asks the user once, then runs the
+command below. The answer is saved in `.git/agents-sync.json` (never committed)
+and every later `--apply` and `git pull` reuses it without asking. To change it,
+run `python scripts/sync.py --reset-choices` and ask again; to keep chosen skills
+out of every harness on this machine add `--exclude name1,name2`.
 
 ## 3. Sync after confirmation
 
@@ -88,7 +119,7 @@ Replace the harness list with the user's answer. The sync is idempotent:
 
 - source skills are real directories at `skills/<name>/SKILL.md`;
 - canonical skills and mods under `.agents` are never symlinks or junctions;
-- Claude and OpenCode receive per-skill links;
+- Claude, OpenCode and every other per-skill harness receive one link per skill;
 - Codex reads the shared source directly;
 - Antigravity receives a whole-folder link;
 - shared commands are linked for Claude and OpenCode;
