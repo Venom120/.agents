@@ -1,6 +1,6 @@
 # Data flow
 
-The default flow the canvas starts from.
+The default flow the target diagram starts from.
 
 ```
 Backend
@@ -19,4 +19,4 @@ Rules on the arrows:
 - Arrows are the only allowed dependencies. A missing arrow is forbidden (a service must not reach the DB, a page must not reach the HTTP client).
 - Two-way arrows are request/response pairs; one-way arrows are pure dependencies (page -> components).
 
-The canvas starts from this diagram. The user redraws it to the shape they want, and the blueprint plan converts the codebase to match.
+The target diagram in `blueprint.md` starts from this. The user comments on it in Plannotator until it has the shape they want, and the blueprint plan converts the codebase to match.

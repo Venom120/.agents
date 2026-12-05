@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit a repo against the blueprint and write .blueprint/audit.json + .blueprint/canvas.html.
+"""Audit a repo against the blueprint and write .blueprint/audit.json + .blueprint/blueprint.md.
 
 Usage: python audit.py <repo> [--out DIR]
 Stdlib only. Read-only on the repo except the output folder (default <repo>/.blueprint).
@@ -12,8 +12,6 @@ from pathlib import Path
 
 SKIP = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", ".next", "worktrees",
         ".blueprint", "graphify-out", ".idea", ".vscode", "coverage", ".pytest_cache"}
-HERE = Path(__file__).resolve().parent
-CANVAS = HERE.parent / "canvas" / "blueprint-canvas.html"
 
 # (id, label, regex matched against relative posix paths, why)
 CHECKS = [
@@ -183,30 +181,31 @@ def run(repo: Path, out: Path):
     audit = {"repo": str(repo), "modules": mods, "checks": results,
              "summary": {"ok": count("OK"), "missing": count("MISSING"), "different": count("DIFFERENT"), "n/a": count("N/A")}}
     (out / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
-    (out / "canvas.html").write_text(build_canvas(repo, mods, files, dirs), encoding="utf-8")
+    (out / "blueprint.md").write_text(build_blueprint(repo, mods, files, dirs, results), encoding="utf-8")
     return audit
 
 
-def node(i, x, y, title, body, kind, w=240, h=150):
-    return {"id": f"n{i}", "x": x, "y": y, "w": w, "h": h, "title": title, "body": body, "kind": kind}
+def label(*lines):
+    """A quoted Mermaid label; <role> style placeholders must survive as text."""
+    esc = lambda t: t.replace('"', "'").replace("<", "#lt;").replace(">", "#gt;")
+    return '"' + "<br/>".join(esc(x) for x in lines) + '"'
 
 
-def build_canvas(repo: Path, mods, files, dirs):
-    nodes, edges, i = [], [], 1
-    # left: current structure, one node per module (first level + a few children)
-    y, col = 40, 0
-    for m in mods:
+def current_diagram(mods, files):
+    out = ["flowchart LR"]
+    for i, m in enumerate(mods):
         kids = sorted({f.split("/")[1] + ("/" if f.count("/") > 1 else "") for f in files
-                       if f.split("/")[0] == m["name"] and f.count("/") >= 1 and not f.split("/")[1].startswith(".")},
-                      key=lambda k: (not k.endswith("/"), k.lower()))[:10]  # folders first, no dotfiles
-        h = 60 + 18 * len(kids)
-        if y + h > 900:  # wrap into a new column so the board stays compact
-            y, col = 40, col + 1
-        nodes.append(node(i, 40 + col * 290, y, f"CURRENT {m['name']}/ ({m['kind']})", "\n".join(kids), "current", 260, h))
-        y += 30 + h
-        i += 1
-    # right: the default flow, named after the PROJECT's own folders and modules (never a forced stack)
-    cx = 80 + (col + 1) * 290
+                       if f.split("/")[0] == m["name"] and not f.split("/")[1].startswith(".env.local")},
+                      key=lambda k: (not k.endswith("/"), k.lower()))
+        kids = [k for k in kids if not k.startswith(".") or k.startswith(".env")]
+        docker = [k for k in kids if "Dockerfile" in k or k.startswith(".env")]
+        rest = [k for k in kids if k not in docker][:10]  # folders first; Dockerfiles and env files always shown
+        out.append(f"  c{i}[{label(m['name'] + '/ (' + m['kind'] + ')', *rest, *docker)}]")
+    return "\n".join(out)
+
+
+def target_diagram(mods, dirs):
+    """One group per module, holding its layers AND its Dockerfile, env examples and README."""
     dir_names = {d.rstrip("/").split("/")[-1] for d in dirs}
 
     def pick(rx, default):
@@ -214,70 +213,75 @@ def build_canvas(repo: Path, mods, files, dirs):
         found = sorted(n for n in dir_names if re.fullmatch(rx, n, re.I))
         return found[0] if found else default
 
-    kinds = {m["kind"] for m in mods}
-    empty = not (kinds & {"backend", "frontend"})  # new project: show everything
-    be, fe = empty or "backend" in kinds, empty or "frontend" in kinds
     routes, services = pick(r"routes|routers|controllers|handlers", "routes"), pick(r"services", "services")
     repos, dto = pick(r"repositories|repos", "repositories"), pick(r"dtos?|schemas", "dto")
     api, mock = pick(r"api|clients?|http", "api"), pick(r"mocks?", "mock")
     pages, comps = pick(r"pages|screens|views", "pages"), pick(r"components", "components")
-    flow = []
-    if be:
-        flow += [
-            ("DB", "tables / models", cx, 40),
-            ("Repository", f"{repos}/\n  only DB access", cx + 260, 40),
-            ("Service", f"{services}/\n  business rules", cx + 520, 40),
-            ("Routes", f"{routes}/<role>/\n  shared/ (if roles)", cx + 780, 40),
-            ("DTO", f"{dto}/<domain>/<Endpoint>\n  request + response union\n  MessageResponse | ErrorResponse", cx + 520, 480),
-        ]
-    if fe:
-        flow += [
-            ("API function", f"{api}/<role>/\n  {api}/shared/\n  if mock flag -> mock data", cx + 780, 260),
-            ("Mock data", f"{mock}/<domain>\n  typed with the DTO", cx + 780, 480),
-            ("Page", f"{pages}/<role>/", cx + 520, 260),
-            ("Components", f"{comps}/<area>/", cx + 260, 260),
-            ("Theme", "palettes + themed styles\n  theme provider / context\n  theme toggle", cx, 260),
-        ]
-    flow.append(("Docs / tests", "README.md per module\ndocs/guides/\ndocs/adr/\ntests (scoped + full)\nvalidate: top-down, horizontal, bottom-up", cx, 480))
-    flow.append(("Repo root", "docker-compose.yml\n  dev: bind mounts, reload\ndocker-compose-server.yml\n  server: no mounts\n  env via env_file;\n  inline = container-name host only\ndeploy hook", cx, 700))
-    mx = cx + 260
-    mod_nodes = []
-    for m in mods:
-        if m["kind"] not in ("backend", "frontend", "gateway"):
-            continue
-        extra = ("\n  server.Dockerfile (only if the server image\n    differs, e.g. a built bundle)" if m["kind"] == "frontend" else "")
-        env = "" if m["kind"] == "gateway" else "\n  .env.example\n  .env.server.example"
-        title = f"{m['name']} module" + (f" ({', '.join(m['stack'][:3])})" if m["stack"] else "")
-        flow.append((title, f"{m['name']}/\n  Dockerfile{extra}{env}\n  README.md", mx, 700))
-        mod_nodes.append(title)
-        mx += 260
-    ids = {}
-    for title, body, x, yy in flow:
-        nodes.append(node(i, x, yy, title, body, "target", 230, 150))
-        ids[title] = f"n{i}"
-        i += 1
-    e = 1
+    targets = [m for m in mods if m["kind"] in ("backend", "frontend", "gateway")]
+    if not any(m["kind"] in ("backend", "frontend") for m in targets):  # new project: show everything
+        targets = [{"name": n, "kind": k, "stack": []} for n, k in
+                   (("Backend", "backend"), ("Frontend", "frontend"), ("nginx", "gateway"))]
+    out, links, backs, fronts = ["flowchart TB"], [], [], []
+    for i, m in enumerate(targets):
+        g, kind = f"m{i}", m["kind"]
+        title = m["name"] + "/" + (f" ({', '.join(m['stack'][:3])})" if m["stack"] else "")
+        out.append(f"  subgraph {g}[{label(title)}]")
+        if kind == "backend":
+            backs.append(g)
+            parts = [("repo", (f"{repos}/", "only DB access")), ("svc", (f"{services}/", "business rules")),
+                     ("routes", (f"{routes}/<role>/", "shared/ (if roles)")),
+                     ("dto", (f"{dto}/<domain>/<Endpoint>", "MessageResponse | ErrorResponse"))]
+            files_ = ["Dockerfile", ".env.example", ".env.server.example", "README.md"]
+            links += [f"  db <-->|rows| {g}_repo", f"  {g}_repo <-->|DTO| {g}_svc", f"  {g}_svc <-->|DTO| {g}_routes",
+                      f"  {g}_svc --> {g}_dto", f"  {g}_routes --> {g}_dto"]
+        elif kind == "frontend":
+            fronts.append(g)
+            parts = [("page", (f"{pages}/<role>/",)), ("comp", (f"{comps}/<area>/",)),
+                     ("api", (f"{api}/<role>/", f"{api}/shared/")), ("mock", (f"{mock}/<domain>", "typed with the DTO")),
+                     ("theme", ("theme", "palettes, provider, toggle"))]
+            files_ = ["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".env.server.example", "README.md"]
+            links += [f"  {g}_page --> {g}_comp", f"  {g}_page --> {g}_api", f"  {g}_api <-->|DTO if mock flag| {g}_mock",
+                      f"  {g}_comp --> {g}_theme", f"  {g}_page --> {g}_theme"]
+        else:
+            parts, files_ = [], ["Dockerfile", "nginx.conf", "security-headers.conf"]
+        out += [f"    {g}_{key}[{label(*lines)}]" for key, lines in parts]
+        out += [f"    {g}_files[{label(*files_)}]", "  end"]
+    if backs:
+        out.append(f"  db[({label('DB: tables / models')})]")
+    links += [f"  {b}_routes <-->|DTO| {f}_api" for b in backs for f in fronts]
+    out.append(f"  subgraph root[{label('Repo root')}]")
+    out.append(f"    root_compose[{label('docker-compose.yml: dev, bind mounts, reload', 'docker-compose-server.yml: server, no mounts', 'env via env_file; inline = container-name host only', 'deploy hook')}]")
+    out.append(f"    root_docs[{label('docs/guides/', 'docs/adr/', 'tests (scoped + full)', 'validate: top-down, horizontal, bottom-up')}]")
+    out.append("  end")
+    links += [f"  root_compose -->|build + env_file| m{i}" for i in range(len(targets))]
+    return "\n".join(out + links)
 
-    def arrow(a, b, d, label=""):
-        nonlocal e
-        if a in ids and b in ids:
-            edges.append({"id": f"e{e}", "from": ids[a], "to": ids[b], "dir": d, "label": label})
-            e += 1
 
-    arrow("DB", "Repository", "bi")
-    arrow("Repository", "Service", "bi", "DTO")
-    arrow("Service", "Routes", "bi", "DTO")
-    arrow("Routes", "API function", "bi", "DTO")
-    arrow("API function", "Mock data", "bi", "DTO")
-    arrow("Page", "API function", "uni")
-    arrow("Page", "Components", "uni")
-    arrow("Components", "Theme", "uni")
-    arrow("Page", "Theme", "uni")
-    for t in mod_nodes:
-        arrow("Repo root", t, "uni", "build + env_file")
-    init = json.dumps({"version": 1, "nodes": nodes, "edges": edges}).replace("</", "<\\/")
-    html = CANVAS.read_text(encoding="utf-8")
-    return html.replace('/*__INIT__*/{"nodes":[],"edges":[]}', "/*__INIT__*/" + init)
+def build_blueprint(repo: Path, mods, files, dirs, results):
+    cell = lambda t: t.replace("|", "\\|")
+    rows = "\n".join(f"| {r['status']} | {cell(r['label'])} | {cell(r['why'])} |" for r in results)
+    current = f"```mermaid\n{current_diagram(mods, files)}\n```" if mods else "No module folders yet."
+    return f"""# Blueprint: {repo.name}
+
+Comment on any box, arrow or line to change the target: add, remove, rename, move, or change an arrow
+(`-->` one-way, `<-->` two-way). Approve when the target is right.
+
+## Current structure
+
+{current}
+
+## Target structure and data flow
+
+```mermaid
+{target_diagram(mods, dirs)}
+```
+
+## Checklist
+
+| Status | Item | Why |
+|---|---|---|
+{rows}
+"""
 
 
 def main():
@@ -296,7 +300,7 @@ def main():
             print(f"  module {m['name']}/: {m['kind']} ({', '.join(m['stack']) or 'stack unknown'})")
     for r in audit["checks"]:
         print(f"  [{r['status']:7}] {r['label']}" + (f"  e.g. {r['examples'][0]}" if r["examples"] else ""))
-    print(f"canvas: {out / 'canvas.html'}")
+    print(f"blueprint: {out / 'blueprint.md'}")
 
 
 if __name__ == "__main__":

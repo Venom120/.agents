@@ -1,6 +1,6 @@
 ---
 name: project-blueprint
-description: Audit any codebase against the reusable "blueprint" folder structure (DTO-first layering, mock/real API switch, RBAC shared folders, themed UI, docker dev/server, validator order, module READMEs), draw the current vs target data flow on an editable canvas, then turn the canvas into a Spec-Kit conversion plan. Also scaffolds a new project from bundled templates. Use when the user says "blueprint", "convert this project to our structure", "sync folder structure", "start a new project with our rules", or "draw the data flow".
+description: Audit any codebase against the reusable "blueprint" folder structure (DTO-first layering, mock/real API switch, RBAC shared folders, themed UI, docker dev/server, validator order, module READMEs), draw the current vs target data flow as diagrams reviewed in Plannotator, then turn the approved blueprint into a Spec-Kit conversion plan. Also scaffolds a new project from bundled templates. Use when the user says "blueprint", "convert this project to our structure", "sync folder structure", "start a new project with our rules", or "draw the data flow".
 ---
 
 # project-blueprint
@@ -9,7 +9,7 @@ description: Audit any codebase against the reusable "blueprint" folder structur
 This skill works for any project. **Always follow the project's own stack**: its languages, frameworks, package manager, folder names, naming style, test runner and ORM. Never introduce a framework, library, database or tool the project does not already use.
 - Detect first: `audit.py` reports each module's stack from its manifests and files. Use the project's real folder names (for example `handlers/` instead of `routes/`).
 - The files in `templates/` only illustrate a rule (shown in TypeScript, Python and Docker). Translate the idea into the project's own language and conventions; copy a template literally only when the project already uses that stack.
-- Rules that need a part the project lacks are `N/A` (no frontend means no theme or mock-switch checks and no frontend nodes on the canvas). Say so; never add the missing part just to satisfy the blueprint.
+- Rules that need a part the project lacks are `N/A` (no frontend means no theme or mock-switch checks and no frontend group in the diagram). Say so; never add the missing part just to satisfy the blueprint.
 - For a new project, ask the user for the stack of each module before writing any file.
 - Rules live in `reference/rules.md`; read it first.
 
@@ -37,10 +37,10 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 4. Report what was copied and what was left out. No commit.
 
 ### Mode B: audit and convert an existing project
-1. **Audit.** Run `python <skill>/scripts/audit.py <repo>`. It writes `<repo>/.blueprint/audit.json` and a pre-filled `<repo>/.blueprint/canvas.html` (current structure on the left, target on the right, the standard data flow in the middle). Show the checklist: per module, `OK` / `MISSING` / `DIFFERENT`.
+1. **Audit.** Run `python <skill>/scripts/audit.py <repo>`. It writes `<repo>/.blueprint/audit.json` and `<repo>/.blueprint/blueprint.md` (Mermaid diagrams of the current structure and the target data flow, one group per module with its Dockerfile, env examples and README inside, plus the checklist). Show the checklist: per module, `OK` / `MISSING` / `DIFFERENT`.
 2. **Research.** Read the code the audit points to (use `graphify` if installed). Trace the real data flow: DB -> repository -> service -> route -> api function -> page. Note where DTOs, mocks, roles, theme, docker, env and hooks live today. Write findings to `<repo>/.blueprint/research.md` (short: flow, gaps, risks).
-3. **Canvas.** Tell the user to open `<repo>/.blueprint/canvas.html` in a browser (`start` on Windows). They drag nodes, add nodes (type free text; one file or folder per line), draw one-way or two-way arrows, then press **Save** (writes `blueprint.json`; it is also downloaded as a fallback). Ask for the saved path. Wait.
-4. **Read the drawing.** Load `blueprint.json`: `nodes[{id,title,body,x,y}]`, `edges[{from,to,dir:uni|bi,label}]`. Each node is a target folder or file group; each arrow is an allowed dependency or data flow, and `bi` means two-way. Report anything unclear.
+3. **Review in Plannotator.** First edit `blueprint.md` with what research found (real folders, missing arrows). Then open it with the `plannotator` tool (`action: annotate`, `target: <repo>/.blueprint/blueprint.md`, `gate: true`), or without that tool `plannotator annotate <repo>/.blueprint/blueprint.md --gate --json` in the background. Never build a custom canvas or HTML page. If `plannotator` is not installed, ask before installing it; meanwhile show the file and take comments in chat. Wait.
+4. **Apply the comments.** Edit `blueprint.md` and reopen until approved. In the target diagram each group is a module, each box a folder or file group, each arrow an allowed dependency or data flow (`<-->` two-way). A module's Dockerfile, env examples and README stay inside its group, never in a separate one. Report anything unclear.
 5. **Clarify.** Ask the user (AskUserQuestion, recommended option first) about every gap: the change size (surgical / broader / ambitious), naming collisions, what to keep, what to delete, risky moves (schema, deploy, routes), test cadence. No open question may remain.
 6. **Plan via Spec-Kit** (if the speckit skills are not installed, write the same spec, plan and task list as markdown under `specs/` and ask for approval). Run `speckit-specify` -> `speckit-clarify` -> `speckit-plan` -> `speckit-tasks`. The plan must contain: a move table (old path -> new path), import fixes, DTO merges, mock switch wiring, docker/env/hook changes, README/guide creation, and a verification step per slice (`incremental-implementation`). Stop and wait for approval. Never run `speckit-implement` or move files in this skill.
 7. Report: skills used, files written in `.blueprint/`, open risks.
@@ -51,8 +51,7 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 - `reference/validate-and-tests.md`: validator order, fixtures vs bulk mock, test cadence.
 - `reference/adr-catalog.md`: reusable architectural decisions with one-line why.
 - `templates/`: `api/`, `dto/`, `mock/`, `theme/` (palette + context + toggle); `modules/<backend|frontend|nginx>/` (Dockerfile, server.Dockerfile where needed, `.env.example`, `.env.server.example`); `root/` (docker-compose.yml, docker-compose-server.yml, post-receive); `MODULE_README.md`.
-- `canvas/blueprint-canvas.html`: the editable canvas (no dependencies, no network).
-- `scripts/audit.py`: stdlib-only auditor and canvas generator.
+- `scripts/audit.py`: stdlib-only auditor and `blueprint.md` generator (`scripts/test_audit.py` checks it).
 
 ## Learn
 When the user corrects what this skill produced, propose a one-line change here (`train-skill`).
