@@ -13,29 +13,14 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (383)
+## Skills (115)
 
-- [ ] `adding-guardrails` — `skills\adding-guardrails`
 - [ ] `afk` — `skills\afk`
-- [ ] `agent-health-timeout` — `skills\agent-health-timeout`
-- [ ] `agent-permission-scoping` — `skills\agent-permission-scoping`
 - [ ] `agent-reach-skill` — `skills\agent-reach-skill`
-- [ ] `agent-session-isolation` — `skills\agent-session-isolation`
-- [ ] `agent-step-logging` — `skills\agent-step-logging`
-- [ ] `agent-supervisor-router` — `skills\agent-supervisor-router`
-- [ ] `agent-telemetry` — `skills\agent-telemetry`
-- [ ] `ai-behavior-trees-utility-ai` — `skills\ai-behavior-trees-utility-ai`
-- [ ] `anatomy` — `skills\anatomy`
 - [ ] `api-and-interface-design` — `skills\api-and-interface-design`
-- [ ] `apk-redteam-pipeline` — `skills\apk-redteam-pipeline`
 - [ ] `ask-matt` — `skills\ask-matt`
 - [ ] `astryx` — `skills\astryx`
-- [ ] `async-agent-background` — `skills\async-agent-background`
-- [ ] `audio-design` — `skills\audio-design`
 - [ ] `awwwards` — `skills\awwwards`
-- [ ] `banner-design` — `skills\banner-design`
-- [ ] `bb-local-toolkit` — `skills\bb-local-toolkit`
-- [ ] `bb-methodology` — `skills\bb-methodology`
 - [ ] `be-ambitious` — `skills\be-ambitious`
 - [ ] `better-accessibility` — `skills\better-accessibility`
 - [ ] `better-colors` — `skills\better-colors`
@@ -45,60 +30,18 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `better-typography` — `skills\better-typography`
 - [ ] `better-ui` — `skills\better-ui`
 - [ ] `better-writing` — `skills\better-writing`
-- [ ] `bevy-ecs` — `skills\bevy-ecs`
-- [ ] `brag` — `skills\brag`
-- [ ] `brag-slim` — `skills\brag-slim`
-- [ ] `brand` — `skills\brand`
-- [ ] `brandkit` — `skills\brandkit`
 - [ ] `break` — `skills\break`
 - [ ] `browser-testing-with-devtools` — `skills\browser-testing-with-devtools`
-- [ ] `bug-bounty` — `skills\bug-bounty`
-- [ ] `bugcrowd-reporting` — `skills\bugcrowd-reporting`
-- [ ] `build-design` — `skills\build-design`
-- [ ] `building-agents` — `skills\building-agents`
-- [ ] `building-teams` — `skills\building-teams`
-- [ ] `building-tools` — `skills\building-tools`
-- [ ] `calendar-scheduling-tool` — `skills\calendar-scheduling-tool`
-- [ ] `callback-tracing-handler` — `skills\callback-tracing-handler`
-- [ ] `camera-systems` — `skills\camera-systems`
-- [ ] `card-game` — `skills\card-game`
-- [ ] `chain-of-thought-prompting` — `skills\chain-of-thought-prompting`
-- [ ] `chat-model-configuration` — `skills\chat-model-configuration`
 - [ ] `ci-cd-and-automation` — `skills\ci-cd-and-automation`
-- [ ] `claude-animated-shorts` — `skills\claude-animated-shorts`
-- [ ] `cloud-iam-deep` — `skills\cloud-iam-deep`
-- [ ] `code-execution-sandbox` — `skills\code-execution-sandbox`
 - [ ] `code-review-and-quality` — `skills\code-review-and-quality`
 - [ ] `code-simplification` — `skills\code-simplification`
-- [ ] `common-agent-patterns` — `skills\common-agent-patterns`
-- [ ] `company-intel` — `skills\company-intel`
 - [ ] `context-engineering` — `skills\context-engineering`
-- [ ] `context-window-management` — `skills\context-window-management`
-- [ ] `conversation-memory` — `skills\conversation-memory`
-- [ ] `conversation-state-db` — `skills\conversation-state-db`
 - [ ] `convert-documents-to-markdown` — `skills\convert-documents-to-markdown`
-- [ ] `core-viva` — `skills\core-viva`
 - [ ] `cost-routing` — `skills\cost-routing`
-- [ ] `cracked-profile` — `skills\cracked-profile`
-- [ ] `create-game-assets` — `skills\create-game-assets`
-- [ ] `database-query-tool` — `skills\database-query-tool`
 - [ ] `debugging-and-error-recovery` — `skills\debugging-and-error-recovery`
-- [ ] `defend-my-project` — `skills\defend-my-project`
-- [ ] `defold-core` — `skills\defold-core`
 - [ ] `deploy-to-vercel` — `skills\deploy-to-vercel`
 - [ ] `deprecation-and-migration` — `skills\deprecation-and-migration`
-- [ ] `design` — `skills\design`
-- [ ] `design-system` — `skills\design-system`
-- [ ] `design-taste-frontend` — `skills\design-taste-frontend`
-- [ ] `design-taste-frontend-v1` — `skills\design-taste-frontend-v1`
-- [ ] `dialogue-systems` — `skills\dialogue-systems`
-- [ ] `dimensional-drawing` — `skills\dimensional-drawing`
-- [ ] `dimensional-drawing-motion` — `skills\dimensional-drawing-motion`
-- [ ] `document-loaders` — `skills\document-loaders`
-- [ ] `document-reranking` — `skills\document-reranking`
 - [ ] `documentation-and-adrs` — `skills\documentation-and-adrs`
-- [ ] `earshot` — `skills\earshot`
-- [ ] `ebitengine-game` — `skills\ebitengine-game`
 - [ ] `egm-bootstrap` — `skills\egm-bootstrap`
 - [ ] `egm-brainstorm` — `skills\egm-brainstorm`
 - [ ] `egm-draft` — `skills\egm-draft`
@@ -107,128 +50,24 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `egm-resolve` — `skills\egm-resolve`
 - [ ] `egm-review` — `skills\egm-review`
 - [ ] `egm-review-loop` — `skills\egm-review-loop`
-- [ ] `email-notification-tool` — `skills\email-notification-tool`
-- [ ] `embedding-model-ingestion` — `skills\embedding-model-ingestion`
-- [ ] `enterprise-vpn-attack` — `skills\enterprise-vpn-attack`
-- [ ] `evidence-hygiene` — `skills\evidence-hygiene`
 - [ ] `explain-interface` — `skills\explain-interface`
-- [ ] `exploit-completion` — `skills\exploit-completion`
-- [ ] `fallback-model-chain` — `skills\fallback-model-chain`
 - [ ] `fastapi` — `skills\fastapi`
 - [ ] `fastapi-templates` — `skills\fastapi-templates`
-- [ ] `few-shot-injection` — `skills\few-shot-injection`
-- [ ] `filesystem-tool` — `skills\filesystem-tool`
 - [ ] `find-skills` — `skills\find-skills`
-- [ ] `fps-shooter` — `skills\fps-shooter`
 - [ ] `frontend-ui-engineering` — `skills\frontend-ui-engineering`
-- [ ] `game-ai` — `skills\game-ai`
-- [ ] `game-feel` — `skills\game-feel`
-- [ ] `game-ui-ux` — `skills\game-ui-ux`
 - [ ] `git-workflow-and-versioning` — `skills\git-workflow-and-versioning`
-- [ ] `github-glowup` — `skills\github-glowup`
-- [ ] `godot-2d-movement` — `skills\godot-2d-movement`
-- [ ] `godot-3d-essentials` — `skills\godot-3d-essentials`
-- [ ] `godot-animation` — `skills\godot-animation`
-- [ ] `godot-audio` — `skills\godot-audio`
-- [ ] `godot-csharp` — `skills\godot-csharp`
-- [ ] `godot-export` — `skills\godot-export`
-- [ ] `godot-gdscript` — `skills\godot-gdscript`
-- [ ] `godot-gdscript-headless-testing` — `skills\godot-gdscript-headless-testing`
-- [ ] `godot-multiplayer` — `skills\godot-multiplayer`
-- [ ] `godot-nodes-scenes` — `skills\godot-nodes-scenes`
-- [ ] `godot-physics` — `skills\godot-physics`
-- [ ] `godot-resources` — `skills\godot-resources`
-- [ ] `godot-shaders` — `skills\godot-shaders`
-- [ ] `godot-signals-groups` — `skills\godot-signals-groups`
-- [ ] `godot-tilemap` — `skills\godot-tilemap`
-- [ ] `godot-ui-control` — `skills\godot-ui-control`
-- [ ] `gpt-taste` — `skills\gpt-taste`
 - [ ] `grill-me` — `skills\grill-me`
 - [ ] `grill-with-docs` — `skills\grill-with-docs`
 - [ ] `grilling` — `skills\grilling`
 - [ ] `hallmark` — `skills\hallmark`
-- [ ] `high-end-visual-design` — `skills\high-end-visual-design`
-- [ ] `hr-round` — `skills\hr-round`
-- [ ] `human-in-the-loop` — `skills\human-in-the-loop`
-- [ ] `hunt-api-misconfig` — `skills\hunt-api-misconfig`
-- [ ] `hunt-aspnet` — `skills\hunt-aspnet`
-- [ ] `hunt-ato` — `skills\hunt-ato`
-- [ ] `hunt-auth-bypass` — `skills\hunt-auth-bypass`
-- [ ] `hunt-brute-force` — `skills\hunt-brute-force`
-- [ ] `hunt-business-logic` — `skills\hunt-business-logic`
-- [ ] `hunt-cache-poison` — `skills\hunt-cache-poison`
-- [ ] `hunt-captcha-bypass` — `skills\hunt-captcha-bypass`
-- [ ] `hunt-cicd` — `skills\hunt-cicd`
-- [ ] `hunt-clickjacking` — `skills\hunt-clickjacking`
-- [ ] `hunt-cloud-misconfig` — `skills\hunt-cloud-misconfig`
-- [ ] `hunt-cors` — `skills\hunt-cors`
-- [ ] `hunt-csrf` — `skills\hunt-csrf`
-- [ ] `hunt-deserialization` — `skills\hunt-deserialization`
-- [ ] `hunt-dispatch` — `skills\hunt-dispatch`
-- [ ] `hunt-dom` — `skills\hunt-dom`
-- [ ] `hunt-exceptional-conditions` — `skills\hunt-exceptional-conditions`
-- [ ] `hunt-file-upload` — `skills\hunt-file-upload`
-- [ ] `hunt-fintech-graphql` — `skills\hunt-fintech-graphql`
-- [ ] `hunt-forgot-password` — `skills\hunt-forgot-password`
-- [ ] `hunt-graphql` — `skills\hunt-graphql`
-- [ ] `hunt-grpc` — `skills\hunt-grpc`
-- [ ] `hunt-host-header` — `skills\hunt-host-header`
-- [ ] `hunt-html-injection` — `skills\hunt-html-injection`
-- [ ] `hunt-http-smuggling` — `skills\hunt-http-smuggling`
-- [ ] `hunt-idor` — `skills\hunt-idor`
-- [ ] `hunt-jwt-crypto` — `skills\hunt-jwt-crypto`
-- [ ] `hunt-k8s` — `skills\hunt-k8s`
-- [ ] `hunt-laravel` — `skills\hunt-laravel`
-- [ ] `hunt-ldap` — `skills\hunt-ldap`
-- [ ] `hunt-lfi` — `skills\hunt-lfi`
-- [ ] `hunt-llm-ai` — `skills\hunt-llm-ai`
-- [ ] `hunt-mfa-bypass` — `skills\hunt-mfa-bypass`
-- [ ] `hunt-misc` — `skills\hunt-misc`
-- [ ] `hunt-nextjs` — `skills\hunt-nextjs`
-- [ ] `hunt-nodejs` — `skills\hunt-nodejs`
-- [ ] `hunt-nosqli` — `skills\hunt-nosqli`
-- [ ] `hunt-ntlm-info` — `skills\hunt-ntlm-info`
-- [ ] `hunt-oauth` — `skills\hunt-oauth`
-- [ ] `hunt-open-redirect` — `skills\hunt-open-redirect`
-- [ ] `hunt-race-condition` — `skills\hunt-race-condition`
-- [ ] `hunt-rag-vector` — `skills\hunt-rag-vector`
-- [ ] `hunt-rce` — `skills\hunt-rce`
-- [ ] `hunt-saml` — `skills\hunt-saml`
-- [ ] `hunt-session` — `skills\hunt-session`
-- [ ] `hunt-shadow-api` — `skills\hunt-shadow-api`
-- [ ] `hunt-sharepoint` — `skills\hunt-sharepoint`
-- [ ] `hunt-source-leak` — `skills\hunt-source-leak`
-- [ ] `hunt-spa-api` — `skills\hunt-spa-api`
-- [ ] `hunt-springboot` — `skills\hunt-springboot`
-- [ ] `hunt-sqli` — `skills\hunt-sqli`
-- [ ] `hunt-ssrf` — `skills\hunt-ssrf`
-- [ ] `hunt-ssti` — `skills\hunt-ssti`
-- [ ] `hunt-subdomain` — `skills\hunt-subdomain`
-- [ ] `hunt-tls-network` — `skills\hunt-tls-network`
-- [ ] `hunt-websocket` — `skills\hunt-websocket`
-- [ ] `hunt-xss` — `skills\hunt-xss`
-- [ ] `hunt-xxe` — `skills\hunt-xxe`
-- [ ] `hybrid-search` — `skills\hybrid-search`
 - [ ] `i-have-adhd` — `skills\i-have-adhd`
 - [ ] `idea-refine` — `skills\idea-refine`
-- [ ] `image-to-code` — `skills\image-to-code`
-- [ ] `imagegen-frontend-mobile` — `skills\imagegen-frontend-mobile`
-- [ ] `imagegen-frontend-web` — `skills\imagegen-frontend-web`
-- [ ] `img2threejs` — `skills\img2threejs`
 - [ ] `impeccable` — `skills\impeccable`
 - [ ] `implement` — `skills\implement`
 - [ ] `incremental-implementation` — `skills\incremental-implementation`
-- [ ] `industrial-brutalist-ui` — `skills\industrial-brutalist-ui`
 - [ ] `init-playbook` — `skills\init-playbook`
-- [ ] `input-systems` — `skills\input-systems`
-- [ ] `inspecting-streams` — `skills\inspecting-streams`
-- [ ] `integrating-with-lauren` — `skills\integrating-with-lauren`
 - [ ] `interface-review` — `skills\interface-review`
-- [ ] `ios-redteam-pipeline` — `skills\ios-redteam-pipeline`
-- [ ] `jd-match` — `skills\jd-match`
-- [ ] `json-schema-enforcement` — `skills\json-schema-enforcement`
 - [ ] `karpathy-guidelines` — `skills\karpathy-guidelines`
-- [ ] `level-design` — `skills\level-design`
 - [ ] `li-audit` — `skills\li-audit`
 - [ ] `li-carousel` — `skills\li-carousel`
 - [ ] `li-comment` — `skills\li-comment`
@@ -240,37 +79,12 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `li-profile` — `skills\li-profile`
 - [ ] `li-reply` — `skills\li-reply`
 - [ ] `li-repurpose` — `skills\li-repurpose`
-- [ ] `liquid-glass` — `skills\liquid-glass`
 - [ ] `llm-council` — `skills\llm-council`
-- [ ] `llm-provider-connection` — `skills\llm-provider-connection`
-- [ ] `llm-rate-limiting` — `skills\llm-rate-limiting`
-- [ ] `long-term-vector-memory` — `skills\long-term-vector-memory`
-- [ ] `love2d-core` — `skills\love2d-core`
-- [ ] `m365-entra-attack` — `skills\m365-entra-attack`
-- [ ] `make-it-hireable` — `skills\make-it-hireable`
-- [ ] `managing-memory` — `skills\managing-memory`
 - [ ] `mcp-builder` — `skills\mcp-builder`
-- [ ] `meme-coin-audit` — `skills\meme-coin-audit`
-- [ ] `mid-engagement-ir-detection` — `skills\mid-engagement-ir-detection`
-- [ ] `migrating-to-lauren-ai` — `skills\migrating-to-lauren-ai`
-- [ ] `minimalist-ui` — `skills\minimalist-ui`
-- [ ] `multi-agent-delegation` — `skills\multi-agent-delegation`
-- [ ] `multi-tool-orchestration` — `skills\multi-tool-orchestration`
-- [ ] `multi-turn-tool-state` — `skills\multi-turn-tool-state`
-- [ ] `oa-sim` — `skills\oa-sim`
 - [ ] `observability-and-instrumentation` — `skills\observability-and-instrumentation`
-- [ ] `offensive-osint` — `skills\offensive-osint`
-- [ ] `offer-decode` — `skills\offer-decode`
-- [ ] `okta-attack` — `skills\okta-attack`
 - [ ] `open-code-review` — `skills\open-code-review`
 - [ ] `open-code-review-delegate` — `skills\open-code-review-delegate`
-- [ ] `openmotion` — `skills\openmotion`
-- [ ] `osint-methodology` — `skills\osint-methodology`
-- [ ] `output-guardrails` — `skills\output-guardrails`
-- [ ] `pattern-coach` — `skills\pattern-coach`
 - [ ] `performance-optimization` — `skills\performance-optimization`
-- [ ] `physics-tuning` — `skills\physics-tuning`
-- [ ] `plan-and-execute-agent` — `skills\plan-and-execute-agent`
 - [ ] `planning-and-task-breakdown` — `skills\planning-and-task-breakdown`
 - [ ] `plannotator` — `skills\plannotator`
 - [ ] `plannotator-annotate` — `skills\plannotator-annotate`
@@ -280,124 +94,296 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `plannotator-review` — `skills\plannotator-review`
 - [ ] `plannotator-setup-goal` — `skills\plannotator-setup-goal`
 - [ ] `plannotator-visual-explainer` — `skills\plannotator-visual-explainer`
-- [ ] `platformer` — `skills\platformer`
-- [ ] `prep-plan` — `skills\prep-plan`
-- [ ] `procedural-gen` — `skills\procedural-gen`
-- [ ] `prompt-injection-defense` — `skills\prompt-injection-defense`
-- [ ] `prompt-versioning` — `skills\prompt-versioning`
-- [ ] `puzzle` — `skills\puzzle`
-- [ ] `pygame-core` — `skills\pygame-core`
-- [ ] `rag-pipeline` — `skills\rag-pipeline`
-- [ ] `react-agent-loop` — `skills\react-agent-loop`
-- [ ] `real-sound` — `skills\real-sound`
-- [ ] `reanimate` — `skills\reanimate`
-- [ ] `recon-scope-triage` — `skills\recon-scope-triage`
-- [ ] `redteam-mindset` — `skills\redteam-mindset`
-- [ ] `redteam-report-template` — `skills\redteam-report-template`
-- [ ] `referral-dm` — `skills\referral-dm`
-- [ ] `regression-hunting` — `skills\regression-hunting`
-- [ ] `rejection-review` — `skills\rejection-review`
-- [ ] `report-writing` — `skills\report-writing`
-- [ ] `response-validation-retry` — `skills\response-validation-retry`
-- [ ] `rest-api-tool` — `skills\rest-api-tool`
-- [ ] `resume-blueprint` — `skills\resume-blueprint`
-- [ ] `roast-my-resume` — `skills\roast-my-resume`
-- [ ] `roblox-characters` — `skills\roblox-characters`
-- [ ] `roblox-datastores` — `skills\roblox-datastores`
-- [ ] `roblox-luau` — `skills\roblox-luau`
-- [ ] `roblox-networking` — `skills\roblox-networking`
-- [ ] `roblox-physics` — `skills\roblox-physics`
-- [ ] `roblox-simulator-economy` — `skills\roblox-simulator-economy`
-- [ ] `roblox-studio-workflow` — `skills\roblox-studio-workflow`
-- [ ] `roblox-ui` — `skills\roblox-ui`
-- [ ] `roguelike` — `skills\roguelike`
-- [ ] `router` — `skills\router`
-- [ ] `rpg` — `skills\rpg`
-- [ ] `ruflo` — `skills\ruflo`
-- [ ] `save-systems` — `skills\save-systems`
-- [ ] `securing-agents` — `skills\securing-agents`
+- [ ] `project-blueprint` — `skills\project-blueprint`
+- [ ] `rebuild-combos` — `skills\rebuild-combos`
 - [ ] `security-and-hardening` — `skills\security-and-hardening`
-- [ ] `security-arsenal` — `skills\security-arsenal`
 - [ ] `security-audit` — `skills\security-audit`
-- [ ] `semantic-cache` — `skills\semantic-cache`
 - [ ] `session-teams` — `skills\session-teams`
-- [ ] `setup-cracked` — `skills\setup-cracked`
 - [ ] `setup-matt-pocock-skills` — `skills\setup-matt-pocock-skills`
-- [ ] `shader-programming` — `skills\shader-programming`
 - [ ] `shipping-and-launch` — `skills\shipping-and-launch`
 - [ ] `skill-cleanup` — `skills\skill-cleanup`
-- [ ] `slides` — `skills\slides`
 - [ ] `source-driven-development` — `skills\source-driven-development`
 - [ ] `spec-driven-development` — `skills\spec-driven-development`
 - [ ] `sqlmodel` — `skills\sqlmodel`
 - [ ] `state-machine` — `skills\state-machine`
-- [ ] `stitch-design-taste` — `skills\stitch-design-taste`
 - [ ] `stop-slop` — `skills\stop-slop`
-- [ ] `streaming-response-handler` — `skills\streaming-response-handler`
-- [ ] `structured-output-parsing` — `skills\structured-output-parsing`
-- [ ] `sub-agent-spawning` — `skills\sub-agent-spawning`
-- [ ] `supply-chain-attack-recon` — `skills\supply-chain-attack-recon`
-- [ ] `survival-crafting` — `skills\survival-crafting`
-- [ ] `system-design-mock` — `skills\system-design-mock`
-- [ ] `system-prompt-templating` — `skills\system-prompt-templating`
 - [ ] `tdd` — `skills\tdd`
 - [ ] `test-driven-development` — `skills\test-driven-development`
-- [ ] `testing-agents` — `skills\testing-agents`
-- [ ] `text-splitting` — `skills\text-splitting`
 - [ ] `to-spec` — `skills\to-spec`
 - [ ] `to-tickets` — `skills\to-tickets`
-- [ ] `token-usage-budget` — `skills\token-usage-budget`
-- [ ] `tool-function-calling` — `skills\tool-function-calling`
-- [ ] `tower-defense` — `skills\tower-defense`
 - [ ] `train-skill` — `skills\train-skill`
 - [ ] `triage` — `skills\triage`
-- [ ] `triage-validation` — `skills\triage-validation`
-- [ ] `ui-styling` — `skills\ui-styling`
-- [ ] `ui-ux-pro-max` — `skills\ui-ux-pro-max`
-- [ ] `unity-animation` — `skills\unity-animation`
-- [ ] `unity-build-pipeline` — `skills\unity-build-pipeline`
-- [ ] `unity-build-size` — `skills\unity-build-size`
-- [ ] `unity-csharp-scripting` — `skills\unity-csharp-scripting`
-- [ ] `unity-input-system` — `skills\unity-input-system`
-- [ ] `unity-navmesh` — `skills\unity-navmesh`
-- [ ] `unity-physics` — `skills\unity-physics`
 - [ ] `unslop` — `skills\unslop`
 - [ ] `upskill` — `skills\upskill`
 - [ ] `using-agent-skills` — `skills\using-agent-skills`
 - [ ] `variant` — `skills\variant`
-- [ ] `vector-store-integration` — `skills\vector-store-integration`
 - [ ] `vercel-cli-with-tokens` — `skills\vercel-cli-with-tokens`
 - [ ] `vercel-composition-patterns` — `skills\vercel-composition-patterns`
 - [ ] `vercel-optimize` — `skills\vercel-optimize`
 - [ ] `vercel-react-best-practices` — `skills\vercel-react-best-practices`
 - [ ] `vercel-react-native-skills` — `skills\vercel-react-native-skills`
 - [ ] `vercel-react-view-transitions` — `skills\vercel-react-view-transitions`
-- [ ] `visual-novel` — `skills\visual-novel`
-- [ ] `vmware-vcenter-attack` — `skills\vmware-vcenter-attack`
-- [ ] `watch` — `skills\watch`
-- [ ] `watch-editor` — `skills\watch-editor`
 - [ ] `wayfinder` — `skills\wayfinder`
 - [ ] `web-design-guidelines` — `skills\web-design-guidelines`
-- [ ] `web-search-tool` — `skills\web-search-tool`
-- [ ] `web2-recon` — `skills\web2-recon`
-- [ ] `web3-audit` — `skills\web3-audit`
 - [ ] `webapp-testing` — `skills\webapp-testing`
-- [ ] `what-if-animation` — `skills\what-if-animation`
 - [ ] `writing-beats` — `skills\writing-beats`
 - [ ] `writing-for-agents` — `skills\writing-for-agents`
 - [ ] `writing-fragments` — `skills\writing-fragments`
 - [ ] `writing-shape` — `skills\writing-shape`
-- [ ] `yt-audit` — `skills\yt-audit`
-- [ ] `yt-chapters` — `skills\yt-chapters`
-- [ ] `yt-comment` — `skills\yt-comment`
-- [ ] `yt-edit` — `skills\yt-edit`
-- [ ] `yt-package` — `skills\yt-package`
-- [ ] `yt-plan` — `skills\yt-plan`
-- [ ] `yt-retention` — `skills\yt-retention`
-- [ ] `yt-script` — `skills\yt-script`
-- [ ] `yt-seo` — `skills\yt-seo`
-- [ ] `yt-shorts` — `skills\yt-shorts`
-- [ ] `yt-viral` — `skills\yt-viral`
+
+## Library (251, off globally, linked per project)
+
+- `anatomy` — `library/design-media/anatomy`
+- `banner-design` — `library/design-media/banner-design`
+- `brag` — `library/design-media/brag`
+- `brag-slim` — `library/design-media/brag-slim`
+- `brand` — `library/design-media/brand`
+- `brandkit` — `library/design-media/brandkit`
+- `build-design` — `library/design-media/build-design`
+- `claude-animated-shorts` — `library/design-media/claude-animated-shorts`
+- `design` — `library/design-media/design`
+- `design-system` — `library/design-media/design-system`
+- `design-taste-frontend` — `library/design-media/design-taste-frontend`
+- `design-taste-frontend-v1` — `library/design-media/design-taste-frontend-v1`
+- `dimensional-drawing` — `library/design-media/dimensional-drawing`
+- `dimensional-drawing-motion` — `library/design-media/dimensional-drawing-motion`
+- `earshot` — `library/design-media/earshot`
+- `gpt-taste` — `library/design-media/gpt-taste`
+- `high-end-visual-design` — `library/design-media/high-end-visual-design`
+- `image-to-code` — `library/design-media/image-to-code`
+- `imagegen-frontend-mobile` — `library/design-media/imagegen-frontend-mobile`
+- `imagegen-frontend-web` — `library/design-media/imagegen-frontend-web`
+- `img2threejs` — `library/design-media/img2threejs`
+- `industrial-brutalist-ui` — `library/design-media/industrial-brutalist-ui`
+- `liquid-glass` — `library/design-media/liquid-glass`
+- `minimalist-ui` — `library/design-media/minimalist-ui`
+- `openmotion` — `library/design-media/openmotion`
+- `real-sound` — `library/design-media/real-sound`
+- `reanimate` — `library/design-media/reanimate`
+- `slides` — `library/design-media/slides`
+- `stitch-design-taste` — `library/design-media/stitch-design-taste`
+- `ui-styling` — `library/design-media/ui-styling`
+- `ui-ux-pro-max` — `library/design-media/ui-ux-pro-max`
+- `watch` — `library/design-media/watch`
+- `watch-editor` — `library/design-media/watch-editor`
+- `what-if-animation` — `library/design-media/what-if-animation`
+- `ai-behavior-trees-utility-ai` — `library/games/ai-behavior-trees-utility-ai`
+- `audio-design` — `library/games/audio-design`
+- `bevy-ecs` — `library/games/bevy-ecs`
+- `camera-systems` — `library/games/camera-systems`
+- `card-game` — `library/games/card-game`
+- `create-game-assets` — `library/games/create-game-assets`
+- `defold-core` — `library/games/defold-core`
+- `dialogue-systems` — `library/games/dialogue-systems`
+- `ebitengine-game` — `library/games/ebitengine-game`
+- `fps-shooter` — `library/games/fps-shooter`
+- `game-ai` — `library/games/game-ai`
+- `game-feel` — `library/games/game-feel`
+- `game-ui-ux` — `library/games/game-ui-ux`
+- `godot-2d-movement` — `library/games/godot-2d-movement`
+- `godot-3d-essentials` — `library/games/godot-3d-essentials`
+- `godot-animation` — `library/games/godot-animation`
+- `godot-audio` — `library/games/godot-audio`
+- `godot-csharp` — `library/games/godot-csharp`
+- `godot-export` — `library/games/godot-export`
+- `godot-gdscript` — `library/games/godot-gdscript`
+- `godot-gdscript-headless-testing` — `library/games/godot-gdscript-headless-testing`
+- `godot-multiplayer` — `library/games/godot-multiplayer`
+- `godot-nodes-scenes` — `library/games/godot-nodes-scenes`
+- `godot-physics` — `library/games/godot-physics`
+- `godot-resources` — `library/games/godot-resources`
+- `godot-shaders` — `library/games/godot-shaders`
+- `godot-signals-groups` — `library/games/godot-signals-groups`
+- `godot-tilemap` — `library/games/godot-tilemap`
+- `godot-ui-control` — `library/games/godot-ui-control`
+- `input-systems` — `library/games/input-systems`
+- `level-design` — `library/games/level-design`
+- `love2d-core` — `library/games/love2d-core`
+- `physics-tuning` — `library/games/physics-tuning`
+- `platformer` — `library/games/platformer`
+- `procedural-gen` — `library/games/procedural-gen`
+- `puzzle` — `library/games/puzzle`
+- `pygame-core` — `library/games/pygame-core`
+- `roblox-characters` — `library/games/roblox-characters`
+- `roblox-datastores` — `library/games/roblox-datastores`
+- `roblox-luau` — `library/games/roblox-luau`
+- `roblox-networking` — `library/games/roblox-networking`
+- `roblox-physics` — `library/games/roblox-physics`
+- `roblox-simulator-economy` — `library/games/roblox-simulator-economy`
+- `roblox-studio-workflow` — `library/games/roblox-studio-workflow`
+- `roblox-ui` — `library/games/roblox-ui`
+- `roguelike` — `library/games/roguelike`
+- `router` — `library/games/router`
+- `rpg` — `library/games/rpg`
+- `save-systems` — `library/games/save-systems`
+- `shader-programming` — `library/games/shader-programming`
+- `survival-crafting` — `library/games/survival-crafting`
+- `tower-defense` — `library/games/tower-defense`
+- `unity-animation` — `library/games/unity-animation`
+- `unity-build-pipeline` — `library/games/unity-build-pipeline`
+- `unity-build-size` — `library/games/unity-build-size`
+- `unity-csharp-scripting` — `library/games/unity-csharp-scripting`
+- `unity-input-system` — `library/games/unity-input-system`
+- `unity-navmesh` — `library/games/unity-navmesh`
+- `unity-physics` — `library/games/unity-physics`
+- `visual-novel` — `library/games/visual-novel`
+- `adding-guardrails` — `library/llm-agents/adding-guardrails`
+- `agent-health-timeout` — `library/llm-agents/agent-health-timeout`
+- `agent-permission-scoping` — `library/llm-agents/agent-permission-scoping`
+- `agent-session-isolation` — `library/llm-agents/agent-session-isolation`
+- `agent-step-logging` — `library/llm-agents/agent-step-logging`
+- `agent-supervisor-router` — `library/llm-agents/agent-supervisor-router`
+- `agent-telemetry` — `library/llm-agents/agent-telemetry`
+- `async-agent-background` — `library/llm-agents/async-agent-background`
+- `building-agents` — `library/llm-agents/building-agents`
+- `building-teams` — `library/llm-agents/building-teams`
+- `building-tools` — `library/llm-agents/building-tools`
+- `calendar-scheduling-tool` — `library/llm-agents/calendar-scheduling-tool`
+- `callback-tracing-handler` — `library/llm-agents/callback-tracing-handler`
+- `chain-of-thought-prompting` — `library/llm-agents/chain-of-thought-prompting`
+- `chat-model-configuration` — `library/llm-agents/chat-model-configuration`
+- `code-execution-sandbox` — `library/llm-agents/code-execution-sandbox`
+- `common-agent-patterns` — `library/llm-agents/common-agent-patterns`
+- `context-window-management` — `library/llm-agents/context-window-management`
+- `conversation-memory` — `library/llm-agents/conversation-memory`
+- `conversation-state-db` — `library/llm-agents/conversation-state-db`
+- `database-query-tool` — `library/llm-agents/database-query-tool`
+- `document-loaders` — `library/llm-agents/document-loaders`
+- `document-reranking` — `library/llm-agents/document-reranking`
+- `email-notification-tool` — `library/llm-agents/email-notification-tool`
+- `embedding-model-ingestion` — `library/llm-agents/embedding-model-ingestion`
+- `fallback-model-chain` — `library/llm-agents/fallback-model-chain`
+- `few-shot-injection` — `library/llm-agents/few-shot-injection`
+- `filesystem-tool` — `library/llm-agents/filesystem-tool`
+- `human-in-the-loop` — `library/llm-agents/human-in-the-loop`
+- `hybrid-search` — `library/llm-agents/hybrid-search`
+- `inspecting-streams` — `library/llm-agents/inspecting-streams`
+- `integrating-with-lauren` — `library/llm-agents/integrating-with-lauren`
+- `json-schema-enforcement` — `library/llm-agents/json-schema-enforcement`
+- `llm-provider-connection` — `library/llm-agents/llm-provider-connection`
+- `llm-rate-limiting` — `library/llm-agents/llm-rate-limiting`
+- `long-term-vector-memory` — `library/llm-agents/long-term-vector-memory`
+- `managing-memory` — `library/llm-agents/managing-memory`
+- `migrating-to-lauren-ai` — `library/llm-agents/migrating-to-lauren-ai`
+- `multi-agent-delegation` — `library/llm-agents/multi-agent-delegation`
+- `multi-tool-orchestration` — `library/llm-agents/multi-tool-orchestration`
+- `multi-turn-tool-state` — `library/llm-agents/multi-turn-tool-state`
+- `output-guardrails` — `library/llm-agents/output-guardrails`
+- `plan-and-execute-agent` — `library/llm-agents/plan-and-execute-agent`
+- `prompt-injection-defense` — `library/llm-agents/prompt-injection-defense`
+- `prompt-versioning` — `library/llm-agents/prompt-versioning`
+- `rag-pipeline` — `library/llm-agents/rag-pipeline`
+- `react-agent-loop` — `library/llm-agents/react-agent-loop`
+- `response-validation-retry` — `library/llm-agents/response-validation-retry`
+- `rest-api-tool` — `library/llm-agents/rest-api-tool`
+- `securing-agents` — `library/llm-agents/securing-agents`
+- `semantic-cache` — `library/llm-agents/semantic-cache`
+- `streaming-response-handler` — `library/llm-agents/streaming-response-handler`
+- `structured-output-parsing` — `library/llm-agents/structured-output-parsing`
+- `sub-agent-spawning` — `library/llm-agents/sub-agent-spawning`
+- `system-prompt-templating` — `library/llm-agents/system-prompt-templating`
+- `testing-agents` — `library/llm-agents/testing-agents`
+- `text-splitting` — `library/llm-agents/text-splitting`
+- `token-usage-budget` — `library/llm-agents/token-usage-budget`
+- `tool-function-calling` — `library/llm-agents/tool-function-calling`
+- `vector-store-integration` — `library/llm-agents/vector-store-integration`
+- `web-search-tool` — `library/llm-agents/web-search-tool`
+- `apk-redteam-pipeline` — `library/security/apk-redteam-pipeline`
+- `bb-local-toolkit` — `library/security/bb-local-toolkit`
+- `bb-methodology` — `library/security/bb-methodology`
+- `bug-bounty` — `library/security/bug-bounty`
+- `bugcrowd-reporting` — `library/security/bugcrowd-reporting`
+- `cloud-iam-deep` — `library/security/cloud-iam-deep`
+- `enterprise-vpn-attack` — `library/security/enterprise-vpn-attack`
+- `evidence-hygiene` — `library/security/evidence-hygiene`
+- `exploit-completion` — `library/security/exploit-completion`
+- `hunt-api-misconfig` — `library/security/hunt-api-misconfig`
+- `hunt-aspnet` — `library/security/hunt-aspnet`
+- `hunt-ato` — `library/security/hunt-ato`
+- `hunt-auth-bypass` — `library/security/hunt-auth-bypass`
+- `hunt-brute-force` — `library/security/hunt-brute-force`
+- `hunt-business-logic` — `library/security/hunt-business-logic`
+- `hunt-cache-poison` — `library/security/hunt-cache-poison`
+- `hunt-captcha-bypass` — `library/security/hunt-captcha-bypass`
+- `hunt-cicd` — `library/security/hunt-cicd`
+- `hunt-clickjacking` — `library/security/hunt-clickjacking`
+- `hunt-cloud-misconfig` — `library/security/hunt-cloud-misconfig`
+- `hunt-cors` — `library/security/hunt-cors`
+- `hunt-csrf` — `library/security/hunt-csrf`
+- `hunt-deserialization` — `library/security/hunt-deserialization`
+- `hunt-dispatch` — `library/security/hunt-dispatch`
+- `hunt-dom` — `library/security/hunt-dom`
+- `hunt-exceptional-conditions` — `library/security/hunt-exceptional-conditions`
+- `hunt-file-upload` — `library/security/hunt-file-upload`
+- `hunt-fintech-graphql` — `library/security/hunt-fintech-graphql`
+- `hunt-forgot-password` — `library/security/hunt-forgot-password`
+- `hunt-graphql` — `library/security/hunt-graphql`
+- `hunt-grpc` — `library/security/hunt-grpc`
+- `hunt-host-header` — `library/security/hunt-host-header`
+- `hunt-html-injection` — `library/security/hunt-html-injection`
+- `hunt-http-smuggling` — `library/security/hunt-http-smuggling`
+- `hunt-idor` — `library/security/hunt-idor`
+- `hunt-jwt-crypto` — `library/security/hunt-jwt-crypto`
+- `hunt-k8s` — `library/security/hunt-k8s`
+- `hunt-laravel` — `library/security/hunt-laravel`
+- `hunt-ldap` — `library/security/hunt-ldap`
+- `hunt-lfi` — `library/security/hunt-lfi`
+- `hunt-llm-ai` — `library/security/hunt-llm-ai`
+- `hunt-mfa-bypass` — `library/security/hunt-mfa-bypass`
+- `hunt-misc` — `library/security/hunt-misc`
+- `hunt-nextjs` — `library/security/hunt-nextjs`
+- `hunt-nodejs` — `library/security/hunt-nodejs`
+- `hunt-nosqli` — `library/security/hunt-nosqli`
+- `hunt-ntlm-info` — `library/security/hunt-ntlm-info`
+- `hunt-oauth` — `library/security/hunt-oauth`
+- `hunt-open-redirect` — `library/security/hunt-open-redirect`
+- `hunt-race-condition` — `library/security/hunt-race-condition`
+- `hunt-rag-vector` — `library/security/hunt-rag-vector`
+- `hunt-rce` — `library/security/hunt-rce`
+- `hunt-saml` — `library/security/hunt-saml`
+- `hunt-session` — `library/security/hunt-session`
+- `hunt-shadow-api` — `library/security/hunt-shadow-api`
+- `hunt-sharepoint` — `library/security/hunt-sharepoint`
+- `hunt-source-leak` — `library/security/hunt-source-leak`
+- `hunt-spa-api` — `library/security/hunt-spa-api`
+- `hunt-springboot` — `library/security/hunt-springboot`
+- `hunt-sqli` — `library/security/hunt-sqli`
+- `hunt-ssrf` — `library/security/hunt-ssrf`
+- `hunt-ssti` — `library/security/hunt-ssti`
+- `hunt-subdomain` — `library/security/hunt-subdomain`
+- `hunt-tls-network` — `library/security/hunt-tls-network`
+- `hunt-websocket` — `library/security/hunt-websocket`
+- `hunt-xss` — `library/security/hunt-xss`
+- `hunt-xxe` — `library/security/hunt-xxe`
+- `ios-redteam-pipeline` — `library/security/ios-redteam-pipeline`
+- `m365-entra-attack` — `library/security/m365-entra-attack`
+- `meme-coin-audit` — `library/security/meme-coin-audit`
+- `mid-engagement-ir-detection` — `library/security/mid-engagement-ir-detection`
+- `offensive-osint` — `library/security/offensive-osint`
+- `okta-attack` — `library/security/okta-attack`
+- `osint-methodology` — `library/security/osint-methodology`
+- `recon-scope-triage` — `library/security/recon-scope-triage`
+- `redteam-mindset` — `library/security/redteam-mindset`
+- `redteam-report-template` — `library/security/redteam-report-template`
+- `regression-hunting` — `library/security/regression-hunting`
+- `report-writing` — `library/security/report-writing`
+- `security-arsenal` — `library/security/security-arsenal`
+- `supply-chain-attack-recon` — `library/security/supply-chain-attack-recon`
+- `triage-validation` — `library/security/triage-validation`
+- `vmware-vcenter-attack` — `library/security/vmware-vcenter-attack`
+- `web2-recon` — `library/security/web2-recon`
+- `web3-audit` — `library/security/web3-audit`
+- `yt-audit` — `library/youtube/yt-audit`
+- `yt-chapters` — `library/youtube/yt-chapters`
+- `yt-comment` — `library/youtube/yt-comment`
+- `yt-edit` — `library/youtube/yt-edit`
+- `yt-package` — `library/youtube/yt-package`
+- `yt-plan` — `library/youtube/yt-plan`
+- `yt-retention` — `library/youtube/yt-retention`
+- `yt-script` — `library/youtube/yt-script`
+- `yt-seo` — `library/youtube/yt-seo`
+- `yt-shorts` — `library/youtube/yt-shorts`
+- `yt-viral` — `library/youtube/yt-viral`
 
 ## Claude mods (1)
 
@@ -406,5 +392,6 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 ## Source directories
 
 - Skills: `skills/<name>/SKILL.md`
+- Library: `library/<group>/<name>/SKILL.md`
 - Commands: `commands/`
 - Mods: `mods/<name>/.claude-plugin/plugin.json` plus hook files when needed

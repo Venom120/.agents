@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Idempotent: make <target-dir>/<skill> a link to ~/.agents/skills/<skill>.
+# Idempotent: make <target-dir>/<skill> a link to ~/.agents/skills/<skill>,
+# or to ~/.agents/library/<group>/<skill> (off globally: pass a project's .claude/skills).
 #   Windows (Git Bash/MSYS): directory junction via mklink /J (no admin rights needed)
 #   macOS / Linux:           symbolic link via ln -s
 # Usage: link-skill.sh <skill-name> [target-skills-dir]   (default target: ~/.claude/skills)
@@ -7,6 +8,12 @@
 set -euo pipefail
 skill="$1"; target="${2:-$HOME/.claude/skills}"
 src="$HOME/.agents/skills/$skill"
+if [ ! -d "$src" ]; then
+  for d in "$HOME"/.agents/library/*/"$skill"; do [ -d "$d" ] && src="$d"; done
+  case "$src" in
+    */library/*) [ $# -ge 2 ] || { echo "$skill is off globally: give a project skills dir" >&2; exit 1; } ;;
+  esac
+fi
 [ -d "$src" ] || { echo "MISSING source: $src" >&2; exit 1; }
 mkdir -p "$target"
 link="$target/$skill"

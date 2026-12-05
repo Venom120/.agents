@@ -1,37 +1,33 @@
 # Global instructions (every project)
 
-Canonical file: `~/.agents/CLAUDE.md`; `~/.claude/CLAUDE.md` only imports it. A project's own instructions add to these.
+Canonical: `~/.agents/CLAUDE.md` (`~/.claude/CLAUDE.md` imports it). Project instructions add to these.
 
-## Owner rules (every project; these win over the Ruflo section below)
-
+## Owner rules
 - **Ask, don't assume.** Anything new, unclear or with more than one reasonable fix: ask, recommended option first, then wait.
-- **Change size:** for every task that changes code, ask surgical, broader or ambitious, unless the request says. Smallest-diff skills apply only to surgical.
-- **Skills:** invoke every matching installed skill without being asked and name them in the report. They never override approvals, test cadence or git rules. Ask before one connects a service, signs in, uploads, spends, downloads or installs.
-- **Planning:** whenever `PLAN.md` / `TODO.md` is drafted or revised, run the planning pipeline (`AGENTS.md` §3, or the project's `skill-pipeline.md`): understand → ask size and open questions → design for large work → `be-ambitious` ideas as optional items → spec if unclear → domain skills → write with `Skills:` per phase → offer Plannotator → wait for approval.
+- **Change size:** for every code change ask surgical, broader or ambitious unless the request says. Smallest-diff skills: surgical only.
+- **Skills:** invoke every matching installed skill unasked and name them in the report. They never override approvals, test cadence or git rules. Ask before one connects a service, signs in, uploads, spends, downloads or installs.
+- **Planning:** drafting or revising `PLAN.md` / `TODO.md` → run the planning pipeline first (project's `skill-pipeline.md`, else `~/.agents/AGENTS.md` §3) and wait for approval.
 - **Browser:** `agent-browser` CLI on localhost; never Playwright.
 - **Permissions:** without the permission, don't render the page or control, sidebar entry included.
-- **Harness links:** if `scripts/sync.py` or the post-pull hook prints `CHOICE_REQUIRED: harnesses`, ask the user once which detected harnesses to link (mark `verified: false` ones), then run `python scripts/sync.py --harness <answers> --apply`. It saves the answer for this clone; never ask again unless they want a change (`--reset-choices`). Fresh clone: `python scripts/postpull.py --install` first (`SETUP.md`).
-- **Skills learn:** when I correct output a skill produced, propose a one-line change to that skill (`train-skill`) along with the fix. Third-party skills: put the line in these rules or the project's instead.
-- **Cover it from the start (learned from escaped bugs):** every rule about who may see or do something, and every required-field or disabled-button rule, gets a test while it is built, not after someone notices. Test the refused case and each combination of account type and permission (a wildcard permission combined with a restricted account type is its own case); use data in the shape it is really stored in (a simplified stub hid a crash; a check that walks every account also needs, per role, an invite with no profile row); list every screen that applies the same rule in one test file. When a bug still escapes: failing test first, then the fix, then add the lesson to these rules.
-- **Tests:** targeted tests while iterating. Full suite and validator only with approval, never chained, never killed mid-run.
-- **Progress:** when asked if something is done, check the real process and output; answer briefly in plain language.
+- **Harness links:** on `CHOICE_REQUIRED: harnesses`, ask once which detected harnesses to link (mark `verified: false`), then `python scripts/sync.py --harness <answers> --apply`; re-ask only after `--reset-choices` (`~/.agents/SETUP.md`).
+- **Skills learn:** when I correct a skill's output, propose a one-line change to it (`train-skill`) with the fix; third-party skills: put the line in these or the project's rules.
+- **Progress:** asked if something is done → check the real process and output; answer briefly in plain language.
+
+## Tests
+- Targeted tests while iterating. Full suite and validator only with approval, never chained, never killed mid-run.
+- Every who-may-see/do, required-field and disabled-button rule gets a test while built: the refused case, each account-type × permission combination (incl. wildcard permission on a restricted type), data in its stored shape, all screens applying the rule in one test file.
+- A check that walks every account also needs, per role, an invite with no profile row.
+- Escaped bug: failing test first, then the fix, then add the lesson to these rules.
+- E-mail checks (lookup, duplicate, already taken) ignore case and surrounding spaces; test them with a capitals spelling.
 
 ## Git, versions and publishing (never act without asking)
-- Never run `git commit`, `git push`, `git tag`, create/publish a GitHub repo or release, bump a version number, or run `claude plugin update/install` unless the user explicitly asked for that action in the current conversation. Do the edits, show what changed, and ask first.
-- Approval for one commit/push/version bump does not carry over to later changes.
-- After editing code, stop and let the user review; do not "ship" it on your own.
+- Never `git commit`, `push`, `tag`, create/publish a GitHub repo or release, bump a version, or run `claude plugin update/install` unless I asked for that action in the current conversation. Approval never carries over.
+- After editing code, show what changed and stop for review; don't ship it on your own.
 
 ## Files and safety
-- Do what was asked. Read a file before editing it; prefer editing over creating; no documentation files unless asked.
+- Do what was asked. Read a file before editing; prefer editing over creating; no documentation files unless asked.
 - Never commit secrets, credentials or `.env` files. Validate input at system boundaries.
 
-## graphify
-- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
-
-## Ruflo
-- For multi-file or complex work, use ToolSearch to find ruflo MCP tools (`memory_search`, `memory_store`, `hooks_route`, `guidance_recommend`) and check `[INTELLIGENCE]` suggestions in system reminders. If Ruflo is unavailable, carry on without it.
-- Ruflo coordinates; you still do the work. A lease, claim or recommendation never authorises a side effect.
-- Start swarms or agent teams only when the user asks. Then: one writer per worktree with its own file scope, read-only research may run in parallel, and no child gets more tools, secrets, spend or delegation than its parent.
-
-@~/.claude/RTK.md
+## Tools
+- `/graphify` (any input → knowledge graph): use the installed skill (`~/.claude/skills/graphify/SKILL.md`) before anything else.
+- RTK: a hook rewrites shell commands through `rtk` to save tokens; meta commands `rtk gain`, `rtk discover`, `rtk proxy <cmd>` (unfiltered output).

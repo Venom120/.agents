@@ -4,46 +4,64 @@ description: Analyze a repository and generate or update its CLAUDE.md / AGENTS.
 argument-hint: "<repo path>  (default: current directory)"
 ---
 
-# TASK: project-aware AI playbook + tooling recommendations
+# TASK: lean, project-aware AI playbook
 
-Repo path: `$ARGUMENTS` (empty = current working directory; do not ask for a path).
-**Ask before writing anything. Read-only until the user approves.** Never print secrets (MCP env/args/headers, tokens).
+Repo path: `$ARGUMENTS` (empty = current directory; do not ask).
+**Read-only until the user approves.** Never print secrets (MCP env/args/headers, tokens).
+
+## Budget and layout (everything auto-loaded costs tokens every session)
+- Project instruction files loaded at start: about 3k tokens or less; `CLAUDE.md` about 80 lines; its tooling block 10 lines. Over budget -> say so and propose moves.
+- `CLAUDE.md`: only what every task needs (ask-first, approval gates, hard safety rules, short snapshot, auto-invoke line) plus a **Read-when table** (`Read this | When | Why`) with observable triggers ("before editing under `Backend/`", "when drafting `PLAN.md`"), never "if relevant".
+- Reference READMEs, guides and docs in that table; never `@`-import them.
+- `.claude/rules/`: only files with `paths:` frontmatter (others always load; keeping one needs a stated reason).
+- `.claude/reference/` (read on demand): `skill-pipeline.md`, `ai-tooling.md`, long playbook or orchestration text.
+- Safety rules (destructive actions, production, secrets, git) stay in `CLAUDE.md`, never only behind a reference.
+- `AGENTS.md` for other harnesses uses the same plain table (no `paths:` scoping there).
 
 ## Step 1 — Inventory (read-only)
-1. **Project analysis:** README, dependency manifests (package.json, req.txt/pyproject, go.mod, Cargo.toml, ...), folder tree, build/test/lint/run commands, test framework, CI, Docker/compose/deploy files, DB/migrations, frontend framework, existing docs. Work out what the project actually DOES and its main flows, not just the stack.
-2. **Instruction files:** existing `CLAUDE.md`, `AGENTS.md`, `.claude/` (agents, commands, skills, rules, hooks, settings), `.agents/`, `.mcp.json`, `.cursor/`, `.codex/`. Note hard rules already present and any existing marked tooling section.
-3. **Installed tooling (real, not assumed):** run `python ~/.agents/scripts/inventory.py --project <repo> --out <scratch>/inv.json` (never touches global manifests) and read it: skills in `~/.agents/skills` (names + descriptions; read a SKILL.md only if relevance is unclear), commands, agents, plugins, MCP servers (names/transport only), hooks. Also check harness-specific skill folders for skills not yet centralized (flag them for `/skill-cleanup`).
-4. **Gap search — prefer `find-skills`:** invoke the `find-skills` skill (not ad-hoc `npx skills find`); it finds skills from skills.sh / the open agent-skills ecosystem and verifies quality before recommending. Run it with stack/domain keywords; shortlist up to 5 worth installing. Preference order: an already-installed matching skill → `find-skills` → a project-specific skill. **Do not install anything.**
+1. **Baseline:** `claude -p "/context" --model <valid model> --no-session-persistence` (Git Bash: prefix `MSYS_NO_PATHCONV=1`); record the total and memory-files table. If it cannot run, use bytes / 4 and call it an estimate.
+2. **Project:** README, dependency manifests, folder tree, build/test/lint/run commands, tests, CI, Docker/deploy, DB/migrations, frontend, docs. Work out what it DOES and its main flows.
+3. **Instruction files:** `CLAUDE.md`, `AGENTS.md`, `.claude/` (agents, commands, skills, rules, reference, hooks, settings), `.agents/`, `.mcp.json`, `.cursor/`, `.codex/`. Note hard rules, marked tooling blocks, over-budget files, `@` imports, unscoped rules, duplicated text.
+4. **Installed tooling (real, not assumed):** run `python ~/.agents/scripts/inventory.py --project <repo> --out <scratch>/inv.json` and read skills (open a SKILL.md only if relevance is unclear), commands, agents, plugins, MCP servers (names/transport only), hooks, plus off-by-default items: `library` (`~/.agents/library/<group>/<name>`, not linked) and disabled plugins. Flag skills in harness folders that are not centralized (`/skill-cleanup`).
+5. **Gaps:** invoke `find-skills` (not ad-hoc `npx skills find`) with stack/domain keywords; shortlist up to 5. Prefer installed → `find-skills` → project-specific. **Install nothing.**
 
-## Step 2 — Recommendations (derived from step 1)
-Recommend only items with a clear use in THIS repo; do not list everything installed.
-- **Skills** already available and relevant (name + path + one-line why); redundant ones; project-specific skills worth creating.
-- **Session team** (`session-teams`): only if the repo has 2+ recurring roles with separate outputs (e.g. research / build / review). Name each role, its output file, who it reports to and what it may touch; otherwise say "single session".
-- **Model routing** (`cost-routing`): map this repo's task types to `haiku` / `sonnet` / `opus`; list agent types worth a `model:` pin. The routing mod is opt-in: recommend it, never enable it.
-- **Commands** for development, testing, debugging, docs, code review, deployment, maintenance.
-- **MCP servers:** installed-and-relevant vs. would-need-install/config (e.g. GitHub for repo/PR flows, DB for projects with a database, browser for web apps, docs MCP for framework references, design MCP for design tools). Mark which need credentials; never show them.
-- **Plugins/extensions:** only where they add something not already covered.
-- **Skill pipeline:** the draft prompt → skills map for this repo (see Step 4), including newly installed skills since the pipeline was last written. Skills that open a browser UI and wait, cost money or send data outside are listed as "ask first".
-- **Missing tooling** and overlaps/conflicts (global vs project): options, your recommendation, what changes for each choice.
+## Step 2 — Recommendations
+Only items with a clear use in THIS repo.
+- **Skills:** relevant (name, path, why), redundant, worth creating.
+- **Session team** (`session-teams`): only with 2+ recurring roles with separate outputs; name each role's output file, who it reports to and what it may touch; else "single session".
+- **Model routing** (`cost-routing`): task types → `haiku` / `sonnet` / `opus`, agent types worth a `model:` pin. The mod is opt-in: never enable it.
+- **Commands, MCP servers** (installed vs. needs install/config; mark credentials), **plugins** (only if not already covered).
+- **Skill pipeline:** draft prompt → skills map (Step 4), including skills new since it was last written; ones that open a waiting UI, cost money or send data out are "ask first".
+- **On/off:** the global setup is a slim baseline. Library skills to link, plugins to enable, MCP servers on/off, one reason each. Flag plugins whose skills duplicate global ones (e.g. `agent-protocols:*` vs `~/.agents/skills`) with their startup cost. Keep earlier answers on a re-run.
+- **Missing tooling and conflicts:** options, your recommendation, what each changes.
 
 ## Step 3 — STOP and ask (one message)
-Conflicts, shortlisted installs (which to install), ambiguities in workflow/scope/"never do this" rules, and for an existing CLAUDE.md/AGENTS.md what you would keep, change, remove. Wait for answers. Don't guess.
+On/off choices, conflicts, which installs, unclear workflow or "never do this" rules, and for existing files a table: section or rule → stays / moves (where) / merged / dropped as duplicate, with the expected size after. A pipeline already in `.claude/rules/` moves only on approval. Wait. Don't guess.
 
 ## Step 4 — Write (after approval)
-Update the EXISTING files in place; preserve content and formatting. Create `AGENTS.md` or other harness files only if they already exist or the user asks.
-- **First run, no playbook yet:** create CLAUDE.md with: Project snapshot (stack, layout, run/build/test/lint commands) / Hard rules (carry existing ones verbatim) / Capability map (task type -> skill/subagent/MCP -> when to avoid; mark global vs project) / Execution playbook (Understand -> Match -> Plan -> Approve -> Implement -> Verify -> Review) / Ask-don't-guess / Dangerous operations (deploy, migrations, deletes, force-push, secrets, prod access are confirmation-gated) / Learning rule.
-- **Every run:** add or replace ONLY the block between `<!-- ai-tooling:begin -->` and `<!-- ai-tooling:end -->` containing `## Available AI Tooling & Recommended Workflows` (under 50 lines, markers included): relevant installed skills (with `~/.agents/skills/<name>` paths), recommended commands, relevant MCP servers, plugins, suggested workflows, the model per task type, the session team (roles and hand-offs, only if recommended in Step 2), and tools that need installation/configuration (labelled "not installed"). Concise pointers, never copied skill text. Re-running updates the block; it never duplicates entries. The block states that matching skills are invoked without being asked, and links the pipeline file.
-- **Every run:** create or update the skill pipeline in `.claude/rules/skill-pipeline.md` (in place; keep the user's own rows and choices; use the repo's equivalent if it has one). Contents, in under 60 lines:
-  1. **Auto-invoke:** read each prompt, invoke every matching skill (and any installed one that matches but is unlisted), name them in the report; skills never override approvals, test cadence or git rules.
-  2. **Change size:** ask surgical / broader / ambitious for every code change unless the prompt says; smallest-diff skills only for surgical.
-  3. **Planning pipeline**, ALWAYS when `PLAN.md` / `TODO.md` is drafted or revised: understand → size and open questions → design (user-typed commands) → `be-ambitious` ideas as optional items → spec if unclear → domain skills → write the plan with a `Skills:` line and test plan per phase → offer a plan-review UI (e.g. `plannotator-annotate`, opened only on a yes) → wait for approval.
-  4. **Prompt → skills table:** one row per task type this repo really has, skills in invocation order, only names the inventory shows.
-  5. **Limits:** ask first (external service, sign-in, upload, spend, download, install, waiting UI); banned tools; owner-typed skills (every `disable-model-invocation` skill and any the user reserves); no agents, full test gates or commits just because a skill says so.
-  Apply the same ask-before-writing rule as the block, and ask about any choice the user has not made before.
-- Keep CLAUDE.md around 150 lines; link long docs instead of copying them.
+Apply only approved on/off choices:
+- Link a library skill: `bash ~/.agents/scripts/link-skill.sh <name> <repo>/.claude/skills`; keep the link out of Git. Never copy a shared skill into a repo; for an existing copy, compare, offer to move newer content into `~/.agents`, then link.
+- Plugins and project MCP servers: `enabledPlugins` / `disabledMcpjsonServers` in `<repo>/.claude/settings.local.json`, keeping existing keys.
+- claude.ai connectors and app-managed plugins: print a checklist.
+
+Update existing files in place. When moving text, preserve rule wording and numbering, then grep and update every pointer to it. Create `AGENTS.md` or other harness files only if they exist or the user asks. Tooling text names only what is on here.
+- **First run:** `CLAUDE.md` = snapshot (stack, layout, run/test/lint commands), hard rules (verbatim), ask-don't-guess, confirmation-gated dangerous operations (deploy, migrations, deletes, force-push, secrets, prod), learning rule, Read-when table. Capability map and execution playbook (Understand → Match → Plan → Approve → Implement → Verify → Review) go in `.claude/reference/`.
+- **Every run, tooling:** the full "Available AI Tooling & Recommended Workflows" section goes in `.claude/reference/ai-tooling.md` (relevant skills with paths, commands, MCP, plugins, workflows, model per task type, session team if recommended, tools "not installed"). In `CLAUDE.md`, replace only the block between `<!-- ai-tooling:begin -->` and `<!-- ai-tooling:end -->` (10 lines): matching skills are invoked without being asked, plus pointers to the two reference files. Pointers, never copied skill text; no duplicate entries.
+- **Every run, pipeline:** update `.claude/reference/skill-pipeline.md` (or the repo's approved equivalent), under 60 lines, keeping the user's rows and choices:
+  1. **Auto-invoke** every matching skill, listed or not, and name them in the report; skills never override approvals, test cadence or git rules.
+  2. **Change size:** ask surgical / broader / ambitious for each code change unless stated; smallest-diff skills only for surgical.
+  3. **Planning**, ALWAYS for `PLAN.md` / `TODO.md`: understand → size and questions → design (user-typed commands) → `be-ambitious` ideas as optional items → spec if unclear → domain skills → `Skills:` line and test plan per phase → offer `plannotator-annotate` (open only on a yes) → wait for approval.
+  4. **Prompt → skills table:** only task types this repo has, skills in order, only names in the inventory.
+  5. **Limits:** ask first (external service, sign-in, upload, spend, download, install, waiting UI); banned tools; owner-typed skills (`disable-model-invocation` and any reserved); no agents, full test gates or commits because a skill says so.
+- If a plugin is turned off, remove its names from the pipeline.
+
+Ask about any choice the user has not made.
+
+## Step 5 — Verify
+Re-measure and report before/after against the budget. Check every referenced path exists and moved paths grep clean.
 
 ## Constraints
-No installs, no edits outside the instruction files (the skill pipeline file is one), no destructive commands without approval. Reference only names/paths that exist (verify with the inventory). Don't commit or push.
+No installs, no edits outside the instruction files (`.claude/reference/` included) and approved on/off changes, no destructive commands without approval. Reference only names/paths that exist. Don't commit or push.
 
 ## Final output (always)
-1 Project analysis. 2 Detected stack. 3 Relevant existing skills. 4 Recommended commands. 5 Recommended MCP servers. 6 Recommended plugins. 7 Missing tooling. 8 Instruction files updated, the skill pipeline included (and which decisions came from the user). 9 Recommendations that need approval.
+1 Project analysis and stack. 2 Context before/after. 3 Relevant skills. 4 Commands. 5 MCP servers. 6 Plugins. 7 Missing tooling. 8 Files updated or moved (and which decisions came from the user). 9 Recommendations needing approval.

@@ -323,6 +323,11 @@ def main() -> int:
         inv["skills"] = scan_skills(hs, extra_s)
         inv["duplicates"] = duplicates(inv["skills"])
         inv["broken_links"] = [s["path"] for s in inv["skills"] if s["broken"]]
+    if "skills" in want_cats:
+        # Off globally: ~/.agents/library/<group>/<name>, linked into a project on demand.
+        inv["library"] = [{"name": p.parent.name, "group": p.parent.parent.name, "path": str(p.parent),
+                           "description": frontmatter(p).get("description", ""), "status": "library, not linked"}
+                          for p in sorted((AGENTS / "library").glob("*/*/SKILL.md"))]
     if "commands" in want_cats:
         ch = [h for h in COMMAND_DIRS] if t in ("all", *cats) else ([t] if t in COMMAND_DIRS else [])
         inv["commands"] = scan_md_dir(COMMAND_DIRS, ch, extra_c)

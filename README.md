@@ -173,3 +173,15 @@ machine-specific paths, generated manifests, or local cleanup reports.
 Contributor and agent workflow rules are documented in
 [AGENTS.md](AGENTS.md). The repository's reusable skills are under
 [skills/](skills/), and shared helper scripts are under [scripts/](scripts/).
+
+## Library (off by default)
+
+`library/<group>/<name>` holds skills that are not global: `security`, `games`, `llm-agents`, `design-media`, `youtube`.
+It is the only copy: edit skills here, and link them into projects instead of copying them.
+No harness reads it and `sync.py` never links it. Link one into a project when needed:
+
+```bash
+bash ~/.agents/scripts/link-skill.sh <name> <project>/.claude/skills
+```
+
+`/init-playbook` decides per project what to switch on.

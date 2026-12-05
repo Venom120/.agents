@@ -1,8 +1,8 @@
 [submodule "skills/img2threejs"]
-	path = skills/img2threejs
+	path = library/design-media/img2threejs
 	url = https://github.com/img2threejs/img2threejs.git
 [submodule "skills/claude-animated-shorts"]
-	path = skills/claude-animated-shorts
+	path = library/design-media/claude-animated-shorts
 	url = https://github.com/mromidev/claude-animated-shorts.git
 [submodule "skills/andrej-karpathy-skills"]
 	path = skills/andrej-karpathy-skills
@@ -17,7 +17,7 @@
 	path = skills/awwwards
 	url = https://github.com/SandroHub013/awwwards-skill.git
 [submodule "skills/what-if-animation"]
-	path = skills/what-if-animation
+	path = library/design-media/what-if-animation
 	url = https://github.com/kelano86/what-if-animation.git
 [submodule "elephant-goldfish-model"]
 	path = elephant-goldfish-model

@@ -276,6 +276,11 @@ def refresh_inventory() -> None:
     subprocess.run([sys.executable, str(inventory)], cwd=ROOT, check=False)
 
 
+def library_skills() -> list[Path]:
+    """Off by default: the only copy of each; projects link to it, sync.py never links it globally."""
+    return sorted(p.parent for p in (ROOT / "library").glob("*/*/SKILL.md"))
+
+
 def refresh_index() -> None:
     skills = source_skills()
     mods = source_mods()
@@ -299,11 +304,14 @@ def refresh_index() -> None:
         "",
     ]
     lines.extend(f"- [ ] `{skill.name}` — `{skill.relative_to(ROOT)}`" for skill in skills)
+    library = library_skills()
+    lines.extend(["", f"## Library ({len(library)}, off globally, linked per project)", ""])
+    lines.extend(f"- `{skill.name}` — `{skill.relative_to(ROOT).as_posix()}`" for skill in library)
     lines.extend(["", f"## Claude mods ({len(mods)})", ""])
     lines.extend(f"- [ ] `{mod.name}` — `{mod.relative_to(ROOT)}`" for mod in mods)
     if not mods:
         lines.append("- [ ] No tracked Claude mods. Add a complete mod under `mods/<name>` to distribute it.")
-    lines.extend(["", "## Source directories", "", "- Skills: `skills/<name>/SKILL.md`", "- Commands: `commands/`", "- Mods: `mods/<name>/.claude-plugin/plugin.json` plus hook files when needed", ""])
+    lines.extend(["", "## Source directories", "", "- Skills: `skills/<name>/SKILL.md`", "- Library: `library/<group>/<name>/SKILL.md`", "- Commands: `commands/`", "- Mods: `mods/<name>/.claude-plugin/plugin.json` plus hook files when needed", ""])
     (ROOT / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
 
 

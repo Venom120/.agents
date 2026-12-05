@@ -47,8 +47,8 @@ Run in order; skip a step only when its condition is not met, and say so in the 
 1. **Understand** the code and docs. 2. **Ask** the change size and every open question. 3. **Design** large or multi-phase work first (the user types the `/egm-*` commands). 4. **Ambition lens** for new features: `be-ambitious`; its ideas go into the questions as optional items, nothing enters the plan without a yes. 5. **Requirements:** `spec-driven-development` when the need is unclear. 6. **Domain skills:** invoke every one the work touches. 7. **Write** with `planning-and-task-breakdown`; each phase lists its `Skills:` and a test plan. 8. **Approve:** offer to open the plan in Plannotator (`plannotator-annotate`; open it only on a yes), then wait. Offer `plannotator-review` the same way before a commit.
 
 ## 4. Capability routing
-The skills/commands/MCP servers you actually have live in `~/.agents` (see §14); `/init-playbook` writes this project's real map between
-`<!-- ai-tooling:begin -->` and `<!-- ai-tooling:end -->`. Generic routing:
+The skills/commands/MCP servers you actually have live in `~/.agents` (see §14); `/init-playbook` writes this project's real map to
+`.claude/reference/ai-tooling.md` and a short pointer block between `<!-- ai-tooling:begin -->` and `<!-- ai-tooling:end -->`. Generic routing:
 
 | Task | Use | Avoid when |
 |---|---|---|
@@ -122,7 +122,7 @@ Performance is a requirement: assess it for every feature and implement what is 
 
 ## 12. Documentation
 - Docs (guides, READMEs, this file) are updated **only with approval**. Keep: a README per folder, numbered flow guides with a mermaid diagram, an ER diagram that stays in sync with the models (validate every mermaid edit), generated API docs that are **never hand-edited**, `PLAN.md`/`TODO.md` for the active effort.
-- Keep this instruction file short: rules here, explanations in docs. Remove a rule when the code enforces it.
+- Keep this instruction file short: rules here, explanations in docs. Reference docs with **when** to read them (a `Read this | When | Why` table), never `@`-import them; safety rules stay in the loaded file. Remove a rule when the code enforces it.
 
 ## 13. Git, releases and dangerous operations
 
@@ -136,7 +136,7 @@ then switch back to `local`. Never publish `local` or leave the checkout on
 - If the container daemon is down, stop and ask. Use `127.0.0.1` rather than `localhost` on Windows. Never mutate a production stack from a dev session.
 
 ## 14. The agent environment (`~/.agents`)
-`~/.agents` is the **single source of truth** for reusable skills; harnesses see it through links or native discovery.
+`~/.agents` is the **single source of truth** for reusable skills; harnesses see it through links or native discovery. Global skills live in `skills/`; skills that are off globally live in `library/<group>/<name>`. A project that needs one links to it (`scripts/link-skill.sh <name> <project>/.claude/skills`) and never keeps its own copy.
 
 | Path | Purpose |
 |---|---|
@@ -176,9 +176,9 @@ again; do not silently choose a harness, and re-ask only after
 
 **Two slash skills:**
 - `/skill-cleanup [harness|category|project <dir>]` — audit (usage, redundancy, token overhead, health), review items in batches with pros/cons and a KEEP/MERGE/CENTRALIZE/MOVE/DISABLE/REMOVE/INVESTIGATE recommendation, execute only approved decisions, verify, write a report with rollback lines. Idempotent.
-- `/init-playbook [repo]` — analyse the repo, read the inventory, recommend only tools with a clear use here, ask, then update `CLAUDE.md`/`AGENTS.md` in place and refresh the marked tooling block.
+- `/init-playbook [repo]` — analyse the repo, read the inventory, recommend only tools with a clear use here, ask, then keep `CLAUDE.md`/`AGENTS.md` within a startup budget: update in place, move read-on-demand text to `.claude/reference/`, refresh the marked tooling block and report context before/after.
 
 **Policy:** never remove a *global* skill only because the current project does not use it. Valid reasons: the user asks, an older/duplicate copy, broken (e.g. depends on agents that do not exist), or heavy overhead that clearly overlaps another skill. Plugins stay where their harness installs them (moving breaks updates); centralise by reference. Never touch credentials, `auth.json`, `.env*`, OAuth files.
 
 ## 15. New-project checklist
-1. Copy this file → fill §P (or run `/init-playbook`). 2. Create `PLAN.md`/`TODO.md` for the first feature (§3). 3. Add the destructive-command and temp-file hooks (§13). 4. Make test/validate runners print P/F + log files (§7). 5. Add a response-contract test and an error registry early (§8, §9). 6. Link only the skills you need into your harness (`link-skill.sh`) and the commands folder (`link-commands.sh`). 7. Commit nothing until asked.
+1. Run `/init-playbook` for a lean `CLAUDE.md` (or copy this file as `AGENTS.md` and fill §P). 2. Create `PLAN.md`/`TODO.md` for the first feature (§3). 3. Add the destructive-command and temp-file hooks (§13). 4. Make test/validate runners print P/F + log files (§7). 5. Add a response-contract test and an error registry early (§8, §9). 6. Link only the skills you need into your harness (`link-skill.sh`) and the commands folder (`link-commands.sh`). 7. Commit nothing until asked.
