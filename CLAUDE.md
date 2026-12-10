@@ -31,3 +31,4 @@ Canonical: `~/.agents/CLAUDE.md` (`~/.claude/CLAUDE.md` imports it). Project ins
 ## Tools
 - `/graphify` (any input → knowledge graph): use the installed skill (`~/.claude/skills/graphify/SKILL.md`) before anything else.
 - RTK: a hook rewrites shell commands through `rtk` to save tokens; meta commands `rtk gain`, `rtk discover`, `rtk proxy <cmd>` (unfiltered output).
+- pnpm on Windows: before the first `pnpm` call, read the launcher (`Get-Content (Get-Command pnpm).Source`); if it targets `node_modules/pnpm/pnpm` without `.exe`, running it opens an "Open with" dialog, so ask to repair it first (steps in `commands/disk-cleanup.md`).
