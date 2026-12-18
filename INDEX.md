@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (115)
+## Skills (126)
 
 - [ ] `afk` — `skills\afk`
 - [ ] `agent-reach-skill` — `skills\agent-reach-skill`
@@ -41,6 +41,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `debugging-and-error-recovery` — `skills\debugging-and-error-recovery`
 - [ ] `deploy-to-vercel` — `skills\deploy-to-vercel`
 - [ ] `deprecation-and-migration` — `skills\deprecation-and-migration`
+- [ ] `diagram` — `skills\diagram`
 - [ ] `documentation-and-adrs` — `skills\documentation-and-adrs`
 - [ ] `egm-bootstrap` — `skills\egm-bootstrap`
 - [ ] `egm-brainstorm` — `skills\egm-brainstorm`
@@ -96,6 +97,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `plannotator-visual-explainer` — `skills\plannotator-visual-explainer`
 - [ ] `project-blueprint` — `skills\project-blueprint`
 - [ ] `rebuild-combos` — `skills\rebuild-combos`
+- [ ] `revamp-frontend` — `skills\revamp-frontend`
 - [ ] `security-and-hardening` — `skills\security-and-hardening`
 - [ ] `security-audit` — `skills\security-audit`
 - [ ] `session-teams` — `skills\session-teams`
@@ -104,6 +106,15 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `skill-cleanup` — `skills\skill-cleanup`
 - [ ] `source-driven-development` — `skills\source-driven-development`
 - [ ] `spec-driven-development` — `skills\spec-driven-development`
+- [ ] `speckit-analyze` — `skills\speckit-analyze`
+- [ ] `speckit-checklist` — `skills\speckit-checklist`
+- [ ] `speckit-clarify` — `skills\speckit-clarify`
+- [ ] `speckit-constitution` — `skills\speckit-constitution`
+- [ ] `speckit-converge` — `skills\speckit-converge`
+- [ ] `speckit-implement` — `skills\speckit-implement`
+- [ ] `speckit-plan` — `skills\speckit-plan`
+- [ ] `speckit-specify` — `skills\speckit-specify`
+- [ ] `speckit-tasks` — `skills\speckit-tasks`
 - [ ] `sqlmodel` — `skills\sqlmodel`
 - [ ] `state-machine` — `skills\state-machine`
 - [ ] `stop-slop` — `skills\stop-slop`
@@ -131,7 +142,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `writing-fragments` — `skills\writing-fragments`
 - [ ] `writing-shape` — `skills\writing-shape`
 
-## Library (251, off globally, linked per project)
+## Library (253, off globally, linked per project)
 
 - `anatomy` — `library/design-media/anatomy`
 - `banner-design` — `library/design-media/banner-design`
@@ -276,6 +287,8 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - `react-agent-loop` — `library/llm-agents/react-agent-loop`
 - `response-validation-retry` — `library/llm-agents/response-validation-retry`
 - `rest-api-tool` — `library/llm-agents/rest-api-tool`
+- `resume-session` — `library/llm-agents/resume-session`
+- `save-session` — `library/llm-agents/save-session`
 - `securing-agents` — `library/llm-agents/securing-agents`
 - `semantic-cache` — `library/llm-agents/semantic-cache`
 - `streaming-response-handler` — `library/llm-agents/streaming-response-handler`

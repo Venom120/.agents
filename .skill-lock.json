@@ -1,1777 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "microsoft-foundry": {
-      "source": "microsoft/azure-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
-      "skillPath": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md",
-      "skillFolderHash": "742f89f7bdf73321104c23d5017f9a1846a48b0a",
-      "installedAt": "2026-07-14T16:49:10.355Z",
-      "updatedAt": "2026-07-14T16:49:10.355Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-07-14T20:22:57.412Z",
-      "updatedAt": "2026-07-14T20:22:57.412Z"
-    },
-    "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-best-practices/SKILL.md",
-      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
-      "installedAt": "2026-08-25T14:07:41.132Z",
-      "updatedAt": "2026-09-27T09:33:44.854Z"
-    },
-    "mcp-builder": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/mcp-builder/SKILL.md",
-      "skillFolderHash": "b866bcfb57b780c10b587c7b543e871a91661ce0",
-      "pluginName": "example-skills",
-      "installedAt": "2026-08-25T14:12:36.363Z",
-      "updatedAt": "2026-08-25T14:12:36.363Z"
-    },
-    "webapp-testing": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/webapp-testing/SKILL.md",
-      "skillFolderHash": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
-      "pluginName": "example-skills",
-      "installedAt": "2026-08-25T14:13:05.912Z",
-      "updatedAt": "2026-08-25T14:13:05.912Z"
-    },
-    "deploy-to-vercel": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/deploy-to-vercel/SKILL.md",
-      "skillFolderHash": "1378aa506439f26c809dbcfc61515cbd70f93d69",
-      "installedAt": "2026-09-27T09:33:44.836Z",
-      "updatedAt": "2026-09-27T09:33:44.836Z"
-    },
-    "vercel-cli-with-tokens": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
-      "skillFolderHash": "279c8760375cb6a47a4a8a312b652b0745c6d776",
-      "installedAt": "2026-09-27T09:33:44.841Z",
-      "updatedAt": "2026-09-27T09:33:44.841Z"
-    },
-    "vercel-composition-patterns": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/composition-patterns/SKILL.md",
-      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
-      "installedAt": "2026-09-27T09:33:44.845Z",
-      "updatedAt": "2026-09-27T09:33:44.845Z"
-    },
-    "vercel-optimize": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/vercel-optimize/SKILL.md",
-      "skillFolderHash": "0901aa3667db7a6e5cc40b213327290bf6556373",
-      "installedAt": "2026-09-27T09:33:44.849Z",
-      "updatedAt": "2026-09-27T09:33:44.849Z"
-    },
-    "vercel-react-native-skills": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-native-skills/SKILL.md",
-      "skillFolderHash": "8b4c6a51914e2111ab6f4f00cb81778652aa241d",
-      "installedAt": "2026-09-27T09:33:44.858Z",
-      "updatedAt": "2026-09-27T09:33:44.858Z"
-    },
-    "vercel-react-view-transitions": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-view-transitions/SKILL.md",
-      "skillFolderHash": "13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a",
-      "installedAt": "2026-09-27T09:33:44.863Z",
-      "updatedAt": "2026-09-27T09:33:44.863Z"
-    },
-    "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
-      "installedAt": "2026-09-27T09:33:44.867Z",
-      "updatedAt": "2026-09-27T09:33:44.867Z"
-    },
-    "convert-documents-to-markdown": {
-      "source": "firecrawl/anydoc",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/firecrawl/anydoc.git",
-      "skillPath": "skills/convert-documents-to-markdown/SKILL.md",
-      "skillFolderHash": "8559245000abebb500dfad53ef82fa383448b719",
-      "installedAt": "2026-09-27T09:34:03.597Z",
-      "updatedAt": "2026-09-27T09:34:03.597Z"
-    },
-    "api-and-interface-design": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/api-and-interface-design/SKILL.md",
-      "skillFolderHash": "f7eefe1133c8540d00f279a171053cc9551ec5c4",
-      "installedAt": "2026-09-27T10:58:37.262Z",
-      "updatedAt": "2026-09-29T10:37:13.414Z"
-    },
-    "browser-testing-with-devtools": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
-      "skillFolderHash": "42be59520831f02c46bce7bed1aac6ab0592947c",
-      "installedAt": "2026-09-27T10:58:37.265Z",
-      "updatedAt": "2026-09-29T10:37:13.421Z"
-    },
-    "ci-cd-and-automation": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
-      "skillFolderHash": "34db321777a17e268ac425f0f7f2501dda55c955",
-      "installedAt": "2026-09-27T10:58:37.268Z",
-      "updatedAt": "2026-09-29T10:37:13.426Z"
-    },
-    "code-review-and-quality": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/code-review-and-quality/SKILL.md",
-      "skillFolderHash": "57d9d2d1112ed2e972c08c0f6de097badde32498",
-      "installedAt": "2026-09-27T10:58:37.269Z",
-      "updatedAt": "2026-09-29T10:37:13.431Z"
-    },
-    "code-simplification": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/code-simplification/SKILL.md",
-      "skillFolderHash": "15b6e21924188ee46402a8c91963162fd9056c7d",
-      "installedAt": "2026-09-27T10:58:37.271Z",
-      "updatedAt": "2026-09-29T10:37:13.434Z"
-    },
-    "context-engineering": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/context-engineering/SKILL.md",
-      "skillFolderHash": "5da63415256218e76f85e7e371bb21ceef4293e1",
-      "installedAt": "2026-09-27T10:58:37.276Z",
-      "updatedAt": "2026-09-29T10:37:13.438Z"
-    },
-    "debugging-and-error-recovery": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
-      "skillFolderHash": "c3b5c340bae3ac952733213b40035820acfb48a3",
-      "installedAt": "2026-09-27T10:58:37.279Z",
-      "updatedAt": "2026-09-29T10:37:13.440Z"
-    },
-    "deprecation-and-migration": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/deprecation-and-migration/SKILL.md",
-      "skillFolderHash": "452a130309afc52a26beceb21f1467936e53a37c",
-      "installedAt": "2026-09-27T10:58:37.281Z",
-      "updatedAt": "2026-09-29T10:37:13.442Z"
-    },
-    "documentation-and-adrs": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/documentation-and-adrs/SKILL.md",
-      "skillFolderHash": "eeff83d93dd39454d0b9d193ba3ea5c85f681530",
-      "installedAt": "2026-09-27T10:58:37.284Z",
-      "updatedAt": "2026-09-29T10:37:13.443Z"
-    },
-    "frontend-ui-engineering": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
-      "skillFolderHash": "8fdd24f2b93c198e4973f4008d694929a6082406",
-      "installedAt": "2026-09-27T10:58:37.288Z",
-      "updatedAt": "2026-09-29T10:37:13.447Z"
-    },
-    "git-workflow-and-versioning": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
-      "skillFolderHash": "92d87ae1fe98e6b67403bace2ef01264f9664468",
-      "installedAt": "2026-09-27T10:58:37.290Z",
-      "updatedAt": "2026-09-29T10:37:13.450Z"
-    },
-    "idea-refine": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/idea-refine/SKILL.md",
-      "skillFolderHash": "14f474d8f51370ddd9127ff3d171810a1acf891a",
-      "installedAt": "2026-09-27T10:58:37.292Z",
-      "updatedAt": "2026-09-29T10:37:13.451Z"
-    },
-    "incremental-implementation": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/incremental-implementation/SKILL.md",
-      "skillFolderHash": "a3e2fab3e3b97e078e2404a505c4b2fa5e123c9b",
-      "installedAt": "2026-09-27T10:58:37.295Z",
-      "updatedAt": "2026-09-29T10:37:13.453Z"
-    },
-    "performance-optimization": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/performance-optimization/SKILL.md",
-      "skillFolderHash": "d7cc0bec423819ebe153ec70177caaec4bad3fea",
-      "installedAt": "2026-09-27T10:58:37.302Z",
-      "updatedAt": "2026-09-29T10:37:13.457Z"
-    },
-    "planning-and-task-breakdown": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
-      "skillFolderHash": "3045f95a156dc71d7b5ac1e29ce795bb5cac2b71",
-      "installedAt": "2026-09-27T10:58:37.304Z",
-      "updatedAt": "2026-09-29T10:37:13.459Z"
-    },
-    "security-and-hardening": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/security-and-hardening/SKILL.md",
-      "skillFolderHash": "79b5adb3e84ab5934e3d4b893f9de8fc7b11ffdb",
-      "installedAt": "2026-09-27T10:58:37.305Z",
-      "updatedAt": "2026-09-29T10:37:13.461Z"
-    },
-    "shipping-and-launch": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/shipping-and-launch/SKILL.md",
-      "skillFolderHash": "48677fb7727e6cdb9be1713ace4837aaaa37aed9",
-      "installedAt": "2026-09-27T10:58:37.308Z",
-      "updatedAt": "2026-09-29T10:37:13.462Z"
-    },
-    "source-driven-development": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/source-driven-development/SKILL.md",
-      "skillFolderHash": "29e1dcc180d54898aa7c5f4c466864c59ac2ee41",
-      "installedAt": "2026-09-27T10:58:37.311Z",
-      "updatedAt": "2026-09-29T10:37:13.464Z"
-    },
-    "spec-driven-development": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/spec-driven-development/SKILL.md",
-      "skillFolderHash": "3c412780068d7faf9f504a9fac10b8137fcd5faa",
-      "installedAt": "2026-09-27T10:58:37.314Z",
-      "updatedAt": "2026-09-29T10:37:13.466Z"
-    },
-    "test-driven-development": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/test-driven-development/SKILL.md",
-      "skillFolderHash": "b812b07dc0c5084dbffe58a1cc856de2fdd99116",
-      "installedAt": "2026-09-27T10:58:37.317Z",
-      "updatedAt": "2026-09-29T10:37:13.467Z"
-    },
-    "using-agent-skills": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/using-agent-skills/SKILL.md",
-      "skillFolderHash": "81e8196f4dd4bf9fc5f0a1b827f4148af52a4391",
-      "installedAt": "2026-09-27T10:58:37.318Z",
-      "updatedAt": "2026-09-29T10:37:13.469Z"
-    },
-    "anatomy": {
-      "source": "wheresryan22/anatomy",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wheresryan22/anatomy.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
-      "installedAt": "2026-11-01T15:40:57.818Z",
-      "updatedAt": "2026-11-01T15:40:57.818Z"
-    },
-    "stop-slop": {
-      "source": "hardikpandya/stop-slop",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/hardikpandya/stop-slop.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "8da1f030185bdfe8471220585162991eaeb970e9",
-      "installedAt": "2026-11-03T18:15:49.042Z",
-      "updatedAt": "2026-11-03T18:15:49.042Z"
-    },
-    "ask-matt": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/ask-matt/SKILL.md",
-      "skillFolderHash": "d6a0d9bf3cdc78cbfcbd6466ac5fd3deffb52877",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.303Z",
-      "updatedAt": "2026-11-03T18:18:24.303Z"
-    },
-    "grill-with-docs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "skillFolderHash": "eedaf2562c83155115e9c649fa3ecaac2e10e81d",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.309Z",
-      "updatedAt": "2026-11-03T18:18:24.309Z"
-    },
-    "implement": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/implement/SKILL.md",
-      "skillFolderHash": "4804b466ab26c9b9d8d42917547db133d1f20a9f",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.313Z",
-      "updatedAt": "2026-11-03T18:18:24.313Z"
-    },
-    "setup-matt-pocock-skills": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "b644b684781fd5baae57f6be000a180a4d4448d7",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.317Z",
-      "updatedAt": "2026-11-03T18:18:24.317Z"
-    },
-    "tdd": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.320Z",
-      "updatedAt": "2026-11-03T18:18:24.320Z"
-    },
-    "to-spec": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "skillFolderHash": "136b9651747cfccbfbb7c50a6b0dfb757e7547d2",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.324Z",
-      "updatedAt": "2026-11-03T18:18:24.324Z"
-    },
-    "to-tickets": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "skillFolderHash": "2dee20ad722a31c04ededf9f2d83842473573045",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.328Z",
-      "updatedAt": "2026-11-03T18:18:24.328Z"
-    },
-    "triage": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/triage/SKILL.md",
-      "skillFolderHash": "4cb951d62ecccaed601cdc5f9a1b7b3d8a799635",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.332Z",
-      "updatedAt": "2026-11-03T18:18:24.332Z"
-    },
-    "wayfinder": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "skillFolderHash": "25da74eadc3e388b2f2a2cc716f3d44b2fb9dfe0",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.336Z",
-      "updatedAt": "2026-11-03T18:18:24.336Z"
-    },
-    "writing-beats": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/in-progress/writing-beats/SKILL.md",
-      "skillFolderHash": "3a28fb076fdaaec0927080718abb98fc0f340011",
-      "installedAt": "2026-11-03T18:18:24.341Z",
-      "updatedAt": "2026-11-03T18:18:24.341Z"
-    },
-    "writing-fragments": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/in-progress/writing-fragments/SKILL.md",
-      "skillFolderHash": "98e500e0097ec80f52f6a024c5a2ff6d15235bdb",
-      "installedAt": "2026-11-03T18:18:24.345Z",
-      "updatedAt": "2026-11-03T18:18:24.345Z"
-    },
-    "writing-shape": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/in-progress/writing-shape/SKILL.md",
-      "skillFolderHash": "ac92229646fccf7315ae139c37b479b3790617f2",
-      "installedAt": "2026-11-03T18:18:24.349Z",
-      "updatedAt": "2026-11-03T18:18:24.349Z"
-    },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.353Z",
-      "updatedAt": "2026-11-03T18:18:24.353Z"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.359Z",
-      "updatedAt": "2026-11-03T18:18:24.359Z"
-    },
-    "writing-for-agents": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T18:18:24.363Z",
-      "updatedAt": "2026-11-03T18:18:24.363Z"
-    },
-    "design-taste-frontend": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/taste-skill/SKILL.md",
-      "skillFolderHash": "844f3cf223d25a29e75f7965d095a093938282df",
-      "pluginName": "taste-skill",
-      "installedAt": "2026-11-03T18:40:28.451Z",
-      "updatedAt": "2026-11-03T18:40:28.451Z"
-    },
-    "observability-and-instrumentation": {
-      "source": "addyosmani/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
-      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
-      "skillFolderHash": "1e8f1c0144e2b8f7859f5870329a31f8abc58193",
-      "installedAt": "2026-11-03T18:40:44.524Z",
-      "updatedAt": "2026-11-03T18:40:44.524Z"
-    },
-    "industrial-brutalist-ui": {
-      "source": "Leonxlnx/taste-skill-classics",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
-      "skillPath": "skills/brutalist-skill/SKILL.md",
-      "skillFolderHash": "16c42ff61e8e2bbe85e85345bb04ae682fa0ce67",
-      "installedAt": "2026-11-03T18:42:02.414Z",
-      "updatedAt": "2026-11-03T18:42:02.414Z"
-    },
-    "gpt-taste": {
-      "source": "Leonxlnx/taste-skill-classics",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
-      "skillPath": "skills/gpt-tasteskill/SKILL.md",
-      "skillFolderHash": "bec7dc0387e5d8cf58d0e814d2eaade801d13e71",
-      "installedAt": "2026-11-03T18:42:02.421Z",
-      "updatedAt": "2026-11-03T18:42:02.421Z"
-    },
-    "minimalist-ui": {
-      "source": "Leonxlnx/taste-skill-classics",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
-      "skillPath": "skills/minimalist-skill/SKILL.md",
-      "skillFolderHash": "2e92dab6e17ddd1f4aa8895f9a5aab815fac3fbe",
-      "installedAt": "2026-11-03T18:42:02.426Z",
-      "updatedAt": "2026-11-03T18:42:02.426Z"
-    },
-    "high-end-visual-design": {
-      "source": "Leonxlnx/taste-skill-classics",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
-      "skillPath": "skills/soft-skill/SKILL.md",
-      "skillFolderHash": "f07b956842b1fe4f47ea8b2fc999fc89040c2c79",
-      "installedAt": "2026-11-03T18:42:02.430Z",
-      "updatedAt": "2026-11-03T18:42:02.430Z"
-    },
-    "stitch-design-taste": {
-      "source": "Leonxlnx/taste-skill-classics",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
-      "skillPath": "skills/stitch-skill/SKILL.md",
-      "skillFolderHash": "9e67b6a2c6e73dcb466546531497b2a23cad94d4",
-      "installedAt": "2026-11-03T18:42:02.436Z",
-      "updatedAt": "2026-11-03T18:42:02.436Z"
-    },
-    "design-taste-frontend-v1": {
-      "source": "Leonxlnx/taste-skill-classics",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
-      "skillPath": "skills/taste-skill-v1/SKILL.md",
-      "skillFolderHash": "d0cc3f738acf6e2d70030727868695828e03cbea",
-      "installedAt": "2026-11-03T18:42:02.442Z",
-      "updatedAt": "2026-11-03T18:42:02.442Z"
-    },
-    "brandkit": {
-      "source": "Leonxlnx/imagegen-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
-      "skillPath": "skills/brandkit/SKILL.md",
-      "skillFolderHash": "be1f16e544d9e7d8180c60d8632cb2d9335165e5",
-      "installedAt": "2026-11-03T18:42:18.329Z",
-      "updatedAt": "2026-11-03T18:42:18.329Z"
-    },
-    "image-to-code": {
-      "source": "Leonxlnx/imagegen-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
-      "skillPath": "skills/image-to-code/SKILL.md",
-      "skillFolderHash": "701b3cb89c061fcf98a98f639e0b0b5c0b492479",
-      "installedAt": "2026-11-03T18:42:18.335Z",
-      "updatedAt": "2026-11-03T18:42:18.335Z"
-    },
-    "imagegen-frontend-mobile": {
-      "source": "Leonxlnx/imagegen-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
-      "skillPath": "skills/imagegen-frontend-mobile/SKILL.md",
-      "skillFolderHash": "9901fcde67e9506a706912107825fdfb72e01f30",
-      "installedAt": "2026-11-03T18:42:18.339Z",
-      "updatedAt": "2026-11-03T18:42:18.339Z"
-    },
-    "imagegen-frontend-web": {
-      "source": "Leonxlnx/imagegen-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
-      "skillPath": "skills/imagegen-frontend-web/SKILL.md",
-      "skillFolderHash": "3b5117d349200e33f9c3399344681620079dcc18",
-      "installedAt": "2026-11-03T18:42:18.342Z",
-      "updatedAt": "2026-11-03T18:42:18.342Z"
-    },
-    "company-intel": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/core/company-intel/SKILL.md",
-      "skillFolderHash": "4a0c8f1fa6a09c20d8aa5fa79e00319b57e92c0c",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.537Z",
-      "updatedAt": "2026-11-12T18:37:58.537Z"
-    },
-    "core-viva": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/interview/core-viva/SKILL.md",
-      "skillFolderHash": "c5a07ebb8482bf87ea86677d76fa429af6e9049b",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.540Z",
-      "updatedAt": "2026-11-12T18:37:58.540Z"
-    },
-    "cracked-profile": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/core/cracked-profile/SKILL.md",
-      "skillFolderHash": "ffe22a69beb4b3d59cd301282d111b9740236de7",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.543Z",
-      "updatedAt": "2026-11-12T18:37:58.543Z"
-    },
-    "defend-my-project": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/interview/defend-my-project/SKILL.md",
-      "skillFolderHash": "7634995ac79ad32cd0b5ba26ec62c81de4d74be7",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.545Z",
-      "updatedAt": "2026-11-12T18:37:58.545Z"
-    },
-    "github-glowup": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/profile/github-glowup/SKILL.md",
-      "skillFolderHash": "a038f75038afe17f49a0b70f3f9ad84e43d7b499",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.547Z",
-      "updatedAt": "2026-11-12T18:37:58.547Z"
-    },
-    "hr-round": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/interview/hr-round/SKILL.md",
-      "skillFolderHash": "ad6f3a72e5a6cbbb70c1c7eb712b4ad3f89af084",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.548Z",
-      "updatedAt": "2026-11-12T18:37:58.548Z"
-    },
-    "jd-match": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/profile/jd-match/SKILL.md",
-      "skillFolderHash": "be09610355f23284b9183d024d65245e54e5e331",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.550Z",
-      "updatedAt": "2026-11-12T18:37:58.550Z"
-    },
-    "make-it-hireable": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/profile/make-it-hireable/SKILL.md",
-      "skillFolderHash": "4d8fc6623833de15d82fd8187405b385794d6ebe",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.552Z",
-      "updatedAt": "2026-11-12T18:37:58.552Z"
-    },
-    "oa-sim": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/interview/oa-sim/SKILL.md",
-      "skillFolderHash": "dad770e17fdd4370a1ed422292fe0d3b5f399b9a",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.554Z",
-      "updatedAt": "2026-11-12T18:37:58.554Z"
-    },
-    "offer-decode": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/strategy/offer-decode/SKILL.md",
-      "skillFolderHash": "8e562f76b73b6adba11f200f682c5193c59d9cfc",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.556Z",
-      "updatedAt": "2026-11-12T18:37:58.556Z"
-    },
-    "pattern-coach": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/interview/pattern-coach/SKILL.md",
-      "skillFolderHash": "8edf50debb0a2470e2dfe7c247bafda3d5688cda",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.559Z",
-      "updatedAt": "2026-11-12T18:37:58.559Z"
-    },
-    "prep-plan": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/strategy/prep-plan/SKILL.md",
-      "skillFolderHash": "199bbde09fb9461d55db9aa9687983becaa20adf",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.561Z",
-      "updatedAt": "2026-11-12T18:37:58.561Z"
-    },
-    "referral-dm": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/profile/referral-dm/SKILL.md",
-      "skillFolderHash": "6c51e9c419f858240ddbfbed3d9acf2ebfb5c5b4",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.563Z",
-      "updatedAt": "2026-11-12T18:37:58.563Z"
-    },
-    "rejection-review": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/strategy/rejection-review/SKILL.md",
-      "skillFolderHash": "fcc499b6949b6d6bff84ab22135d43837b7d1133",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.565Z",
-      "updatedAt": "2026-11-12T18:37:58.565Z"
-    },
-    "resume-blueprint": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/profile/resume-blueprint/SKILL.md",
-      "skillFolderHash": "e7c799c01d94410372c740adb3888b6a9b4edd17",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.567Z",
-      "updatedAt": "2026-11-12T18:37:58.567Z"
-    },
-    "roast-my-resume": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/profile/roast-my-resume/SKILL.md",
-      "skillFolderHash": "7b56da5152190ed0215e7539b5e84970cf74e8b9",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.570Z",
-      "updatedAt": "2026-11-12T18:37:58.570Z"
-    },
-    "setup-cracked": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/core/setup-cracked/SKILL.md",
-      "skillFolderHash": "9945b7b8ac237db58fd7bd37f5bbac08912d0869",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.572Z",
-      "updatedAt": "2026-11-12T18:37:58.572Z"
-    },
-    "system-design-mock": {
-      "source": "nishant-Tiwari24/cracked",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
-      "skillPath": "skills/interview/system-design-mock/SKILL.md",
-      "skillFolderHash": "e5e3e284fc94a975cf0def053af65144886cbb9d",
-      "pluginName": "cracked",
-      "installedAt": "2026-11-12T18:37:58.574Z",
-      "updatedAt": "2026-11-12T18:37:58.574Z"
-    },
-    "adding-guardrails": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/adding-guardrails/SKILL.md",
-      "skillFolderHash": "677999e580875929d6c130ddbf8e0e03fe70c4f9",
-      "installedAt": "2026-11-15T09:01:28.218Z",
-      "updatedAt": "2026-11-15T09:01:28.218Z"
-    },
-    "agent-health-timeout": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/agent-health-timeout/SKILL.md",
-      "skillFolderHash": "b6ccd97a29064ddb665e12a6f35de43bc460f781",
-      "installedAt": "2026-11-15T09:01:28.221Z",
-      "updatedAt": "2026-11-15T09:01:28.221Z"
-    },
-    "agent-permission-scoping": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/agent-permission-scoping/SKILL.md",
-      "skillFolderHash": "f4971cc3d94968974822012787f0cbfc3bf684fd",
-      "installedAt": "2026-11-15T09:01:28.224Z",
-      "updatedAt": "2026-11-15T09:01:28.224Z"
-    },
-    "agent-session-isolation": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/agent-session-isolation/SKILL.md",
-      "skillFolderHash": "51316c5390849330f72093c81c948fea72d37927",
-      "installedAt": "2026-11-15T09:01:28.226Z",
-      "updatedAt": "2026-11-15T09:01:28.226Z"
-    },
-    "agent-step-logging": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/agent-step-logging/SKILL.md",
-      "skillFolderHash": "e551c729b7301b72d5932a7bf347cdf7fb63c08a",
-      "installedAt": "2026-11-15T09:01:28.227Z",
-      "updatedAt": "2026-11-15T09:01:28.227Z"
-    },
-    "agent-supervisor-router": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/agent-supervisor-router/SKILL.md",
-      "skillFolderHash": "3a078e5c7300e3c8f1ee4aeb46788c746c70756a",
-      "installedAt": "2026-11-15T09:01:28.229Z",
-      "updatedAt": "2026-11-15T09:01:28.229Z"
-    },
-    "agent-telemetry": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/agent-telemetry/SKILL.md",
-      "skillFolderHash": "92fcada390826a9e3d5083bb143803c01cea1a4b",
-      "installedAt": "2026-11-15T09:01:28.231Z",
-      "updatedAt": "2026-11-15T09:01:28.231Z"
-    },
-    "async-agent-background": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/async-agent-background/SKILL.md",
-      "skillFolderHash": "cb0de4badda5aefa2a077b33470de18f8388bee3",
-      "installedAt": "2026-11-15T09:01:28.232Z",
-      "updatedAt": "2026-11-15T09:01:28.232Z"
-    },
-    "building-agents": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/building-agents/SKILL.md",
-      "skillFolderHash": "06b2e6451285987ac5ffa721f3c5f0bfad7f09b8",
-      "installedAt": "2026-11-15T09:01:28.235Z",
-      "updatedAt": "2026-11-15T09:01:28.235Z"
-    },
-    "building-teams": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/building-teams/SKILL.md",
-      "skillFolderHash": "c73266cc10e50e864d09170783b6a8e930257183",
-      "installedAt": "2026-11-15T09:01:28.237Z",
-      "updatedAt": "2026-11-15T09:01:28.237Z"
-    },
-    "building-tools": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/building-tools/SKILL.md",
-      "skillFolderHash": "2bc6b52ae504f4fcb5e52be451c2a8d3dbef091d",
-      "installedAt": "2026-11-15T09:01:28.239Z",
-      "updatedAt": "2026-11-15T09:01:28.239Z"
-    },
-    "calendar-scheduling-tool": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/calendar-scheduling-tool/SKILL.md",
-      "skillFolderHash": "243001872e5e98099ef5b04775767af37867e0db",
-      "installedAt": "2026-11-15T09:01:28.241Z",
-      "updatedAt": "2026-11-15T09:01:28.241Z"
-    },
-    "callback-tracing-handler": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/callback-tracing-handler/SKILL.md",
-      "skillFolderHash": "4afe4fd4244efe51b6fca44af624732831765db7",
-      "installedAt": "2026-11-15T09:01:28.242Z",
-      "updatedAt": "2026-11-15T09:01:28.242Z"
-    },
-    "chain-of-thought-prompting": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/chain-of-thought-prompting/SKILL.md",
-      "skillFolderHash": "4baa1715c664b5103b8fc0000903b83011ba806d",
-      "installedAt": "2026-11-15T09:01:28.244Z",
-      "updatedAt": "2026-11-15T09:01:28.244Z"
-    },
-    "chat-model-configuration": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/chat-model-configuration/SKILL.md",
-      "skillFolderHash": "e53606680772a45cf68adf03dfb7abf308898815",
-      "installedAt": "2026-11-15T09:01:28.246Z",
-      "updatedAt": "2026-11-15T09:01:28.246Z"
-    },
-    "code-execution-sandbox": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/code-execution-sandbox/SKILL.md",
-      "skillFolderHash": "772374bb7a4b0249f4d6ae86f3082d66045121df",
-      "installedAt": "2026-11-15T09:01:28.248Z",
-      "updatedAt": "2026-11-15T09:01:28.248Z"
-    },
-    "common-agent-patterns": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/common-agent-patterns/SKILL.md",
-      "skillFolderHash": "2ff3ed1b2c55f09c25797ba0af9766288b4c4085",
-      "installedAt": "2026-11-15T09:01:28.249Z",
-      "updatedAt": "2026-11-15T09:01:28.249Z"
-    },
-    "context-window-management": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/context-window-management/SKILL.md",
-      "skillFolderHash": "83fb4045cc0fe41bbc2545c6ca6b644e12fabb74",
-      "installedAt": "2026-11-15T09:01:28.252Z",
-      "updatedAt": "2026-11-15T09:01:28.252Z"
-    },
-    "conversation-memory": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/conversation-memory/SKILL.md",
-      "skillFolderHash": "fa75b3a7c5e2243790f09ec3a3cb156017ef4683",
-      "installedAt": "2026-11-15T09:01:28.254Z",
-      "updatedAt": "2026-11-15T09:01:28.254Z"
-    },
-    "conversation-state-db": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/conversation-state-db/SKILL.md",
-      "skillFolderHash": "58b83aafa678a1315de3e82cc0c30a3b828f91d5",
-      "installedAt": "2026-11-15T09:01:28.255Z",
-      "updatedAt": "2026-11-15T09:01:28.255Z"
-    },
-    "database-query-tool": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/database-query-tool/SKILL.md",
-      "skillFolderHash": "ef9955bd1b0eef7ba2cf35606d213d67e1f0643b",
-      "installedAt": "2026-11-15T09:01:28.257Z",
-      "updatedAt": "2026-11-15T09:01:28.257Z"
-    },
-    "document-loaders": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/document-loaders/SKILL.md",
-      "skillFolderHash": "913406b2e9e47ba54a077e4b6c941c56779b01a0",
-      "installedAt": "2026-11-15T09:01:28.259Z",
-      "updatedAt": "2026-11-15T09:01:28.259Z"
-    },
-    "document-reranking": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/document-reranking/SKILL.md",
-      "skillFolderHash": "d126421fd4092f98207b2c57349aeede869dda34",
-      "installedAt": "2026-11-15T09:01:28.261Z",
-      "updatedAt": "2026-11-15T09:01:28.261Z"
-    },
-    "email-notification-tool": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/email-notification-tool/SKILL.md",
-      "skillFolderHash": "11532d49d7558da9ecca5515c8ac4eda34066a60",
-      "installedAt": "2026-11-15T09:01:28.262Z",
-      "updatedAt": "2026-11-15T09:01:28.262Z"
-    },
-    "embedding-model-ingestion": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/embedding-model-ingestion/SKILL.md",
-      "skillFolderHash": "12a2bfcab16dd402bce942a691cc26b37a6cca5c",
-      "installedAt": "2026-11-15T09:01:28.264Z",
-      "updatedAt": "2026-11-15T09:01:28.264Z"
-    },
-    "fallback-model-chain": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/fallback-model-chain/SKILL.md",
-      "skillFolderHash": "a93bee34a50bf8467b8bc7ad7999eda18333da95",
-      "installedAt": "2026-11-15T09:01:28.266Z",
-      "updatedAt": "2026-11-15T09:01:28.266Z"
-    },
-    "few-shot-injection": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/few-shot-injection/SKILL.md",
-      "skillFolderHash": "2e986b80edbb6b72b4f5e96bdebc13e84e212759",
-      "installedAt": "2026-11-15T09:01:28.268Z",
-      "updatedAt": "2026-11-15T09:01:28.268Z"
-    },
-    "filesystem-tool": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/filesystem-tool/SKILL.md",
-      "skillFolderHash": "7660746f45dcec09242208039aadb680be44c216",
-      "installedAt": "2026-11-15T09:01:28.270Z",
-      "updatedAt": "2026-11-15T09:01:28.270Z"
-    },
-    "human-in-the-loop": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/human-in-the-loop/SKILL.md",
-      "skillFolderHash": "cf7b4fcb2af5e4d670981ff792c2fe5e0ada17d2",
-      "installedAt": "2026-11-15T09:01:28.272Z",
-      "updatedAt": "2026-11-15T09:01:28.272Z"
-    },
-    "hybrid-search": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/hybrid-search/SKILL.md",
-      "skillFolderHash": "b2005b7dcc127a67b996e7fa871ac44af414dad3",
-      "installedAt": "2026-11-15T09:01:28.274Z",
-      "updatedAt": "2026-11-15T09:01:28.274Z"
-    },
-    "inspecting-streams": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/inspecting-streams/SKILL.md",
-      "skillFolderHash": "d5a928105aa2e0d9234b33a1bd1367cc9edb9c4a",
-      "installedAt": "2026-11-15T09:01:28.275Z",
-      "updatedAt": "2026-11-15T09:01:28.275Z"
-    },
-    "integrating-with-lauren": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/integrating-with-lauren/SKILL.md",
-      "skillFolderHash": "1eabeaf0fe82508a51bd6bca4cd2b0bd68f44d61",
-      "installedAt": "2026-11-15T09:01:28.277Z",
-      "updatedAt": "2026-11-15T09:01:28.277Z"
-    },
-    "json-schema-enforcement": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/json-schema-enforcement/SKILL.md",
-      "skillFolderHash": "72c000f8b32559e278059ccc876b5922bf43f3e3",
-      "installedAt": "2026-11-15T09:01:28.279Z",
-      "updatedAt": "2026-11-15T09:01:28.279Z"
-    },
-    "llm-provider-connection": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/llm-provider-connection/SKILL.md",
-      "skillFolderHash": "150d5072a32a4d2dbdfc58e88a63549182bf178f",
-      "installedAt": "2026-11-15T09:01:28.280Z",
-      "updatedAt": "2026-11-15T09:01:28.280Z"
-    },
-    "llm-rate-limiting": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/llm-rate-limiting/SKILL.md",
-      "skillFolderHash": "00aec9fb0206dbb5fe3629e192faf5ee6e5585ed",
-      "installedAt": "2026-11-15T09:01:28.282Z",
-      "updatedAt": "2026-11-15T09:01:28.282Z"
-    },
-    "long-term-vector-memory": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/long-term-vector-memory/SKILL.md",
-      "skillFolderHash": "a90a61788a5760d382e1b4c1be61f3279666fe0a",
-      "installedAt": "2026-11-15T09:01:28.284Z",
-      "updatedAt": "2026-11-15T09:01:28.284Z"
-    },
-    "managing-memory": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/managing-memory/SKILL.md",
-      "skillFolderHash": "c7939fa73d64edb6cb185d6c490cff6ac3bd0434",
-      "installedAt": "2026-11-15T09:01:28.286Z",
-      "updatedAt": "2026-11-15T09:01:28.286Z"
-    },
-    "migrating-to-lauren-ai": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/migrating-to-lauren-ai/SKILL.md",
-      "skillFolderHash": "db2fd6e5cda90727ddbf661a4b1211c74ec21d0f",
-      "installedAt": "2026-11-15T09:01:28.288Z",
-      "updatedAt": "2026-11-15T09:01:28.288Z"
-    },
-    "multi-agent-delegation": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/multi-agent-delegation/SKILL.md",
-      "skillFolderHash": "d56e0ec23c7f574b2e1a8d6c1c5b7aef22966854",
-      "installedAt": "2026-11-15T09:01:28.290Z",
-      "updatedAt": "2026-11-15T09:01:28.290Z"
-    },
-    "multi-tool-orchestration": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/multi-tool-orchestration/SKILL.md",
-      "skillFolderHash": "b6b0b77e0464d9a00c5baa1b6a3ea6cb74c9ae9a",
-      "installedAt": "2026-11-15T09:01:28.291Z",
-      "updatedAt": "2026-11-15T09:01:28.291Z"
-    },
-    "multi-turn-tool-state": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/multi-turn-tool-state/SKILL.md",
-      "skillFolderHash": "86c8a4c2de1018bb24eb01463020c35fab7b4137",
-      "installedAt": "2026-11-15T09:01:28.293Z",
-      "updatedAt": "2026-11-15T09:01:28.293Z"
-    },
-    "output-guardrails": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/output-guardrails/SKILL.md",
-      "skillFolderHash": "2653eede67a6f7f6f2ec3cf63a34c80b822ac67c",
-      "installedAt": "2026-11-15T09:01:28.295Z",
-      "updatedAt": "2026-11-15T09:01:28.295Z"
-    },
-    "plan-and-execute-agent": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/plan-and-execute-agent/SKILL.md",
-      "skillFolderHash": "e89a5021b879b1e6bf8dc96ea688dc4dec69e5f0",
-      "installedAt": "2026-11-15T09:01:28.297Z",
-      "updatedAt": "2026-11-15T09:01:28.297Z"
-    },
-    "prompt-injection-defense": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/prompt-injection-defense/SKILL.md",
-      "skillFolderHash": "9696cabca6703dfad0c0042ec73f531d2e12556e",
-      "installedAt": "2026-11-15T09:01:28.299Z",
-      "updatedAt": "2026-11-15T09:01:28.299Z"
-    },
-    "prompt-versioning": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/prompt-versioning/SKILL.md",
-      "skillFolderHash": "d65546fb2ea62d6128d74edf9ad9a29df35fb724",
-      "installedAt": "2026-11-15T09:01:28.301Z",
-      "updatedAt": "2026-11-15T09:01:28.301Z"
-    },
-    "rag-pipeline": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/rag-pipeline/SKILL.md",
-      "skillFolderHash": "dc1723587005039b492705f6b8b90b89980b66ae",
-      "installedAt": "2026-11-15T09:01:28.303Z",
-      "updatedAt": "2026-11-15T09:01:28.303Z"
-    },
-    "react-agent-loop": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/react-agent-loop/SKILL.md",
-      "skillFolderHash": "6a682cc13aefe72cf6ecb8fa3c9f52447720aee2",
-      "installedAt": "2026-11-15T09:01:28.305Z",
-      "updatedAt": "2026-11-15T09:01:28.305Z"
-    },
-    "response-validation-retry": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/response-validation-retry/SKILL.md",
-      "skillFolderHash": "68e0409aaac8dcd063fb0c07ff14d948e01c9469",
-      "installedAt": "2026-11-15T09:01:28.306Z",
-      "updatedAt": "2026-11-15T09:01:28.306Z"
-    },
-    "rest-api-tool": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/rest-api-tool/SKILL.md",
-      "skillFolderHash": "4f301aace28ea86a33fd7d2beadb1433b9cb76d5",
-      "installedAt": "2026-11-15T09:01:28.308Z",
-      "updatedAt": "2026-11-15T09:01:28.308Z"
-    },
-    "securing-agents": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/securing-agents/SKILL.md",
-      "skillFolderHash": "c1011b9584e0b138c498caa625d8dd9d65a2e704",
-      "installedAt": "2026-11-15T09:01:28.310Z",
-      "updatedAt": "2026-11-15T09:01:28.310Z"
-    },
-    "semantic-cache": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/semantic-cache/SKILL.md",
-      "skillFolderHash": "7918bdc523c7102a93204eb02c3b084cd2de706e",
-      "installedAt": "2026-11-15T09:01:28.312Z",
-      "updatedAt": "2026-11-15T09:01:28.312Z"
-    },
-    "streaming-response-handler": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/streaming-response-handler/SKILL.md",
-      "skillFolderHash": "c0fdadcc536c1110c04aaa4b198ad34e6b70b122",
-      "installedAt": "2026-11-15T09:01:28.314Z",
-      "updatedAt": "2026-11-15T09:01:28.314Z"
-    },
-    "structured-output-parsing": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/structured-output-parsing/SKILL.md",
-      "skillFolderHash": "31dbfcf804865f72d4dd6a049320ca302ea2885b",
-      "installedAt": "2026-11-15T09:01:28.316Z",
-      "updatedAt": "2026-11-15T09:01:28.316Z"
-    },
-    "sub-agent-spawning": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/sub-agent-spawning/SKILL.md",
-      "skillFolderHash": "0a911ac99b14c694becca5f260742f5b56e71348",
-      "installedAt": "2026-11-15T09:01:28.318Z",
-      "updatedAt": "2026-11-15T09:01:28.318Z"
-    },
-    "system-prompt-templating": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/system-prompt-templating/SKILL.md",
-      "skillFolderHash": "d5fcb2ef5018141bde0f2675e0cd62b9b549ba14",
-      "installedAt": "2026-11-15T09:01:28.320Z",
-      "updatedAt": "2026-11-15T09:01:28.320Z"
-    },
-    "testing-agents": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/testing-agents/SKILL.md",
-      "skillFolderHash": "5d08713b9077a484aee5de508058fcb8b0d751fe",
-      "installedAt": "2026-11-15T09:01:28.322Z",
-      "updatedAt": "2026-11-15T09:01:28.322Z"
-    },
-    "text-splitting": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/text-splitting/SKILL.md",
-      "skillFolderHash": "d3d876ee803b7aa6196935f934c1de20f90e3637",
-      "installedAt": "2026-11-15T09:01:28.323Z",
-      "updatedAt": "2026-11-15T09:01:28.323Z"
-    },
-    "token-usage-budget": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/token-usage-budget/SKILL.md",
-      "skillFolderHash": "df140889bab72e629d9af109df6058cd9af19c31",
-      "installedAt": "2026-11-15T09:01:28.325Z",
-      "updatedAt": "2026-11-15T09:01:28.325Z"
-    },
-    "tool-function-calling": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/tool-function-calling/SKILL.md",
-      "skillFolderHash": "94288d4fa7ce1e6702be34449ed58baf29e710f4",
-      "installedAt": "2026-11-15T09:01:28.327Z",
-      "updatedAt": "2026-11-15T09:01:28.327Z"
-    },
-    "vector-store-integration": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/vector-store-integration/SKILL.md",
-      "skillFolderHash": "9135a4f990ce3070b885590121f34ff895d14c15",
-      "installedAt": "2026-11-15T09:01:28.329Z",
-      "updatedAt": "2026-11-15T09:01:28.329Z"
-    },
-    "web-search-tool": {
-      "source": "lauren-framework/lauren-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
-      "skillPath": "skills/web-search-tool/SKILL.md",
-      "skillFolderHash": "65f8a780ff36ead4da573cac09d17909da877bc3",
-      "installedAt": "2026-11-15T09:01:28.331Z",
-      "updatedAt": "2026-11-15T09:01:28.331Z"
-    },
-    "fastapi": {
-      "source": "fastapi/fastapi",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/fastapi/fastapi.git",
-      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
-      "skillFolderHash": "62e6bb5a3e81ff6d8552db8d1ebce53fc84b66a9",
-      "installedAt": "2026-11-15T09:50:01.484Z",
-      "updatedAt": "2026-11-15T09:50:01.484Z"
-    },
-    "fastapi-templates": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
-      "skillFolderHash": "b6d1e7779fadba05b078bfbb4d86ee6a3623b6ca",
-      "installedAt": "2026-11-15T09:50:16.474Z",
-      "updatedAt": "2026-11-15T09:50:16.474Z"
-    },
-    "hallmark": {
-      "source": "Nutlope/hallmark",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Nutlope/hallmark.git",
-      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-      "skillPath": "skills/hallmark/SKILL.md",
-      "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
-      "pluginName": "hallmark",
-      "installedAt": "2026-11-15T19:02:59.470Z",
-      "updatedAt": "2026-11-25T18:32:54.208Z"
-    },
-    "open-code-review": {
-      "source": "alibaba/open-code-review",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
-      "commit": "39515dca6161fb7fd176d87704b2b10e5f7a0c36",
-      "skillPath": "skills/open-code-review/SKILL.md",
-      "skillFolderHash": "182e5348bde6fcc19217669023e5213e3b30a683",
-      "installedAt": "2026-11-21T19:57:41.753Z",
-      "updatedAt": "2026-11-21T19:57:41.753Z"
-    },
-    "open-code-review-delegate": {
-      "source": "alibaba/open-code-review",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
-      "commit": "39515dca6161fb7fd176d87704b2b10e5f7a0c36",
-      "skillPath": "skills/open-code-review-delegate/SKILL.md",
-      "skillFolderHash": "9511b6fca78fb1e983cd849f6da6ff55caf670d7",
-      "installedAt": "2026-11-21T19:57:41.756Z",
-      "updatedAt": "2026-11-21T19:57:41.756Z"
-    },
-    "reanimate": {
-      "source": "NiazMorshed2007/reanimate",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/NiazMorshed2007/reanimate.git",
-      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
-      "skillPath": "skills/reanimate/SKILL.md",
-      "skillFolderHash": "09842cb4834bc30298af8b3f2b82da8aaa2ae501",
-      "installedAt": "2026-11-25T16:50:30.603Z",
-      "updatedAt": "2026-11-25T16:50:30.603Z"
-    },
-    "security-audit": {
-      "source": "cloudflare/security-audit-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
-      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-      "skillPath": "skills/security-audit/SKILL.md",
-      "skillFolderHash": "ccbc33ed119b28c3ef7b44a7e2081ab191ad63af",
-      "installedAt": "2026-11-25T18:48:57.296Z",
-      "updatedAt": "2026-11-25T18:48:57.296Z"
-    },
-    "openmotion": {
-      "source": "nexu-io/openmotion",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nexu-io/openmotion.git",
-      "commit": "05a28737dc8e12da3909219b81eda812c99a112e",
-      "skillPath": "skills/openmotion/SKILL.md",
-      "skillFolderHash": "7c5457ad509a33a49f8342d8b9c69afc5849b23e",
-      "installedAt": "2026-11-26T14:16:27.009Z",
-      "updatedAt": "2026-11-28T18:37:17.226Z"
-    },
-    "earshot": {
-      "source": "Leonxlnx/earshot",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/earshot.git",
-      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
-      "skillPath": "skills/earshot/SKILL.md",
-      "skillFolderHash": "592b8f48a8074121e28f6210e6ed538b85407e7f",
-      "installedAt": "2026-11-26T14:16:37.576Z",
-      "updatedAt": "2026-11-26T14:16:37.576Z"
-    },
-    "real-sound": {
-      "source": "Leonxlnx/earshot",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/earshot.git",
-      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
-      "skillPath": "skills/real-sound/SKILL.md",
-      "skillFolderHash": "1e9da216572e938d8766ff1d81f9b8c4faaaca43",
-      "installedAt": "2026-11-26T14:16:37.579Z",
-      "updatedAt": "2026-11-26T14:16:37.579Z"
-    },
-    "be-ambitious": {
-      "source": "robonuggets/be-ambitious",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/robonuggets/be-ambitious.git",
-      "commit": "dc116a3ebd8cf772e4d0930626f67369bd60399d",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "dc116a3ebd8cf772e4d0930626f67369bd60399d",
-      "installedAt": "2026-11-27T15:27:54.650Z",
-      "updatedAt": "2026-11-27T15:27:54.650Z"
-    },
-    "sqlmodel": {
-      "source": "fastapi/sqlmodel",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/fastapi/sqlmodel.git",
-      "commit": "8debceb2d5bf1574b92c0d86199767d5efe7028c",
-      "skillPath": "sqlmodel/.agents/skills/sqlmodel/SKILL.md",
-      "skillFolderHash": "f1fa4940b907582578301a6c5e95fcbf1df32d66",
-      "installedAt": "2026-11-27T15:59:01.999Z",
-      "updatedAt": "2026-11-27T15:59:01.999Z"
-    },
-    "plannotator-compound": {
-      "source": "backnotprop/plannotator",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
-      "commit": "1e53a0d841f56483b8bb36faa3234615ada061ae",
-      "skillPath": "apps/skills/extra/plannotator-compound/SKILL.md",
-      "skillFolderHash": "73dcebd303714bcc3fbdffae162068435eb49d97",
-      "installedAt": "2026-11-27T17:07:12.454Z",
-      "updatedAt": "2026-11-27T17:07:12.454Z"
-    },
-    "plannotator-setup-goal": {
-      "source": "backnotprop/plannotator",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
-      "commit": "1e53a0d841f56483b8bb36faa3234615ada061ae",
-      "skillPath": "apps/skills/extra/plannotator-setup-goal/SKILL.md",
-      "skillFolderHash": "29d5d60c2b8a88c1786d7bbdbbfa37e44b64f6a5",
-      "installedAt": "2026-11-27T17:07:12.464Z",
-      "updatedAt": "2026-11-27T17:07:12.464Z"
-    },
-    "plannotator-visual-explainer": {
-      "source": "backnotprop/plannotator",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
-      "commit": "1e53a0d841f56483b8bb36faa3234615ada061ae",
-      "skillPath": "apps/skills/extra/plannotator-visual-explainer/SKILL.md",
-      "skillFolderHash": "48b1d39f317db181b75c8c4dafba6b78bb8f17a4",
-      "installedAt": "2026-11-27T17:07:12.469Z",
-      "updatedAt": "2026-11-27T17:07:12.469Z"
-    },
-    "dimensional-drawing": {
-      "source": "enesozturk/dimensional-drawing",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/enesozturk/dimensional-drawing.git",
-      "commit": "5c457437c8c83524308aad3b7443e81adcc13153",
-      "skillPath": "skills/dimensional-drawing/SKILL.md",
-      "skillFolderHash": "35ea1d610551df8202e2b0c9b66824ffd2ca2a8a",
-      "installedAt": "2026-11-28T15:35:25.576Z",
-      "updatedAt": "2026-11-28T15:35:25.576Z"
-    },
-    "dimensional-drawing-motion": {
-      "source": "enesozturk/dimensional-drawing",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/enesozturk/dimensional-drawing.git",
-      "commit": "5c457437c8c83524308aad3b7443e81adcc13153",
-      "skillPath": "skills/dimensional-drawing-motion/SKILL.md",
-      "skillFolderHash": "6829bcc45cf83edf2bce5aa341d19d97b55251c8",
-      "installedAt": "2026-11-28T15:35:25.581Z",
-      "updatedAt": "2026-11-28T15:35:25.581Z"
-    },
-    "watch": {
-      "source": "bradautomates/claude-video",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/bradautomates/claude-video.git",
-      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
-      "skillPath": "skills/watch/SKILL.md",
-      "skillFolderHash": "971a4557746b7fbdefadc11023a83549ca7b7609",
-      "installedAt": "2026-11-29T15:12:21.279Z",
-      "updatedAt": "2026-11-29T15:12:21.279Z"
-    },
-    "liquid-glass": {
-      "source": "bilalgursen/liquid-glass",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/bilalgursen/liquid-glass.git",
-      "commit": "96b14d1532fd20517763b7aa1479091a5e4803d4",
-      "skillPath": "skills/liquid-glass/SKILL.md",
-      "skillFolderHash": "0bc829a3b081272861ba4ae8b96d721ca66b4872e7ef8579c5bbac4f44bef7ce",
-      "installedAt": "2026-11-29T15:36:28.657Z",
-      "updatedAt": "2026-11-29T15:36:28.657Z"
-    },
-    "banner-design": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/banner-design/SKILL.md",
-      "skillFolderHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
-      "installedAt": "2026-11-29T16:06:56.641Z",
-      "updatedAt": "2026-11-29T16:06:56.641Z"
-    },
-    "brand": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/brand/SKILL.md",
-      "skillFolderHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
-      "installedAt": "2026-11-29T16:06:56.654Z",
-      "updatedAt": "2026-11-29T16:06:56.654Z"
-    },
-    "design": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/design/SKILL.md",
-      "skillFolderHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
-      "installedAt": "2026-11-29T16:06:56.667Z",
-      "updatedAt": "2026-11-29T16:06:56.667Z"
-    },
-    "design-system": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/design-system/SKILL.md",
-      "skillFolderHash": "9d5c24edd9030632a5fbe859c2b74758433e8788111bd77a25539ee018062c65",
-      "installedAt": "2026-11-29T16:06:56.677Z",
-      "updatedAt": "2026-11-29T16:06:56.677Z"
-    },
-    "slides": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/slides/SKILL.md",
-      "skillFolderHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
-      "installedAt": "2026-11-29T16:06:56.684Z",
-      "updatedAt": "2026-11-29T16:06:56.684Z"
-    },
-    "ui-styling": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/ui-styling/SKILL.md",
-      "skillFolderHash": "3f83a2e04d71198be3095a47555d35822e43b6e2015e95b5a4cd2bd8177ae2e0",
-      "installedAt": "2026-11-29T16:06:56.707Z",
-      "updatedAt": "2026-11-29T16:06:56.707Z"
-    },
-    "ui-ux-pro-max": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
-      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "skillFolderHash": "aebf31005304471faf17d97d04255fb141340110b5316f29f622eb4cb61ec76d",
-      "installedAt": "2026-11-29T16:06:56.728Z",
-      "updatedAt": "2026-11-29T16:06:56.728Z"
-    },
-    "i-have-adhd": {
-      "source": "ayghri/i-have-adhd",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
-      "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
-      "skillPath": "skills/i-have-adhd/SKILL.md",
-      "skillFolderHash": "759f1e56d0d2fdd3819d2a53b81e72767c08d914",
-      "installedAt": "2026-12-01T08:19:11.535Z",
-      "updatedAt": "2026-12-01T08:19:11.535Z"
-    },
-    "brag": {
-      "source": "latent-spaces/brag",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/latent-spaces/brag.git",
-      "commit": "06379432a9243c951dfcc051153be18d2d261044",
-      "skillPath": "skills/brag/SKILL.md",
-      "skillFolderHash": "031ed3d7176bd3808b031595bd2d5b46072375b54a23a78c02e5cdc137191c90",
-      "installedAt": "2026-12-01T08:22:07.487Z",
-      "updatedAt": "2026-12-01T08:22:07.487Z"
-    },
-    "brag-slim": {
-      "source": "latent-spaces/brag",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/latent-spaces/brag.git",
-      "commit": "06379432a9243c951dfcc051153be18d2d261044",
-      "skillPath": "skills/brag-slim/SKILL.md",
-      "skillFolderHash": "dfdaf2ec5dd2f10efbb169350b228b58fb5cab03d2f2079e26cbbba5e0fea0e7",
-      "installedAt": "2026-12-01T08:22:07.498Z",
-      "updatedAt": "2026-12-01T08:22:07.498Z"
-    },
-    "watch-editor": {
-      "source": "taoufik123-collab/claude-watch",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/taoufik123-collab/claude-watch.git",
-      "commit": "7711231e4c47e5d4e06bcf5326c4abf5b70ab4a9",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "086f581d7df5bf93440156dc729ea27f7e527381a4231c5dbf6c767e08693b3f",
-      "installedAt": "2026-12-01T08:23:23.723Z",
-      "updatedAt": "2026-12-01T08:23:23.723Z"
-    },
-    "afk": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/afk/SKILL.md",
-      "skillFolderHash": "36877a032a45a6659b596031d530706c71bd062f294b8c106ad7b8b4570f542d",
-      "installedAt": "2026-12-01T08:24:00.654Z",
-      "updatedAt": "2026-12-01T08:24:00.654Z"
-    },
-    "better-accessibility": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-accessibility/SKILL.md",
-      "skillFolderHash": "1da0d428695e5bc317101ee09624fea07d56a72db6ca9eee9fe166b57de6c52d",
-      "installedAt": "2026-12-01T08:24:00.664Z",
-      "updatedAt": "2026-12-01T08:24:00.664Z"
-    },
-    "better-colors": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-colors/SKILL.md",
-      "skillFolderHash": "6bd97cb922230031c416da89e3e30f31856e7c397d4595c951cced9350a2e0c6",
-      "installedAt": "2026-12-01T08:24:00.670Z",
-      "updatedAt": "2026-12-01T08:24:00.670Z"
-    },
-    "better-interface": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-interface/SKILL.md",
-      "skillFolderHash": "42c3d2c444d69a03e6dda656da59e52c6cfafebbf322037b01dd56046e6adf24",
-      "installedAt": "2026-12-01T08:24:00.677Z",
-      "updatedAt": "2026-12-01T08:24:00.677Z"
-    },
-    "better-layout": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-layout/SKILL.md",
-      "skillFolderHash": "1c413249d35f92934698279de5de3759ed1a5ec9b8c02f96a972fb0ecb83a95f",
-      "installedAt": "2026-12-01T08:24:00.685Z",
-      "updatedAt": "2026-12-01T08:24:00.685Z"
-    },
-    "better-motion": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-motion/SKILL.md",
-      "skillFolderHash": "de38d38bc135d7b8a7a6ad3e146152e140a58954e7a1f50a39af63a95a382ce2",
-      "installedAt": "2026-12-01T08:24:00.695Z",
-      "updatedAt": "2026-12-01T08:24:00.695Z"
-    },
-    "better-typography": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-typography/SKILL.md",
-      "skillFolderHash": "4a1b00bc0f9c3c7a83f9cb94dfa67359bdd12e160afc3cd69a01c0c1f6d240ff",
-      "installedAt": "2026-12-01T08:24:00.703Z",
-      "updatedAt": "2026-12-01T08:24:00.703Z"
-    },
-    "better-ui": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-ui/SKILL.md",
-      "skillFolderHash": "e9e9bedb426428a6f9d86927b77f14b6acc3d348a7ec9552c071bc2bfb39ca65",
-      "installedAt": "2026-12-01T08:24:00.710Z",
-      "updatedAt": "2026-12-01T08:24:00.710Z"
-    },
-    "better-writing": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/better-writing/SKILL.md",
-      "skillFolderHash": "2a1272ec964d55720f0aa7b95bf198aa488099950f52f4dbd975906438b955af",
-      "installedAt": "2026-12-01T08:24:00.716Z",
-      "updatedAt": "2026-12-01T08:24:00.716Z"
-    },
-    "break": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/break/SKILL.md",
-      "skillFolderHash": "041fe26ec8552f3e9114fd21a006a91cc82f30fb7561694ab12601c0a8b42cc9",
-      "installedAt": "2026-12-01T08:24:00.722Z",
-      "updatedAt": "2026-12-01T08:24:00.722Z"
-    },
-    "build-design": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/build-design/SKILL.md",
-      "skillFolderHash": "78b640694e568d796dd9044256889d8b28853d98f3349dd08305ae9aeea4aaac",
-      "installedAt": "2026-12-01T08:24:00.727Z",
-      "updatedAt": "2026-12-01T08:24:00.727Z"
-    },
-    "explain-interface": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/explain-interface/SKILL.md",
-      "skillFolderHash": "21ac62910306392f1ba935a1fd1d80dfd87e4ba0d83fefcfc3206043fd8d2c2e",
-      "installedAt": "2026-12-01T08:24:00.734Z",
-      "updatedAt": "2026-12-01T08:24:00.734Z"
-    },
-    "interface-review": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/interface-review/SKILL.md",
-      "skillFolderHash": "77008a18d758ea6f18f72f650b3dde6f71522bedfa349d25d548ed5f0b9c3e5a",
-      "installedAt": "2026-12-01T08:24:00.741Z",
-      "updatedAt": "2026-12-01T08:24:00.741Z"
-    },
-    "state-machine": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/state-machine/SKILL.md",
-      "skillFolderHash": "36cc762e0b394918deb6785ece94a416996194f1c51df785ccea978fd6321625",
-      "installedAt": "2026-12-01T08:24:00.747Z",
-      "updatedAt": "2026-12-01T08:24:00.747Z"
-    },
-    "upskill": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/upskill/SKILL.md",
-      "skillFolderHash": "4fbebf3823e52e1515645f560cad8ed16e3ad63fd8c741d771f1c5851f497cf7",
-      "installedAt": "2026-12-01T08:24:00.752Z",
-      "updatedAt": "2026-12-01T08:24:00.752Z"
-    },
-    "variant": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
-      "skillPath": "skills/variant/SKILL.md",
-      "skillFolderHash": "9e37b7199cbb585cf6019cd66ee4dfa4abcf5ce27948fe0ccdcc98ca3705fa38",
-      "installedAt": "2026-12-01T08:24:00.757Z",
-      "updatedAt": "2026-12-01T08:24:00.757Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -1791,5 +18,1829 @@
     "warp",
     "zed",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "adding-guardrails": {
+      "installedAt": "2026-11-15T09:01:28.218Z",
+      "skillFolderHash": "677999e580875929d6c130ddbf8e0e03fe70c4f9",
+      "skillPath": "skills/adding-guardrails/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.218Z"
+    },
+    "afk": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.654Z",
+      "skillFolderHash": "36877a032a45a6659b596031d530706c71bd062f294b8c106ad7b8b4570f542d",
+      "skillPath": "skills/afk/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.654Z"
+    },
+    "agent-health-timeout": {
+      "installedAt": "2026-11-15T09:01:28.221Z",
+      "skillFolderHash": "b6ccd97a29064ddb665e12a6f35de43bc460f781",
+      "skillPath": "skills/agent-health-timeout/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.221Z"
+    },
+    "agent-permission-scoping": {
+      "installedAt": "2026-11-15T09:01:28.224Z",
+      "skillFolderHash": "f4971cc3d94968974822012787f0cbfc3bf684fd",
+      "skillPath": "skills/agent-permission-scoping/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.224Z"
+    },
+    "agent-session-isolation": {
+      "installedAt": "2026-11-15T09:01:28.226Z",
+      "skillFolderHash": "51316c5390849330f72093c81c948fea72d37927",
+      "skillPath": "skills/agent-session-isolation/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.226Z"
+    },
+    "agent-step-logging": {
+      "installedAt": "2026-11-15T09:01:28.227Z",
+      "skillFolderHash": "e551c729b7301b72d5932a7bf347cdf7fb63c08a",
+      "skillPath": "skills/agent-step-logging/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.227Z"
+    },
+    "agent-supervisor-router": {
+      "installedAt": "2026-11-15T09:01:28.229Z",
+      "skillFolderHash": "3a078e5c7300e3c8f1ee4aeb46788c746c70756a",
+      "skillPath": "skills/agent-supervisor-router/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.229Z"
+    },
+    "agent-telemetry": {
+      "installedAt": "2026-11-15T09:01:28.231Z",
+      "skillFolderHash": "92fcada390826a9e3d5083bb143803c01cea1a4b",
+      "skillPath": "skills/agent-telemetry/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.231Z"
+    },
+    "anatomy": {
+      "installedAt": "2026-11-01T15:40:57.818Z",
+      "skillFolderHash": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wheresryan22/anatomy.git",
+      "updatedAt": "2026-11-01T15:40:57.818Z"
+    },
+    "api-and-interface-design": {
+      "installedAt": "2026-09-27T10:58:37.262Z",
+      "skillFolderHash": "f7eefe1133c8540d00f279a171053cc9551ec5c4",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.414Z"
+    },
+    "ask-matt": {
+      "installedAt": "2026-11-03T18:18:24.303Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "d6a0d9bf3cdc78cbfcbd6466ac5fd3deffb52877",
+      "skillPath": "skills/engineering/ask-matt/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.303Z"
+    },
+    "async-agent-background": {
+      "installedAt": "2026-11-15T09:01:28.232Z",
+      "skillFolderHash": "cb0de4badda5aefa2a077b33470de18f8388bee3",
+      "skillPath": "skills/async-agent-background/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.232Z"
+    },
+    "banner-design": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.641Z",
+      "skillFolderHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.641Z"
+    },
+    "be-ambitious": {
+      "commit": "dc116a3ebd8cf772e4d0930626f67369bd60399d",
+      "installedAt": "2026-11-27T15:27:54.650Z",
+      "skillFolderHash": "dc116a3ebd8cf772e4d0930626f67369bd60399d",
+      "skillPath": "SKILL.md",
+      "source": "robonuggets/be-ambitious",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/robonuggets/be-ambitious.git",
+      "updatedAt": "2026-11-27T15:27:54.650Z"
+    },
+    "better-accessibility": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.664Z",
+      "skillFolderHash": "1da0d428695e5bc317101ee09624fea07d56a72db6ca9eee9fe166b57de6c52d",
+      "skillPath": "skills/better-accessibility/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.664Z"
+    },
+    "better-colors": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.670Z",
+      "skillFolderHash": "6bd97cb922230031c416da89e3e30f31856e7c397d4595c951cced9350a2e0c6",
+      "skillPath": "skills/better-colors/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.670Z"
+    },
+    "better-interface": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.677Z",
+      "skillFolderHash": "42c3d2c444d69a03e6dda656da59e52c6cfafebbf322037b01dd56046e6adf24",
+      "skillPath": "skills/better-interface/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.677Z"
+    },
+    "better-layout": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.685Z",
+      "skillFolderHash": "1c413249d35f92934698279de5de3759ed1a5ec9b8c02f96a972fb0ecb83a95f",
+      "skillPath": "skills/better-layout/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.685Z"
+    },
+    "better-motion": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.695Z",
+      "skillFolderHash": "de38d38bc135d7b8a7a6ad3e146152e140a58954e7a1f50a39af63a95a382ce2",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.695Z"
+    },
+    "better-typography": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.703Z",
+      "skillFolderHash": "4a1b00bc0f9c3c7a83f9cb94dfa67359bdd12e160afc3cd69a01c0c1f6d240ff",
+      "skillPath": "skills/better-typography/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.703Z"
+    },
+    "better-ui": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.710Z",
+      "skillFolderHash": "e9e9bedb426428a6f9d86927b77f14b6acc3d348a7ec9552c071bc2bfb39ca65",
+      "skillPath": "skills/better-ui/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.710Z"
+    },
+    "better-writing": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.716Z",
+      "skillFolderHash": "2a1272ec964d55720f0aa7b95bf198aa488099950f52f4dbd975906438b955af",
+      "skillPath": "skills/better-writing/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.716Z"
+    },
+    "brag": {
+      "commit": "06379432a9243c951dfcc051153be18d2d261044",
+      "installedAt": "2026-12-01T08:22:07.487Z",
+      "skillFolderHash": "031ed3d7176bd3808b031595bd2d5b46072375b54a23a78c02e5cdc137191c90",
+      "skillPath": "skills/brag/SKILL.md",
+      "source": "latent-spaces/brag",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/latent-spaces/brag.git",
+      "updatedAt": "2026-12-01T08:22:07.487Z"
+    },
+    "brag-slim": {
+      "commit": "06379432a9243c951dfcc051153be18d2d261044",
+      "installedAt": "2026-12-01T08:22:07.498Z",
+      "skillFolderHash": "dfdaf2ec5dd2f10efbb169350b228b58fb5cab03d2f2079e26cbbba5e0fea0e7",
+      "skillPath": "skills/brag-slim/SKILL.md",
+      "source": "latent-spaces/brag",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/latent-spaces/brag.git",
+      "updatedAt": "2026-12-01T08:22:07.498Z"
+    },
+    "brand": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.654Z",
+      "skillFolderHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.654Z"
+    },
+    "brandkit": {
+      "installedAt": "2026-11-03T18:42:18.329Z",
+      "skillFolderHash": "be1f16e544d9e7d8180c60d8632cb2d9335165e5",
+      "skillPath": "skills/brandkit/SKILL.md",
+      "source": "Leonxlnx/imagegen-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
+      "updatedAt": "2026-11-03T18:42:18.329Z"
+    },
+    "break": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.722Z",
+      "skillFolderHash": "041fe26ec8552f3e9114fd21a006a91cc82f30fb7561694ab12601c0a8b42cc9",
+      "skillPath": "skills/break/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.722Z"
+    },
+    "browser-testing-with-devtools": {
+      "installedAt": "2026-09-27T10:58:37.265Z",
+      "skillFolderHash": "42be59520831f02c46bce7bed1aac6ab0592947c",
+      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.421Z"
+    },
+    "build-design": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.727Z",
+      "skillFolderHash": "78b640694e568d796dd9044256889d8b28853d98f3349dd08305ae9aeea4aaac",
+      "skillPath": "skills/build-design/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.727Z"
+    },
+    "building-agents": {
+      "installedAt": "2026-11-15T09:01:28.235Z",
+      "skillFolderHash": "06b2e6451285987ac5ffa721f3c5f0bfad7f09b8",
+      "skillPath": "skills/building-agents/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.235Z"
+    },
+    "building-teams": {
+      "installedAt": "2026-11-15T09:01:28.237Z",
+      "skillFolderHash": "c73266cc10e50e864d09170783b6a8e930257183",
+      "skillPath": "skills/building-teams/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.237Z"
+    },
+    "building-tools": {
+      "installedAt": "2026-11-15T09:01:28.239Z",
+      "skillFolderHash": "2bc6b52ae504f4fcb5e52be451c2a8d3dbef091d",
+      "skillPath": "skills/building-tools/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.239Z"
+    },
+    "calendar-scheduling-tool": {
+      "installedAt": "2026-11-15T09:01:28.241Z",
+      "skillFolderHash": "243001872e5e98099ef5b04775767af37867e0db",
+      "skillPath": "skills/calendar-scheduling-tool/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.241Z"
+    },
+    "callback-tracing-handler": {
+      "installedAt": "2026-11-15T09:01:28.242Z",
+      "skillFolderHash": "4afe4fd4244efe51b6fca44af624732831765db7",
+      "skillPath": "skills/callback-tracing-handler/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.242Z"
+    },
+    "chain-of-thought-prompting": {
+      "installedAt": "2026-11-15T09:01:28.244Z",
+      "skillFolderHash": "4baa1715c664b5103b8fc0000903b83011ba806d",
+      "skillPath": "skills/chain-of-thought-prompting/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.244Z"
+    },
+    "chat-model-configuration": {
+      "installedAt": "2026-11-15T09:01:28.246Z",
+      "skillFolderHash": "e53606680772a45cf68adf03dfb7abf308898815",
+      "skillPath": "skills/chat-model-configuration/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.246Z"
+    },
+    "ci-cd-and-automation": {
+      "installedAt": "2026-09-27T10:58:37.268Z",
+      "skillFolderHash": "34db321777a17e268ac425f0f7f2501dda55c955",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.426Z"
+    },
+    "code-execution-sandbox": {
+      "installedAt": "2026-11-15T09:01:28.248Z",
+      "skillFolderHash": "772374bb7a4b0249f4d6ae86f3082d66045121df",
+      "skillPath": "skills/code-execution-sandbox/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.248Z"
+    },
+    "code-review-and-quality": {
+      "installedAt": "2026-09-27T10:58:37.269Z",
+      "skillFolderHash": "57d9d2d1112ed2e972c08c0f6de097badde32498",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.431Z"
+    },
+    "code-simplification": {
+      "installedAt": "2026-09-27T10:58:37.271Z",
+      "skillFolderHash": "15b6e21924188ee46402a8c91963162fd9056c7d",
+      "skillPath": "skills/code-simplification/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.434Z"
+    },
+    "common-agent-patterns": {
+      "installedAt": "2026-11-15T09:01:28.249Z",
+      "skillFolderHash": "2ff3ed1b2c55f09c25797ba0af9766288b4c4085",
+      "skillPath": "skills/common-agent-patterns/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.249Z"
+    },
+    "company-intel": {
+      "installedAt": "2026-11-12T18:37:58.537Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "4a0c8f1fa6a09c20d8aa5fa79e00319b57e92c0c",
+      "skillPath": "skills/core/company-intel/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.537Z"
+    },
+    "context-engineering": {
+      "installedAt": "2026-09-27T10:58:37.276Z",
+      "skillFolderHash": "5da63415256218e76f85e7e371bb21ceef4293e1",
+      "skillPath": "skills/context-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.438Z"
+    },
+    "context-window-management": {
+      "installedAt": "2026-11-15T09:01:28.252Z",
+      "skillFolderHash": "83fb4045cc0fe41bbc2545c6ca6b644e12fabb74",
+      "skillPath": "skills/context-window-management/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.252Z"
+    },
+    "conversation-memory": {
+      "installedAt": "2026-11-15T09:01:28.254Z",
+      "skillFolderHash": "fa75b3a7c5e2243790f09ec3a3cb156017ef4683",
+      "skillPath": "skills/conversation-memory/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.254Z"
+    },
+    "conversation-state-db": {
+      "installedAt": "2026-11-15T09:01:28.255Z",
+      "skillFolderHash": "58b83aafa678a1315de3e82cc0c30a3b828f91d5",
+      "skillPath": "skills/conversation-state-db/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.255Z"
+    },
+    "convert-documents-to-markdown": {
+      "installedAt": "2026-09-27T09:34:03.597Z",
+      "skillFolderHash": "8559245000abebb500dfad53ef82fa383448b719",
+      "skillPath": "skills/convert-documents-to-markdown/SKILL.md",
+      "source": "firecrawl/anydoc",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/firecrawl/anydoc.git",
+      "updatedAt": "2026-09-27T09:34:03.597Z"
+    },
+    "core-viva": {
+      "installedAt": "2026-11-12T18:37:58.540Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "c5a07ebb8482bf87ea86677d76fa429af6e9049b",
+      "skillPath": "skills/interview/core-viva/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.540Z"
+    },
+    "cracked-profile": {
+      "installedAt": "2026-11-12T18:37:58.543Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "ffe22a69beb4b3d59cd301282d111b9740236de7",
+      "skillPath": "skills/core/cracked-profile/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.543Z"
+    },
+    "database-query-tool": {
+      "installedAt": "2026-11-15T09:01:28.257Z",
+      "skillFolderHash": "ef9955bd1b0eef7ba2cf35606d213d67e1f0643b",
+      "skillPath": "skills/database-query-tool/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.257Z"
+    },
+    "debugging-and-error-recovery": {
+      "installedAt": "2026-09-27T10:58:37.279Z",
+      "skillFolderHash": "c3b5c340bae3ac952733213b40035820acfb48a3",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.440Z"
+    },
+    "defend-my-project": {
+      "installedAt": "2026-11-12T18:37:58.545Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "7634995ac79ad32cd0b5ba26ec62c81de4d74be7",
+      "skillPath": "skills/interview/defend-my-project/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.545Z"
+    },
+    "deploy-to-vercel": {
+      "installedAt": "2026-09-27T09:33:44.836Z",
+      "skillFolderHash": "1378aa506439f26c809dbcfc61515cbd70f93d69",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.836Z"
+    },
+    "deprecation-and-migration": {
+      "installedAt": "2026-09-27T10:58:37.281Z",
+      "skillFolderHash": "452a130309afc52a26beceb21f1467936e53a37c",
+      "skillPath": "skills/deprecation-and-migration/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.442Z"
+    },
+    "design": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.667Z",
+      "skillFolderHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.667Z"
+    },
+    "design-system": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.677Z",
+      "skillFolderHash": "9d5c24edd9030632a5fbe859c2b74758433e8788111bd77a25539ee018062c65",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.677Z"
+    },
+    "design-taste-frontend": {
+      "installedAt": "2026-11-03T18:40:28.451Z",
+      "pluginName": "taste-skill",
+      "skillFolderHash": "844f3cf223d25a29e75f7965d095a093938282df",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "updatedAt": "2026-11-03T18:40:28.451Z"
+    },
+    "design-taste-frontend-v1": {
+      "installedAt": "2026-11-03T18:42:02.442Z",
+      "skillFolderHash": "d0cc3f738acf6e2d70030727868695828e03cbea",
+      "skillPath": "skills/taste-skill-v1/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "updatedAt": "2026-11-03T18:42:02.442Z"
+    },
+    "dimensional-drawing": {
+      "commit": "5c457437c8c83524308aad3b7443e81adcc13153",
+      "installedAt": "2026-11-28T15:35:25.576Z",
+      "skillFolderHash": "35ea1d610551df8202e2b0c9b66824ffd2ca2a8a",
+      "skillPath": "skills/dimensional-drawing/SKILL.md",
+      "source": "enesozturk/dimensional-drawing",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/enesozturk/dimensional-drawing.git",
+      "updatedAt": "2026-11-28T15:35:25.576Z"
+    },
+    "dimensional-drawing-motion": {
+      "commit": "5c457437c8c83524308aad3b7443e81adcc13153",
+      "installedAt": "2026-11-28T15:35:25.581Z",
+      "skillFolderHash": "6829bcc45cf83edf2bce5aa341d19d97b55251c8",
+      "skillPath": "skills/dimensional-drawing-motion/SKILL.md",
+      "source": "enesozturk/dimensional-drawing",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/enesozturk/dimensional-drawing.git",
+      "updatedAt": "2026-11-28T15:35:25.581Z"
+    },
+    "document-loaders": {
+      "installedAt": "2026-11-15T09:01:28.259Z",
+      "skillFolderHash": "913406b2e9e47ba54a077e4b6c941c56779b01a0",
+      "skillPath": "skills/document-loaders/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.259Z"
+    },
+    "document-reranking": {
+      "installedAt": "2026-11-15T09:01:28.261Z",
+      "skillFolderHash": "d126421fd4092f98207b2c57349aeede869dda34",
+      "skillPath": "skills/document-reranking/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.261Z"
+    },
+    "documentation-and-adrs": {
+      "installedAt": "2026-09-27T10:58:37.284Z",
+      "skillFolderHash": "eeff83d93dd39454d0b9d193ba3ea5c85f681530",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.443Z"
+    },
+    "earshot": {
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "installedAt": "2026-11-26T14:16:37.576Z",
+      "skillFolderHash": "592b8f48a8074121e28f6210e6ed538b85407e7f",
+      "skillPath": "skills/earshot/SKILL.md",
+      "source": "Leonxlnx/earshot",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/earshot.git",
+      "updatedAt": "2026-11-26T14:16:37.576Z"
+    },
+    "email-notification-tool": {
+      "installedAt": "2026-11-15T09:01:28.262Z",
+      "skillFolderHash": "11532d49d7558da9ecca5515c8ac4eda34066a60",
+      "skillPath": "skills/email-notification-tool/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.262Z"
+    },
+    "embedding-model-ingestion": {
+      "installedAt": "2026-11-15T09:01:28.264Z",
+      "skillFolderHash": "12a2bfcab16dd402bce942a691cc26b37a6cca5c",
+      "skillPath": "skills/embedding-model-ingestion/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.264Z"
+    },
+    "explain-interface": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.734Z",
+      "skillFolderHash": "21ac62910306392f1ba935a1fd1d80dfd87e4ba0d83fefcfc3206043fd8d2c2e",
+      "skillPath": "skills/explain-interface/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.734Z"
+    },
+    "fallback-model-chain": {
+      "installedAt": "2026-11-15T09:01:28.266Z",
+      "skillFolderHash": "a93bee34a50bf8467b8bc7ad7999eda18333da95",
+      "skillPath": "skills/fallback-model-chain/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.266Z"
+    },
+    "fastapi": {
+      "installedAt": "2026-11-15T09:50:01.484Z",
+      "skillFolderHash": "62e6bb5a3e81ff6d8552db8d1ebce53fc84b66a9",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/fastapi/fastapi.git",
+      "updatedAt": "2026-11-15T09:50:01.484Z"
+    },
+    "fastapi-templates": {
+      "installedAt": "2026-11-15T09:50:16.474Z",
+      "skillFolderHash": "b6d1e7779fadba05b078bfbb4d86ee6a3623b6ca",
+      "skillPath": "plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wshobson/agents.git",
+      "updatedAt": "2026-11-15T09:50:16.474Z"
+    },
+    "few-shot-injection": {
+      "installedAt": "2026-11-15T09:01:28.268Z",
+      "skillFolderHash": "2e986b80edbb6b72b4f5e96bdebc13e84e212759",
+      "skillPath": "skills/few-shot-injection/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.268Z"
+    },
+    "filesystem-tool": {
+      "installedAt": "2026-11-15T09:01:28.270Z",
+      "skillFolderHash": "7660746f45dcec09242208039aadb680be44c216",
+      "skillPath": "skills/filesystem-tool/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.270Z"
+    },
+    "find-skills": {
+      "installedAt": "2026-07-14T20:22:57.412Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-07-14T20:22:57.412Z"
+    },
+    "frontend-ui-engineering": {
+      "installedAt": "2026-09-27T10:58:37.288Z",
+      "skillFolderHash": "8fdd24f2b93c198e4973f4008d694929a6082406",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.447Z"
+    },
+    "git-workflow-and-versioning": {
+      "installedAt": "2026-09-27T10:58:37.290Z",
+      "skillFolderHash": "92d87ae1fe98e6b67403bace2ef01264f9664468",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.450Z"
+    },
+    "github-glowup": {
+      "installedAt": "2026-11-12T18:37:58.547Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "a038f75038afe17f49a0b70f3f9ad84e43d7b499",
+      "skillPath": "skills/profile/github-glowup/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.547Z"
+    },
+    "gpt-taste": {
+      "installedAt": "2026-11-03T18:42:02.421Z",
+      "skillFolderHash": "bec7dc0387e5d8cf58d0e814d2eaade801d13e71",
+      "skillPath": "skills/gpt-tasteskill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "updatedAt": "2026-11-03T18:42:02.421Z"
+    },
+    "grill-me": {
+      "installedAt": "2026-11-03T18:18:24.353Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.353Z"
+    },
+    "grill-with-docs": {
+      "installedAt": "2026-11-03T18:18:24.309Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "eedaf2562c83155115e9c649fa3ecaac2e10e81d",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.309Z"
+    },
+    "grilling": {
+      "installedAt": "2026-11-03T18:18:24.359Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.359Z"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "installedAt": "2026-11-15T19:02:59.470Z",
+      "pluginName": "hallmark",
+      "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Nutlope/hallmark.git",
+      "updatedAt": "2026-11-25T18:32:54.208Z"
+    },
+    "high-end-visual-design": {
+      "installedAt": "2026-11-03T18:42:02.430Z",
+      "skillFolderHash": "f07b956842b1fe4f47ea8b2fc999fc89040c2c79",
+      "skillPath": "skills/soft-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "updatedAt": "2026-11-03T18:42:02.430Z"
+    },
+    "hr-round": {
+      "installedAt": "2026-11-12T18:37:58.548Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "ad6f3a72e5a6cbbb70c1c7eb712b4ad3f89af084",
+      "skillPath": "skills/interview/hr-round/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.548Z"
+    },
+    "human-in-the-loop": {
+      "installedAt": "2026-11-15T09:01:28.272Z",
+      "skillFolderHash": "cf7b4fcb2af5e4d670981ff792c2fe5e0ada17d2",
+      "skillPath": "skills/human-in-the-loop/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.272Z"
+    },
+    "hybrid-search": {
+      "installedAt": "2026-11-15T09:01:28.274Z",
+      "skillFolderHash": "b2005b7dcc127a67b996e7fa871ac44af414dad3",
+      "skillPath": "skills/hybrid-search/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.274Z"
+    },
+    "i-have-adhd": {
+      "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
+      "installedAt": "2026-12-01T08:19:11.535Z",
+      "skillFolderHash": "759f1e56d0d2fdd3819d2a53b81e72767c08d914",
+      "skillPath": "skills/i-have-adhd/SKILL.md",
+      "source": "ayghri/i-have-adhd",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
+      "updatedAt": "2026-12-01T08:19:11.535Z"
+    },
+    "idea-refine": {
+      "installedAt": "2026-09-27T10:58:37.292Z",
+      "skillFolderHash": "14f474d8f51370ddd9127ff3d171810a1acf891a",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.451Z"
+    },
+    "image-to-code": {
+      "installedAt": "2026-11-03T18:42:18.335Z",
+      "skillFolderHash": "701b3cb89c061fcf98a98f639e0b0b5c0b492479",
+      "skillPath": "skills/image-to-code/SKILL.md",
+      "source": "Leonxlnx/imagegen-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
+      "updatedAt": "2026-11-03T18:42:18.335Z"
+    },
+    "imagegen-frontend-mobile": {
+      "installedAt": "2026-11-03T18:42:18.339Z",
+      "skillFolderHash": "9901fcde67e9506a706912107825fdfb72e01f30",
+      "skillPath": "skills/imagegen-frontend-mobile/SKILL.md",
+      "source": "Leonxlnx/imagegen-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
+      "updatedAt": "2026-11-03T18:42:18.339Z"
+    },
+    "imagegen-frontend-web": {
+      "installedAt": "2026-11-03T18:42:18.342Z",
+      "skillFolderHash": "3b5117d349200e33f9c3399344681620079dcc18",
+      "skillPath": "skills/imagegen-frontend-web/SKILL.md",
+      "source": "Leonxlnx/imagegen-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/imagegen-skills.git",
+      "updatedAt": "2026-11-03T18:42:18.342Z"
+    },
+    "implement": {
+      "installedAt": "2026-11-03T18:18:24.313Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "4804b466ab26c9b9d8d42917547db133d1f20a9f",
+      "skillPath": "skills/engineering/implement/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.313Z"
+    },
+    "incremental-implementation": {
+      "installedAt": "2026-09-27T10:58:37.295Z",
+      "skillFolderHash": "a3e2fab3e3b97e078e2404a505c4b2fa5e123c9b",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.453Z"
+    },
+    "industrial-brutalist-ui": {
+      "installedAt": "2026-11-03T18:42:02.414Z",
+      "skillFolderHash": "16c42ff61e8e2bbe85e85345bb04ae682fa0ce67",
+      "skillPath": "skills/brutalist-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "updatedAt": "2026-11-03T18:42:02.414Z"
+    },
+    "inspecting-streams": {
+      "installedAt": "2026-11-15T09:01:28.275Z",
+      "skillFolderHash": "d5a928105aa2e0d9234b33a1bd1367cc9edb9c4a",
+      "skillPath": "skills/inspecting-streams/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.275Z"
+    },
+    "integrating-with-lauren": {
+      "installedAt": "2026-11-15T09:01:28.277Z",
+      "skillFolderHash": "1eabeaf0fe82508a51bd6bca4cd2b0bd68f44d61",
+      "skillPath": "skills/integrating-with-lauren/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.277Z"
+    },
+    "interface-review": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.741Z",
+      "skillFolderHash": "77008a18d758ea6f18f72f650b3dde6f71522bedfa349d25d548ed5f0b9c3e5a",
+      "skillPath": "skills/interface-review/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.741Z"
+    },
+    "jd-match": {
+      "installedAt": "2026-11-12T18:37:58.550Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "be09610355f23284b9183d024d65245e54e5e331",
+      "skillPath": "skills/profile/jd-match/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.550Z"
+    },
+    "json-schema-enforcement": {
+      "installedAt": "2026-11-15T09:01:28.279Z",
+      "skillFolderHash": "72c000f8b32559e278059ccc876b5922bf43f3e3",
+      "skillPath": "skills/json-schema-enforcement/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.279Z"
+    },
+    "liquid-glass": {
+      "commit": "96b14d1532fd20517763b7aa1479091a5e4803d4",
+      "installedAt": "2026-11-29T15:36:28.657Z",
+      "skillFolderHash": "0bc829a3b081272861ba4ae8b96d721ca66b4872e7ef8579c5bbac4f44bef7ce",
+      "skillPath": "skills/liquid-glass/SKILL.md",
+      "source": "bilalgursen/liquid-glass",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/bilalgursen/liquid-glass.git",
+      "updatedAt": "2026-11-29T15:36:28.657Z"
+    },
+    "liquid-theme-a11y": {
+      "commit": "483f969bed623c87c9e26ac34324d8d7d8fe68c3",
+      "installedAt": "2026-12-17T02:10:32.143Z",
+      "pluginName": "shopify-theme-skills",
+      "skillFolderHash": "92fc74821152cebef96312eb24528fd98222eda3",
+      "skillPath": "skills/liquid-theme-a11y/SKILL.md",
+      "source": "benjaminsehl/liquid-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/benjaminsehl/liquid-skills.git",
+      "updatedAt": "2026-12-17T02:10:32.143Z"
+    },
+    "llm-provider-connection": {
+      "installedAt": "2026-11-15T09:01:28.280Z",
+      "skillFolderHash": "150d5072a32a4d2dbdfc58e88a63549182bf178f",
+      "skillPath": "skills/llm-provider-connection/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.280Z"
+    },
+    "llm-rate-limiting": {
+      "installedAt": "2026-11-15T09:01:28.282Z",
+      "skillFolderHash": "00aec9fb0206dbb5fe3629e192faf5ee6e5585ed",
+      "skillPath": "skills/llm-rate-limiting/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.282Z"
+    },
+    "long-term-vector-memory": {
+      "installedAt": "2026-11-15T09:01:28.284Z",
+      "skillFolderHash": "a90a61788a5760d382e1b4c1be61f3279666fe0a",
+      "skillPath": "skills/long-term-vector-memory/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.284Z"
+    },
+    "make-it-hireable": {
+      "installedAt": "2026-11-12T18:37:58.552Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "4d8fc6623833de15d82fd8187405b385794d6ebe",
+      "skillPath": "skills/profile/make-it-hireable/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.552Z"
+    },
+    "managing-memory": {
+      "installedAt": "2026-11-15T09:01:28.286Z",
+      "skillFolderHash": "c7939fa73d64edb6cb185d6c490cff6ac3bd0434",
+      "skillPath": "skills/managing-memory/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.286Z"
+    },
+    "mcp-builder": {
+      "installedAt": "2026-08-25T14:12:36.363Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "b866bcfb57b780c10b587c7b543e871a91661ce0",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-08-25T14:12:36.363Z"
+    },
+    "microsoft-foundry": {
+      "installedAt": "2026-07-14T16:49:10.355Z",
+      "skillFolderHash": "742f89f7bdf73321104c23d5017f9a1846a48b0a",
+      "skillPath": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md",
+      "source": "microsoft/azure-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/microsoft/azure-skills.git",
+      "updatedAt": "2026-07-14T16:49:10.355Z"
+    },
+    "migrating-to-lauren-ai": {
+      "installedAt": "2026-11-15T09:01:28.288Z",
+      "skillFolderHash": "db2fd6e5cda90727ddbf661a4b1211c74ec21d0f",
+      "skillPath": "skills/migrating-to-lauren-ai/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.288Z"
+    },
+    "minimalist-ui": {
+      "installedAt": "2026-11-03T18:42:02.426Z",
+      "skillFolderHash": "2e92dab6e17ddd1f4aa8895f9a5aab815fac3fbe",
+      "skillPath": "skills/minimalist-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "updatedAt": "2026-11-03T18:42:02.426Z"
+    },
+    "multi-agent-delegation": {
+      "installedAt": "2026-11-15T09:01:28.290Z",
+      "skillFolderHash": "d56e0ec23c7f574b2e1a8d6c1c5b7aef22966854",
+      "skillPath": "skills/multi-agent-delegation/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.290Z"
+    },
+    "multi-tool-orchestration": {
+      "installedAt": "2026-11-15T09:01:28.291Z",
+      "skillFolderHash": "b6b0b77e0464d9a00c5baa1b6a3ea6cb74c9ae9a",
+      "skillPath": "skills/multi-tool-orchestration/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.291Z"
+    },
+    "multi-turn-tool-state": {
+      "installedAt": "2026-11-15T09:01:28.293Z",
+      "skillFolderHash": "86c8a4c2de1018bb24eb01463020c35fab7b4137",
+      "skillPath": "skills/multi-turn-tool-state/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.293Z"
+    },
+    "oa-sim": {
+      "installedAt": "2026-11-12T18:37:58.554Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "dad770e17fdd4370a1ed422292fe0d3b5f399b9a",
+      "skillPath": "skills/interview/oa-sim/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.554Z"
+    },
+    "observability-and-instrumentation": {
+      "installedAt": "2026-11-03T18:40:44.524Z",
+      "skillFolderHash": "1e8f1c0144e2b8f7859f5870329a31f8abc58193",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-11-03T18:40:44.524Z"
+    },
+    "offer-decode": {
+      "installedAt": "2026-11-12T18:37:58.556Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "8e562f76b73b6adba11f200f682c5193c59d9cfc",
+      "skillPath": "skills/strategy/offer-decode/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.556Z"
+    },
+    "open-code-review": {
+      "commit": "39515dca6161fb7fd176d87704b2b10e5f7a0c36",
+      "installedAt": "2026-11-21T19:57:41.753Z",
+      "skillFolderHash": "182e5348bde6fcc19217669023e5213e3b30a683",
+      "skillPath": "skills/open-code-review/SKILL.md",
+      "source": "alibaba/open-code-review",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
+      "updatedAt": "2026-11-21T19:57:41.753Z"
+    },
+    "open-code-review-delegate": {
+      "commit": "39515dca6161fb7fd176d87704b2b10e5f7a0c36",
+      "installedAt": "2026-11-21T19:57:41.756Z",
+      "skillFolderHash": "9511b6fca78fb1e983cd849f6da6ff55caf670d7",
+      "skillPath": "skills/open-code-review-delegate/SKILL.md",
+      "source": "alibaba/open-code-review",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
+      "updatedAt": "2026-11-21T19:57:41.756Z"
+    },
+    "openmotion": {
+      "commit": "05a28737dc8e12da3909219b81eda812c99a112e",
+      "installedAt": "2026-11-26T14:16:27.009Z",
+      "skillFolderHash": "7c5457ad509a33a49f8342d8b9c69afc5849b23e",
+      "skillPath": "skills/openmotion/SKILL.md",
+      "source": "nexu-io/openmotion",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nexu-io/openmotion.git",
+      "updatedAt": "2026-11-28T18:37:17.226Z"
+    },
+    "output-guardrails": {
+      "installedAt": "2026-11-15T09:01:28.295Z",
+      "skillFolderHash": "2653eede67a6f7f6f2ec3cf63a34c80b822ac67c",
+      "skillPath": "skills/output-guardrails/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.295Z"
+    },
+    "pattern-coach": {
+      "installedAt": "2026-11-12T18:37:58.559Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "8edf50debb0a2470e2dfe7c247bafda3d5688cda",
+      "skillPath": "skills/interview/pattern-coach/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.559Z"
+    },
+    "performance-optimization": {
+      "installedAt": "2026-09-27T10:58:37.302Z",
+      "skillFolderHash": "d7cc0bec423819ebe153ec70177caaec4bad3fea",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.457Z"
+    },
+    "plan-and-execute-agent": {
+      "installedAt": "2026-11-15T09:01:28.297Z",
+      "skillFolderHash": "e89a5021b879b1e6bf8dc96ea688dc4dec69e5f0",
+      "skillPath": "skills/plan-and-execute-agent/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.297Z"
+    },
+    "planning-and-task-breakdown": {
+      "installedAt": "2026-09-27T10:58:37.304Z",
+      "skillFolderHash": "3045f95a156dc71d7b5ac1e29ce795bb5cac2b71",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.459Z"
+    },
+    "plannotator-compound": {
+      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "installedAt": "2026-11-27T17:07:12.454Z",
+      "skillFolderHash": "73dcebd303714bcc3fbdffae162068435eb49d97",
+      "skillPath": "apps/skills/extra/plannotator-compound/SKILL.md",
+      "source": "backnotprop/plannotator",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
+      "updatedAt": "2026-12-10T17:09:19.033Z"
+    },
+    "plannotator-setup-goal": {
+      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "installedAt": "2026-11-27T17:07:12.464Z",
+      "skillFolderHash": "29d5d60c2b8a88c1786d7bbdbbfa37e44b64f6a5",
+      "skillPath": "apps/skills/extra/plannotator-setup-goal/SKILL.md",
+      "source": "backnotprop/plannotator",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
+      "updatedAt": "2026-12-10T17:09:19.047Z"
+    },
+    "plannotator-visual-explainer": {
+      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "installedAt": "2026-11-27T17:07:12.469Z",
+      "skillFolderHash": "48b1d39f317db181b75c8c4dafba6b78bb8f17a4",
+      "skillPath": "apps/skills/extra/plannotator-visual-explainer/SKILL.md",
+      "source": "backnotprop/plannotator",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
+      "updatedAt": "2026-12-10T17:09:19.058Z"
+    },
+    "prep-plan": {
+      "installedAt": "2026-11-12T18:37:58.561Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "199bbde09fb9461d55db9aa9687983becaa20adf",
+      "skillPath": "skills/strategy/prep-plan/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.561Z"
+    },
+    "prompt-injection-defense": {
+      "installedAt": "2026-11-15T09:01:28.299Z",
+      "skillFolderHash": "9696cabca6703dfad0c0042ec73f531d2e12556e",
+      "skillPath": "skills/prompt-injection-defense/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.299Z"
+    },
+    "prompt-versioning": {
+      "installedAt": "2026-11-15T09:01:28.301Z",
+      "skillFolderHash": "d65546fb2ea62d6128d74edf9ad9a29df35fb724",
+      "skillPath": "skills/prompt-versioning/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.301Z"
+    },
+    "rag-pipeline": {
+      "installedAt": "2026-11-15T09:01:28.303Z",
+      "skillFolderHash": "dc1723587005039b492705f6b8b90b89980b66ae",
+      "skillPath": "skills/rag-pipeline/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.303Z"
+    },
+    "react-agent-loop": {
+      "installedAt": "2026-11-15T09:01:28.305Z",
+      "skillFolderHash": "6a682cc13aefe72cf6ecb8fa3c9f52447720aee2",
+      "skillPath": "skills/react-agent-loop/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.305Z"
+    },
+    "real-sound": {
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "installedAt": "2026-11-26T14:16:37.579Z",
+      "skillFolderHash": "1e9da216572e938d8766ff1d81f9b8c4faaaca43",
+      "skillPath": "skills/real-sound/SKILL.md",
+      "source": "Leonxlnx/earshot",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/earshot.git",
+      "updatedAt": "2026-11-26T14:16:37.579Z"
+    },
+    "reanimate": {
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "installedAt": "2026-11-25T16:50:30.603Z",
+      "skillFolderHash": "09842cb4834bc30298af8b3f2b82da8aaa2ae501",
+      "skillPath": "skills/reanimate/SKILL.md",
+      "source": "NiazMorshed2007/reanimate",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/NiazMorshed2007/reanimate.git",
+      "updatedAt": "2026-11-25T16:50:30.603Z"
+    },
+    "referral-dm": {
+      "installedAt": "2026-11-12T18:37:58.563Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "6c51e9c419f858240ddbfbed3d9acf2ebfb5c5b4",
+      "skillPath": "skills/profile/referral-dm/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.563Z"
+    },
+    "rejection-review": {
+      "installedAt": "2026-11-12T18:37:58.565Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "fcc499b6949b6d6bff84ab22135d43837b7d1133",
+      "skillPath": "skills/strategy/rejection-review/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.565Z"
+    },
+    "response-validation-retry": {
+      "installedAt": "2026-11-15T09:01:28.306Z",
+      "skillFolderHash": "68e0409aaac8dcd063fb0c07ff14d948e01c9469",
+      "skillPath": "skills/response-validation-retry/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.306Z"
+    },
+    "rest-api-tool": {
+      "installedAt": "2026-11-15T09:01:28.308Z",
+      "skillFolderHash": "4f301aace28ea86a33fd7d2beadb1433b9cb76d5",
+      "skillPath": "skills/rest-api-tool/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.308Z"
+    },
+    "resume-blueprint": {
+      "installedAt": "2026-11-12T18:37:58.567Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "e7c799c01d94410372c740adb3888b6a9b4edd17",
+      "skillPath": "skills/profile/resume-blueprint/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.567Z"
+    },
+    "roast-my-resume": {
+      "installedAt": "2026-11-12T18:37:58.570Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "7b56da5152190ed0215e7539b5e84970cf74e8b9",
+      "skillPath": "skills/profile/roast-my-resume/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.570Z"
+    },
+    "securing-agents": {
+      "installedAt": "2026-11-15T09:01:28.310Z",
+      "skillFolderHash": "c1011b9584e0b138c498caa625d8dd9d65a2e704",
+      "skillPath": "skills/securing-agents/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.310Z"
+    },
+    "security-and-hardening": {
+      "installedAt": "2026-09-27T10:58:37.305Z",
+      "skillFolderHash": "79b5adb3e84ab5934e3d4b893f9de8fc7b11ffdb",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.461Z"
+    },
+    "security-audit": {
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "installedAt": "2026-11-25T18:48:57.296Z",
+      "skillFolderHash": "ccbc33ed119b28c3ef7b44a7e2081ab191ad63af",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
+      "updatedAt": "2026-11-25T18:48:57.296Z"
+    },
+    "semantic-cache": {
+      "installedAt": "2026-11-15T09:01:28.312Z",
+      "skillFolderHash": "7918bdc523c7102a93204eb02c3b084cd2de706e",
+      "skillPath": "skills/semantic-cache/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.312Z"
+    },
+    "seo-audit": {
+      "commit": "010b45fb984c20a52a3f13af0ace1c876ca65030",
+      "installedAt": "2026-12-17T02:10:40.019Z",
+      "skillFolderHash": "8e505c01e8c8e363529b2e4da4da4bad86aeb33c",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "squirrelscan/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/squirrelscan/skills.git",
+      "updatedAt": "2026-12-17T02:10:40.019Z"
+    },
+    "setup-cracked": {
+      "installedAt": "2026-11-12T18:37:58.572Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "9945b7b8ac237db58fd7bd37f5bbac08912d0869",
+      "skillPath": "skills/core/setup-cracked/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.572Z"
+    },
+    "setup-matt-pocock-skills": {
+      "installedAt": "2026-11-03T18:18:24.317Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "b644b684781fd5baae57f6be000a180a4d4448d7",
+      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.317Z"
+    },
+    "shipping-and-launch": {
+      "installedAt": "2026-09-27T10:58:37.308Z",
+      "skillFolderHash": "48677fb7727e6cdb9be1713ace4837aaaa37aed9",
+      "skillPath": "skills/shipping-and-launch/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.462Z"
+    },
+    "shopify-custom-data": {
+      "commit": "579f209e37cf590cb92823ae4126cac0997189bb",
+      "installedAt": "2026-12-17T02:10:24.010Z",
+      "skillFolderHash": "15794e614e469d189bb33f7e978edc333269e06a",
+      "skillPath": "deprecated/shopify-custom-data/SKILL.md",
+      "source": "Shopify/Shopify-AI-Toolkit",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Shopify/Shopify-AI-Toolkit.git",
+      "updatedAt": "2026-12-17T02:10:24.010Z"
+    },
+    "shopify-liquid": {
+      "commit": "579f209e37cf590cb92823ae4126cac0997189bb",
+      "installedAt": "2026-12-17T02:09:53.049Z",
+      "skillFolderHash": "69f3bd6c368c9d5a55e290040951e7932e2d33b6",
+      "skillPath": "deprecated/shopify-liquid/SKILL.md",
+      "source": "Shopify/Shopify-AI-Toolkit",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Shopify/Shopify-AI-Toolkit.git",
+      "updatedAt": "2026-12-17T02:09:53.049Z"
+    },
+    "shopify-use-shopify-cli": {
+      "commit": "579f209e37cf590cb92823ae4126cac0997189bb",
+      "installedAt": "2026-12-17T02:10:04.512Z",
+      "skillFolderHash": "2b6027691ae4c92d2cc78fa0a2d0b8048682bba7",
+      "skillPath": "deprecated/shopify-use-shopify-cli/SKILL.md",
+      "source": "Shopify/Shopify-AI-Toolkit",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Shopify/Shopify-AI-Toolkit.git",
+      "updatedAt": "2026-12-17T02:10:04.512Z"
+    },
+    "slides": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.684Z",
+      "skillFolderHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.684Z"
+    },
+    "source-driven-development": {
+      "installedAt": "2026-09-27T10:58:37.311Z",
+      "skillFolderHash": "29e1dcc180d54898aa7c5f4c466864c59ac2ee41",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.464Z"
+    },
+    "spec-driven-development": {
+      "installedAt": "2026-09-27T10:58:37.314Z",
+      "skillFolderHash": "3c412780068d7faf9f504a9fac10b8137fcd5faa",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.466Z"
+    },
+    "sqlmodel": {
+      "commit": "8debceb2d5bf1574b92c0d86199767d5efe7028c",
+      "installedAt": "2026-11-27T15:59:01.999Z",
+      "skillFolderHash": "f1fa4940b907582578301a6c5e95fcbf1df32d66",
+      "skillPath": "sqlmodel/.agents/skills/sqlmodel/SKILL.md",
+      "source": "fastapi/sqlmodel",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/fastapi/sqlmodel.git",
+      "updatedAt": "2026-11-27T15:59:01.999Z"
+    },
+    "state-machine": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.747Z",
+      "skillFolderHash": "36cc762e0b394918deb6785ece94a416996194f1c51df785ccea978fd6321625",
+      "skillPath": "skills/state-machine/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.747Z"
+    },
+    "stitch-design-taste": {
+      "installedAt": "2026-11-03T18:42:02.436Z",
+      "skillFolderHash": "9e67b6a2c6e73dcb466546531497b2a23cad94d4",
+      "skillPath": "skills/stitch-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "updatedAt": "2026-11-03T18:42:02.436Z"
+    },
+    "stop-slop": {
+      "installedAt": "2026-11-03T18:15:49.042Z",
+      "skillFolderHash": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "skillPath": "SKILL.md",
+      "source": "hardikpandya/stop-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hardikpandya/stop-slop.git",
+      "updatedAt": "2026-11-03T18:15:49.042Z"
+    },
+    "streaming-response-handler": {
+      "installedAt": "2026-11-15T09:01:28.314Z",
+      "skillFolderHash": "c0fdadcc536c1110c04aaa4b198ad34e6b70b122",
+      "skillPath": "skills/streaming-response-handler/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.314Z"
+    },
+    "structured-output-parsing": {
+      "installedAt": "2026-11-15T09:01:28.316Z",
+      "skillFolderHash": "31dbfcf804865f72d4dd6a049320ca302ea2885b",
+      "skillPath": "skills/structured-output-parsing/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.316Z"
+    },
+    "sub-agent-spawning": {
+      "installedAt": "2026-11-15T09:01:28.318Z",
+      "skillFolderHash": "0a911ac99b14c694becca5f260742f5b56e71348",
+      "skillPath": "skills/sub-agent-spawning/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.318Z"
+    },
+    "system-design-mock": {
+      "installedAt": "2026-11-12T18:37:58.574Z",
+      "pluginName": "cracked",
+      "skillFolderHash": "e5e3e284fc94a975cf0def053af65144886cbb9d",
+      "skillPath": "skills/interview/system-design-mock/SKILL.md",
+      "source": "nishant-Tiwari24/cracked",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nishant-Tiwari24/cracked.git",
+      "updatedAt": "2026-11-12T18:37:58.574Z"
+    },
+    "system-prompt-templating": {
+      "installedAt": "2026-11-15T09:01:28.320Z",
+      "skillFolderHash": "d5fcb2ef5018141bde0f2675e0cd62b9b549ba14",
+      "skillPath": "skills/system-prompt-templating/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.320Z"
+    },
+    "tdd": {
+      "installedAt": "2026-11-03T18:18:24.320Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.320Z"
+    },
+    "test-driven-development": {
+      "installedAt": "2026-09-27T10:58:37.317Z",
+      "skillFolderHash": "b812b07dc0c5084dbffe58a1cc856de2fdd99116",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.467Z"
+    },
+    "testing-agents": {
+      "installedAt": "2026-11-15T09:01:28.322Z",
+      "skillFolderHash": "5d08713b9077a484aee5de508058fcb8b0d751fe",
+      "skillPath": "skills/testing-agents/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.322Z"
+    },
+    "text-splitting": {
+      "installedAt": "2026-11-15T09:01:28.323Z",
+      "skillFolderHash": "d3d876ee803b7aa6196935f934c1de20f90e3637",
+      "skillPath": "skills/text-splitting/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.323Z"
+    },
+    "to-spec": {
+      "installedAt": "2026-11-03T18:18:24.324Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "136b9651747cfccbfbb7c50a6b0dfb757e7547d2",
+      "skillPath": "skills/engineering/to-spec/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.324Z"
+    },
+    "to-tickets": {
+      "installedAt": "2026-11-03T18:18:24.328Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "2dee20ad722a31c04ededf9f2d83842473573045",
+      "skillPath": "skills/engineering/to-tickets/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.328Z"
+    },
+    "token-usage-budget": {
+      "installedAt": "2026-11-15T09:01:28.325Z",
+      "skillFolderHash": "df140889bab72e629d9af109df6058cd9af19c31",
+      "skillPath": "skills/token-usage-budget/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.325Z"
+    },
+    "tool-function-calling": {
+      "installedAt": "2026-11-15T09:01:28.327Z",
+      "skillFolderHash": "94288d4fa7ce1e6702be34449ed58baf29e710f4",
+      "skillPath": "skills/tool-function-calling/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.327Z"
+    },
+    "triage": {
+      "installedAt": "2026-11-03T18:18:24.332Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "4cb951d62ecccaed601cdc5f9a1b7b3d8a799635",
+      "skillPath": "skills/engineering/triage/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.332Z"
+    },
+    "ui-styling": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.707Z",
+      "skillFolderHash": "3f83a2e04d71198be3095a47555d35822e43b6e2015e95b5a4cd2bd8177ae2e0",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.707Z"
+    },
+    "ui-ux-pro-max": {
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "installedAt": "2026-11-29T16:06:56.728Z",
+      "skillFolderHash": "aebf31005304471faf17d97d04255fb141340110b5316f29f622eb4cb61ec76d",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-29T16:06:56.728Z"
+    },
+    "upskill": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.752Z",
+      "skillFolderHash": "4fbebf3823e52e1515645f560cad8ed16e3ad63fd8c741d771f1c5851f497cf7",
+      "skillPath": "skills/upskill/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.752Z"
+    },
+    "using-agent-skills": {
+      "installedAt": "2026-09-27T10:58:37.318Z",
+      "skillFolderHash": "81e8196f4dd4bf9fc5f0a1b827f4148af52a4391",
+      "skillPath": "skills/using-agent-skills/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
+      "updatedAt": "2026-09-29T10:37:13.469Z"
+    },
+    "variant": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "installedAt": "2026-12-01T08:24:00.757Z",
+      "skillFolderHash": "9e37b7199cbb585cf6019cd66ee4dfa4abcf5ce27948fe0ccdcc98ca3705fa38",
+      "skillPath": "skills/variant/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+      "updatedAt": "2026-12-01T08:24:00.757Z"
+    },
+    "vector-store-integration": {
+      "installedAt": "2026-11-15T09:01:28.329Z",
+      "skillFolderHash": "9135a4f990ce3070b885590121f34ff895d14c15",
+      "skillPath": "skills/vector-store-integration/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.329Z"
+    },
+    "vercel-cli-with-tokens": {
+      "installedAt": "2026-09-27T09:33:44.841Z",
+      "skillFolderHash": "279c8760375cb6a47a4a8a312b652b0745c6d776",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.841Z"
+    },
+    "vercel-composition-patterns": {
+      "installedAt": "2026-09-27T09:33:44.845Z",
+      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.845Z"
+    },
+    "vercel-optimize": {
+      "installedAt": "2026-09-27T09:33:44.849Z",
+      "skillFolderHash": "0901aa3667db7a6e5cc40b213327290bf6556373",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.849Z"
+    },
+    "vercel-react-best-practices": {
+      "installedAt": "2026-08-25T14:07:41.132Z",
+      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.854Z"
+    },
+    "vercel-react-native-skills": {
+      "installedAt": "2026-09-27T09:33:44.858Z",
+      "skillFolderHash": "8b4c6a51914e2111ab6f4f00cb81778652aa241d",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.858Z"
+    },
+    "vercel-react-view-transitions": {
+      "installedAt": "2026-09-27T09:33:44.863Z",
+      "skillFolderHash": "13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.863Z"
+    },
+    "watch": {
+      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "installedAt": "2026-11-29T15:12:21.279Z",
+      "skillFolderHash": "971a4557746b7fbdefadc11023a83549ca7b7609",
+      "skillPath": "skills/watch/SKILL.md",
+      "source": "bradautomates/claude-video",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/bradautomates/claude-video.git",
+      "updatedAt": "2026-11-29T15:12:21.279Z"
+    },
+    "watch-editor": {
+      "commit": "7711231e4c47e5d4e06bcf5326c4abf5b70ab4a9",
+      "installedAt": "2026-12-01T08:23:23.723Z",
+      "skillFolderHash": "086f581d7df5bf93440156dc729ea27f7e527381a4231c5dbf6c767e08693b3f",
+      "skillPath": "SKILL.md",
+      "source": "taoufik123-collab/claude-watch",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/taoufik123-collab/claude-watch.git",
+      "updatedAt": "2026-12-01T08:23:23.723Z"
+    },
+    "wayfinder": {
+      "installedAt": "2026-11-03T18:18:24.336Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "25da74eadc3e388b2f2a2cc716f3d44b2fb9dfe0",
+      "skillPath": "skills/engineering/wayfinder/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.336Z"
+    },
+    "web-design-guidelines": {
+      "installedAt": "2026-09-27T09:33:44.867Z",
+      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-09-27T09:33:44.867Z"
+    },
+    "web-search-tool": {
+      "installedAt": "2026-11-15T09:01:28.331Z",
+      "skillFolderHash": "65f8a780ff36ead4da573cac09d17909da877bc3",
+      "skillPath": "skills/web-search-tool/SKILL.md",
+      "source": "lauren-framework/lauren-ai",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
+      "updatedAt": "2026-11-15T09:01:28.331Z"
+    },
+    "webapp-testing": {
+      "installedAt": "2026-08-25T14:13:05.912Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-08-25T14:13:05.912Z"
+    },
+    "writing-beats": {
+      "installedAt": "2026-11-03T18:18:24.341Z",
+      "skillFolderHash": "3a28fb076fdaaec0927080718abb98fc0f340011",
+      "skillPath": "skills/in-progress/writing-beats/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.341Z"
+    },
+    "writing-for-agents": {
+      "installedAt": "2026-11-03T18:18:24.363Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.363Z"
+    },
+    "writing-fragments": {
+      "installedAt": "2026-11-03T18:18:24.345Z",
+      "skillFolderHash": "98e500e0097ec80f52f6a024c5a2ff6d15235bdb",
+      "skillPath": "skills/in-progress/writing-fragments/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.345Z"
+    },
+    "writing-shape": {
+      "installedAt": "2026-11-03T18:18:24.349Z",
+      "skillFolderHash": "ac92229646fccf7315ae139c37b479b3790617f2",
+      "skillPath": "skills/in-progress/writing-shape/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-03T18:18:24.349Z"
+    }
+  },
+  "version": 3
 }
