@@ -1,6 +1,6 @@
-# Blueprint rules (generic)
+# Blueprint rules (generic, capability-gated)
 
-These rules describe structure and behaviour, not a stack. Names such as `routes/`, `services/`, `src/api/`, `.env` or `Dockerfile` are defaults: use the project's own equivalents (framework, language, folder names). A rule about a part the project does not have (no frontend, no roles, no database) simply does not apply.
+These rules describe structure and behaviour, not a stack or mandatory architecture. Names such as `routes/`, `services/`, `src/api/`, `.env` or `Dockerfile` are defaults: use the project's own equivalents. **Always check capabilities first:** if a project has no backend server, no API calls, no RBAC/roles, or no Docker/self-hosted gateway (e.g. it deploys statically on Netlify/Vercel/Cloudflare), every rule depending on that missing capability is `N/A` and must not be flagged as missing.
 
 ## 1. Backend layering
 - Flow: `routes -> services -> repositories -> models`. One direction only; no circular imports.

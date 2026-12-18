@@ -123,8 +123,64 @@ def env_violations(text: str):
     return bad[:5]
 
 
-def docker_checks(repo: Path, mods, files):
+def detect_capabilities(repo: Path, mods, files, dirs):
+    """Detect what architectural capabilities the repo actually has before applying rules."""
+    fileset = set(files)
+    haystack = files + dirs
+    has_backend = any(m["kind"] == "backend" for m in mods)
+    has_gateway = any(m["kind"] == "gateway" for m in mods)
+    has_docker = any(
+        Path(f).name.startswith("Dockerfile") or Path(f).name.startswith("server.Dockerfile")
+        or re.match(r"^docker-compose[^/]*\.ya?ml$", Path(f).name)
+        for f in fileset
+    ) or has_gateway
+    has_paas = any(
+        Path(f).name in ("netlify.toml", "vercel.json", "wrangler.toml", "fly.toml", "render.yaml")
+        for f in fileset
+    )
+    has_env = any(Path(f).name.startswith(".env") for f in fileset)
+
+    api_path_rx = re.compile(r"(^|/)(src/)?api/|(^|/)(http|clients?)/", re.I)
+    rbac_path_rx = re.compile(r"(^|/)(roles?|rbac|permissions?)/", re.I)
+    has_api_calls = has_backend or any(api_path_rx.search(h) for h in haystack)
+    has_rbac = any(rbac_path_rx.search(h) for h in haystack)
+
+    if not has_api_calls or not has_rbac or not has_env:
+        code_rx = re.compile(r"\.(ts|tsx|js|jsx|py|go|java|rb|php)$", re.I)
+        api_code_rx = re.compile(r"\b(axios|trpc|useQuery|createApi)\b|fetch\s*\(")
+        rbac_code_rx = re.compile(r"\b(require_roles|require_perms|checkRole|hasPermission|RBAC)\b")
+        env_code_rx = re.compile(r"\b(import\.meta\.env|process\.env|os\.environ|os\.getenv|dotenv)\b")
+        for f in files:
+            if not code_rx.search(f):
+                continue
+            try:
+                txt = (repo / f).read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            if not has_api_calls and api_code_rx.search(txt):
+                has_api_calls = True
+            if not has_rbac and rbac_code_rx.search(txt):
+                has_rbac = True
+            if not has_env and env_code_rx.search(txt):
+                has_env = True
+            if has_api_calls and has_rbac and has_env:
+                break
+
+    return {
+        "has_backend": has_backend,
+        "has_frontend": any(m["kind"] == "frontend" for m in mods),
+        "has_api_calls": has_api_calls,
+        "has_rbac": has_rbac,
+        "has_docker": has_docker,
+        "has_env": has_env,
+        "has_paas_deploy": has_paas,
+    }
+
+
+def docker_checks(repo: Path, mods, files, caps):
     """Dockerfile + env files per module, compose in root, and no env values inside compose."""
+    if not caps["has_docker"]:
+        return []
     res = []
 
     def add(cid, label, ok, why, examples=(), bad="MISSING"):
@@ -162,26 +218,36 @@ def run(repo: Path, out: Path):
         hits = [h for h in haystack if pat.search(h)][:5]
         results.append({"id": cid, "label": label, "status": "OK" if hits else "MISSING", "why": why, "examples": hits})
     mods = module_of(repo, files)
-    # checks for a part the project does not have are not applicable (the stack is the project's, never forced)
+    caps = detect_capabilities(repo, mods, files, dirs)
+    # checks for a capability the project does not have are N/A (never force-fit missing layers)
     kinds = {m["kind"] for m in mods}
     needs = {"layer": "backend", "dto": "backend", "fe": "frontend", "theme": "frontend"}
     if kinds & {"backend", "frontend"}:
         for r in results:
-            need = needs.get(r["id"].split(".")[0])
+            cid = r["id"]
+            need = needs.get(cid.split(".")[0])
             if need and need not in kinds:
+                r["status"] = "N/A"
+            elif cid in ("fe.api", "fe.mock") and not caps["has_api_calls"]:
+                r["status"] = "N/A"
+            elif cid == "fixtures" and not caps["has_backend"]:
+                r["status"] = "N/A"
+            elif cid == "rbac.shared" and not caps["has_rbac"]:
+                r["status"] = "N/A"
+            elif cid in ("compose.dev", "compose.server", "deploy.hook", "nginx") and not caps["has_docker"]:
                 r["status"] = "N/A"
     # a module README per module is part of the blueprint
     for m in mods:
         if m["kind"] in ("frontend", "backend") and not m["has_readme"]:
             results.append({"id": "readme." + m["name"], "label": f"README in {m['name']}/", "status": "MISSING",
                             "why": "each module documents itself", "examples": []})
-    results += docker_checks(repo, mods, files)
+    results += docker_checks(repo, mods, files, caps)
     out.mkdir(parents=True, exist_ok=True)
     count = lambda s: sum(r["status"] == s for r in results)
-    audit = {"repo": str(repo), "modules": mods, "checks": results,
+    audit = {"repo": str(repo), "capabilities": caps, "modules": mods, "checks": results,
              "summary": {"ok": count("OK"), "missing": count("MISSING"), "different": count("DIFFERENT"), "n/a": count("N/A")}}
     (out / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
-    (out / "blueprint.md").write_text(build_blueprint(repo, mods, files, dirs, results), encoding="utf-8")
+    (out / "blueprint.md").write_text(build_blueprint(repo, mods, files, dirs, results, caps), encoding="utf-8")
     return audit
 
 
@@ -204,8 +270,8 @@ def current_diagram(mods, files):
     return "\n".join(out)
 
 
-def target_diagram(mods, dirs):
-    """One group per module, holding its layers AND its Dockerfile, env examples and README."""
+def target_diagram(mods, dirs, caps):
+    """One group per module, holding only the layers & deploy files that match detected capabilities."""
     dir_names = {d.rstrip("/").split("/")[-1] for d in dirs}
 
     def pick(rx, default):
@@ -218,9 +284,11 @@ def target_diagram(mods, dirs):
     api, mock = pick(r"api|clients?|http", "api"), pick(r"mocks?", "mock")
     pages, comps = pick(r"pages|screens|views", "pages"), pick(r"components", "components")
     targets = [m for m in mods if m["kind"] in ("backend", "frontend", "gateway")]
-    if not any(m["kind"] in ("backend", "frontend") for m in targets):  # new project: show everything
+    is_new_project = not any(m["kind"] in ("backend", "frontend") for m in targets)
+    if is_new_project:  # new project: show everything
         targets = [{"name": n, "kind": k, "stack": []} for n, k in
                    (("Backend", "backend"), ("Frontend", "frontend"), ("nginx", "gateway"))]
+        caps = {"has_backend": True, "has_frontend": True, "has_api_calls": True, "has_rbac": True, "has_docker": True}
     out, links, backs, fronts = ["flowchart TB"], [], [], []
     for i, m in enumerate(targets):
         g, kind = f"m{i}", m["kind"]
@@ -228,40 +296,51 @@ def target_diagram(mods, dirs):
         out.append(f"  subgraph {g}[{label(title)}]")
         if kind == "backend":
             backs.append(g)
+            route_lbl = f"{routes}/<role>/" if caps["has_rbac"] else f"{routes}/"
+            route_sub = "shared/ (if roles)" if caps["has_rbac"] else "HTTP only"
             parts = [("repo", (f"{repos}/", "only DB access")), ("svc", (f"{services}/", "business rules")),
-                     ("routes", (f"{routes}/<role>/", "shared/ (if roles)")),
+                     ("routes", (route_lbl, route_sub)),
                      ("dto", (f"{dto}/<domain>/<Endpoint>", "MessageResponse | ErrorResponse"))]
-            files_ = ["Dockerfile", ".env.example", ".env.server.example", "README.md"]
+            files_ = ["Dockerfile", ".env.example", ".env.server.example", "README.md"] if caps["has_docker"] else ["README.md"]
             links += [f"  db <-->|rows| {g}_repo", f"  {g}_repo <-->|DTO| {g}_svc", f"  {g}_svc <-->|DTO| {g}_routes",
                       f"  {g}_svc --> {g}_dto", f"  {g}_routes --> {g}_dto"]
         elif kind == "frontend":
             fronts.append(g)
-            parts = [("page", (f"{pages}/<role>/",)), ("comp", (f"{comps}/<area>/",)),
-                     ("api", (f"{api}/<role>/", f"{api}/shared/")), ("mock", (f"{mock}/<domain>", "typed with the DTO")),
+            page_lbl = f"{pages}/<role>/" if caps["has_rbac"] else f"{pages}/"
+            parts = [("page", (page_lbl,)), ("comp", (f"{comps}/<area>/",)),
                      ("theme", ("theme", "palettes, provider, toggle"))]
-            files_ = ["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".env.server.example", "README.md"]
-            links += [f"  {g}_page --> {g}_comp", f"  {g}_page --> {g}_api", f"  {g}_api <-->|DTO if mock flag| {g}_mock",
-                      f"  {g}_comp --> {g}_theme", f"  {g}_page --> {g}_theme"]
+            links += [f"  {g}_page --> {g}_comp", f"  {g}_comp --> {g}_theme", f"  {g}_page --> {g}_theme"]
+            if caps["has_api_calls"]:
+                api_lines = (f"{api}/<role>/", f"{api}/shared/") if caps["has_rbac"] else (f"{api}/",)
+                parts += [("api", api_lines), ("mock", (f"{mock}/<domain>", "typed with the DTO"))]
+                links += [f"  {g}_page --> {g}_api", f"  {g}_api <-->|DTO if mock flag| {g}_mock"]
+            files_ = (["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".env.server.example", "README.md"]
+                      if caps["has_docker"] else ["README.md"])
         else:
             parts, files_ = [], ["Dockerfile", "nginx.conf", "security-headers.conf"]
         out += [f"    {g}_{key}[{label(*lines)}]" for key, lines in parts]
         out += [f"    {g}_files[{label(*files_)}]", "  end"]
     if backs:
         out.append(f"  db[({label('DB: tables / models')})]")
-    links += [f"  {b}_routes <-->|DTO| {f}_api" for b in backs for f in fronts]
+    if caps["has_api_calls"]:
+        links += [f"  {b}_routes <-->|DTO| {f}_api" for b in backs for f in fronts]
     out.append(f"  subgraph root[{label('Repo root')}]")
-    out.append(f"    root_compose[{label('docker-compose.yml: dev, bind mounts, reload', 'docker-compose-server.yml: server, no mounts', 'env via env_file; inline = container-name host only', 'deploy hook')}]")
+    if caps["has_docker"]:
+        out.append(f"    root_compose[{label('docker-compose.yml: dev, bind mounts, reload', 'docker-compose-server.yml: server, no mounts', 'env via env_file; inline = container-name host only', 'deploy hook')}]")
+        links += [f"  root_compose -->|build + env_file| m{i}" for i in range(len(targets))]
     out.append(f"    root_docs[{label('docs/guides/', 'docs/adr/', 'tests (scoped + full)', 'validate: top-down, horizontal, bottom-up')}]")
     out.append("  end")
-    links += [f"  root_compose -->|build + env_file| m{i}" for i in range(len(targets))]
     return "\n".join(out + links)
 
 
-def build_blueprint(repo: Path, mods, files, dirs, results):
+def build_blueprint(repo: Path, mods, files, dirs, results, caps):
     cell = lambda t: t.replace("|", "\\|")
     rows = "\n".join(f"| {r['status']} | {cell(r['label'])} | {cell(r['why'])} |" for r in results)
     current = f"```mermaid\n{current_diagram(mods, files)}\n```" if mods else "No module folders yet."
+    cap_summary = ", ".join(f"{k.replace('has_', '')}={'yes' if v else 'no'}" for k, v in caps.items())
     return f"""# Blueprint: {repo.name}
+
+Detected capabilities: `{cap_summary}`
 
 Comment on any box, arrow or line to change the target: add, remove, rename, move, or change an arrow
 (`-->` one-way, `<-->` two-way). Approve when the target is right.
@@ -273,7 +352,7 @@ Comment on any box, arrow or line to change the target: add, remove, rename, mov
 ## Target structure and data flow
 
 ```mermaid
-{target_diagram(mods, dirs)}
+{target_diagram(mods, dirs, caps)}
 ```
 
 ## Checklist
@@ -294,7 +373,10 @@ def main():
         sys.exit(f"not a directory: {repo}")
     audit = run(repo, out)
     s = audit["summary"]
+    caps = audit["capabilities"]
+    cap_str = ", ".join(f"{k.replace('has_', '')}={'yes' if v else 'no'}" for k, v in caps.items())
     print(f"{repo}: {s['ok']} OK, {s['missing']} MISSING, {s['different']} DIFFERENT, {s['n/a']} N/A")
+    print(f"  capabilities: {cap_str}")
     for m in audit["modules"]:
         if m["kind"] != "other":
             print(f"  module {m['name']}/: {m['kind']} ({', '.join(m['stack']) or 'stack unknown'})")

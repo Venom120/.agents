@@ -5,12 +5,18 @@ description: Audit any codebase against the reusable "blueprint" folder structur
 
 # project-blueprint
 
-## Stack rule (never force a stack)
-This skill works for any project. **Always follow the project's own stack**: its languages, frameworks, package manager, folder names, naming style, test runner and ORM. Never introduce a framework, library, database or tool the project does not already use.
-- Detect first: `audit.py` reports each module's stack from its manifests and files. Use the project's real folder names (for example `handlers/` instead of `routes/`).
+## Capability-first rule (never force a stack or unused layers)
+This skill works for any project. **Always detect the project's real stack and capabilities first**—its languages, frameworks, package manager, folder names, naming style, test runner, ORM, and deployment model. Never introduce a framework, library, database, API layer, RBAC folder, or container setup the project does not actually use.
+- **Capability gate first:** `audit.py` detects `has_backend`, `has_frontend`, `has_api_calls`, `has_rbac`, `has_docker`, and `has_paas_deploy` from manifests, folders, and source code before evaluating rules.
+- **Prune inapplicable rules immediately:**
+  - No backend & no API calls (`fetch`, `axios`, `api/`): `routes/`, `services/`, `repositories/`, `models/`, `dto/`, `api/`, `mock/`, and `fixtures/` are `N/A`—never suggest or diagram them.
+  - No RBAC / roles (`roles/`, `require_roles`, `permissions`): `shared/` cross-role folders and `<role>/` subdirectories are `N/A`—keep `pages/` and components flat by feature/area.
+  - No Docker / self-hosted gateway (e.g. static or PaaS deploy via Netlify, Vercel, Cloudflare): `Dockerfile`, `server.Dockerfile`, `docker-compose*.yml`, `nginx`, and `post-receive` are `N/A`—do not invent them; ask the user whether they want to set up Docker or skip it.
+  - No environment variables (`.env*`, `import.meta.env`, `process.env`, `os.environ`): mark `.env.example` / `.env.server.example` as `N/A` and ask the user whether to skip env scaffolding or add it.
+- **Project-specific & user-approved:** Never apply generic blueprint items without confirming with the user first. Present what was detected, propose only the items that fit the project, and wait for explicit approval before editing `blueprint.md` or generating a conversion plan.
+- **Respect real folder names:** Use the project's real folder names (for example `handlers/` instead of `routes/`).
 - The files in `templates/` only illustrate a rule (shown in TypeScript, Python and Docker). Translate the idea into the project's own language and conventions; copy a template literally only when the project already uses that stack.
-- Rules that need a part the project lacks are `N/A` (no frontend means no theme or mock-switch checks and no frontend group in the diagram). Say so; never add the missing part just to satisfy the blueprint.
-- For a new project, ask the user for the stack of each module before writing any file.
+- For a new project, ask the user for the stack and capabilities of each module before writing any file.
 - Rules live in `reference/rules.md`; read it first.
 
 The project's own instructions (CLAUDE.md etc.) still apply. Defaults if it has none: ask instead of assuming; ask the change size; never commit or push unasked; no code before an approved spec (Spec-Kit if installed, otherwise a written plan the user approves).
@@ -37,13 +43,17 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 4. Report what was copied and what was left out. No commit.
 
 ### Mode B: audit and convert an existing project
-1. **Audit.** Run `python <skill>/scripts/audit.py <repo>`. It writes `<repo>/.blueprint/audit.json` and `<repo>/.blueprint/blueprint.md` (Mermaid diagrams of the current structure and the target data flow, one group per module with its Dockerfile, env examples and README inside, plus the checklist). Show the checklist: per module, `OK` / `MISSING` / `DIFFERENT`.
-2. **Research.** Read the code the audit points to (use `graphify` if installed). Trace the real data flow: DB -> repository -> service -> route -> api function -> page. Note where DTOs, mocks, roles, theme, docker, env and hooks live today. Write findings to `<repo>/.blueprint/research.md` (short: flow, gaps, risks).
-3. **Review in Plannotator.** First edit `blueprint.md` with what research found (real folders, missing arrows). Then open it with the `plannotator` tool (`action: annotate`, `target: <repo>/.blueprint/blueprint.md`, `gate: true`), or without that tool `plannotator annotate <repo>/.blueprint/blueprint.md --gate --json` in the background. Never build a custom canvas or HTML page. If `plannotator` is not installed, ask before installing it; meanwhile show the file and take comments in chat. Wait.
-4. **Apply the comments.** Edit `blueprint.md` and reopen until approved. In the target diagram each group is a module, each box a folder or file group, each arrow an allowed dependency or data flow (`<-->` two-way). A module's Dockerfile, env examples and README stay inside its group, never in a separate one. Report anything unclear.
-5. **Clarify.** Ask the user (AskUserQuestion, recommended option first) about every gap: the change size (surgical / broader / ambitious), naming collisions, what to keep, what to delete, risky moves (schema, deploy, routes), test cadence. No open question may remain.
-6. **Plan via Spec-Kit** (if the speckit skills are not installed, write the same spec, plan and task list as markdown under `specs/` and ask for approval). Run `speckit-specify` -> `speckit-clarify` -> `speckit-plan` -> `speckit-tasks`. The plan must contain: a move table (old path -> new path), import fixes, DTO merges, mock switch wiring, docker/env/hook changes, README/guide creation, and a verification step per slice (`incremental-implementation`). Stop and wait for approval. Never run `speckit-implement` or move files in this skill.
-7. Report: skills used, files written in `.blueprint/`, open risks.
+1. **Audit.** Run `python <skill>/scripts/audit.py <repo>`. It detects the project's real capabilities (`has_backend`, `has_frontend`, `has_api_calls`, `has_rbac`, `has_docker`, `has_env`, `has_paas_deploy`) and writes `<repo>/.blueprint/audit.json` and `<repo>/.blueprint/blueprint.md`. Show the detected capabilities and checklist (`OK` / `MISSING` / `DIFFERENT` / `N/A`).
+2. **Confirm scope & optional infra with the user (before Research/Plannotator).** Ask the user explicitly (with recommended options first) which modules are in scope and whether to skip or add unconfigured items:
+   - If `has_docker` is false: ask whether to skip Docker/Compose/nginx or set them up (recommend skipping when `has_paas_deploy` is true).
+   - If `has_env` is false: ask whether to skip `.env.example` / `.env.server.example` or add them (recommend skipping when no env vars are used).
+   - Confirm which project-specific improvements (e.g. `README.md`, `ThemeProvider`/`ThemeToggle`, `docs/`, tests) the user actually wants. Wait for user approval.
+3. **Research.** Read the code the audit points to (use `graphify` if installed). Trace the real data/component flow for the approved scope only. Write findings to `<repo>/.blueprint/research.md` (short: flow, gaps, risks).
+4. **Review in Plannotator.** First edit `blueprint.md` with what research and user confirmation established (real folders, only approved components/arrows). Then open it with the `plannotator` tool (`action: annotate`, `target: <repo>/.blueprint/blueprint.md`, `gate: true`), or without that tool `plannotator annotate <repo>/.blueprint/blueprint.md --gate --json` in the background. Never build a custom canvas or HTML page. If `plannotator` is not installed, ask before installing it; meanwhile show the file and take comments in chat. Wait.
+5. **Apply the comments.** Edit `blueprint.md` and reopen until approved. In the target diagram each group is a module, each box a folder or file group, each arrow an allowed dependency or data flow (`<-->` two-way). Only include Dockerfile/env examples inside a module's group if Docker/env was approved. Report anything unclear.
+6. **Clarify.** Ask the user (AskUserQuestion, recommended option first) about every remaining decision: the change size (surgical / broader / ambitious), naming collisions, what to keep, what to delete, risky moves (schema, deploy, routes), test cadence. No open question may remain.
+7. **Plan via Spec-Kit** (if the speckit skills are not installed, write the same spec, plan and task list as markdown under `specs/` and ask for approval). Run `speckit-specify` -> `speckit-clarify` -> `speckit-plan` -> `speckit-tasks`. The plan must contain: a move table (old path -> new path), import fixes, approved folder/theme/doc changes, and a verification step per slice (`incremental-implementation`). Stop and wait for approval. Never run `speckit-implement` or move files in this skill.
+8. Report: skills used, files written in `.blueprint/`, open risks.
 
 ## Files
 - `reference/rules.md`: the generic rules (layering, DTOs, RBAC, mock, tests, docker, docs).
