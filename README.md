@@ -181,7 +181,9 @@ It is the only copy: edit skills here, and link them into projects instead of co
 No harness reads it and `sync.py` never links it. Link one into a project when needed:
 
 ```bash
-bash ~/.agents/scripts/link-skill.sh <name> <project>/.claude/skills
+bash ~/.agents/scripts/link-skill.sh <name> <project>/.agents/skills
+bash ~/.agents/scripts/link-skill.sh <name> <project>/.claude/skills <project>/.agents/skills/<name>
 ```
 
-`/init-playbook` decides per project what to switch on.
+The first line links into the project's `.agents/skills`; the second links a harness folder (`.claude`, `.cursor`, `.opencode`, ...) to that project link.
+`/init-playbook` decides per project what to switch on and asks which harness folders to link.

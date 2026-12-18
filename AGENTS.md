@@ -142,7 +142,8 @@ then switch back to `local`. Never publish `local` or leave the checkout on
 |---|---|
 | `skills/<name>/SKILL.md` | reusable skills (third-party ones installed with `npx skills add <owner/repo> -g -s <name>`; lock file `.skill-lock.json`) |
 | `scripts/inventory.py` | read-only audit → `manifests/*.json`, `reports/changes-*.md` (added/removed/changed/broken); `--target`, `--project`, `--out` |
-| `scripts/link-skill.sh <name> [dir]` | idempotent link of a skill into a harness (junction on Windows, symlink elsewhere) |
+| `scripts/mcp-link.py --global \| --project <repo> [--apply]` | MCP servers from `mcp/servers.json` (machine-local, template `servers.example.json`): only `global` ones (headroom, serena) are on everywhere; a project turns others on via `<repo>/.agents/mcp/settings.local.json` `enable`, and the script writes each harness's own file (Claude `.mcp.json`, OpenCode `opencode.json`, Codex `.codex/config.toml`) and links it. Dry run unless `--apply` |
+| `scripts/link-skill.sh <name> [dir] [source]` | idempotent link of a skill into a harness or project (optional `source` = link from that folder, e.g. a project's `.agents/skills/<name>`) (junction on Windows, symlink elsewhere) |
 | `manifests/decisions.json` | every keep/remove/restore decision + policy (so repeat audits do not re-ask) |
 | `reports/`, `backups/`, `agents/`, `rules/`, `commands/` | reports with rollback lines; backups; harness adapters |
 

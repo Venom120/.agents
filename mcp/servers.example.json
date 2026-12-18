@@ -1,0 +1,13 @@
+{
+  "_doc": "Copy to servers.json (git-ignored, machine-local) and fix command paths. global=true: on in every harness everywhere. global=false: off everywhere until a project lists it under 'enable' in <repo>/.agents/mcp/settings.local.json. {ctx} in args = per-harness value from 'ctx'.",
+  "servers": {
+    "headroom": {"global": true, "command": "headroom", "args": ["mcp", "serve"]},
+    "serena": {
+      "global": true,
+      "command": "uvx",
+      "args": ["--python", "3.13", "--from", "serena-agent", "serena", "start-mcp-server", "--project-from-cwd", "--context", "{ctx}", "--open-web-dashboard", "False"],
+      "ctx": {"claude": "claude-code", "codex": "codex", "opencode": "ide", "antigravity": "ide"}
+    },
+    "chrome-devtools-mcp": {"global": false, "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"]}
+  }
+}

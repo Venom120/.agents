@@ -22,8 +22,12 @@ skills/karpathy-guidelines/
 .claude-flow/
 .claude/helpers/
 .swarm
+.opencode
 .serena
 temp.txt
 reports
 .coverage
 coverage-*.json
+
+# Machine-local MCP server list (paths); servers.example.json is the committed template
+mcp/servers.json
