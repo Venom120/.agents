@@ -31,3 +31,4 @@ coverage-*.json
 
 # Machine-local MCP server list (paths); servers.example.json is the committed template
 mcp/servers.json
+# skills/diagram/.plannotator-installed
