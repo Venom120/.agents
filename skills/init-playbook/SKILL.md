@@ -61,6 +61,11 @@ Ask about any choice the user has not made.
 ## Step 5 — Verify
 Re-measure and report before/after against the budget. Check every referenced path exists and moved paths grep clean.
 
+## Step 6 — Prompt audit (setup already there)
+Only when Step 1 found an existing playbook (the `ai-tooling` block or `skill-pipeline.md`).
+1. Check `claude-api` is in the orchestration, as it should be: the skill is installed and linked, and `skill-pipeline.md` and `ai-tooling.md` name it for prompt and agent-config work. Missing: propose adding it and wait for approval.
+2. With it in place, ask the user to run `/doctor prompt-audit`. It is theirs to type.
+
 ## Constraints
 No installs, no edits outside the instruction files (`.claude/reference/` included) and approved on/off changes, no destructive commands without approval. Reference only real names/paths. No commit or push.
 
