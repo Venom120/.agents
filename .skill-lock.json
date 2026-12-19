@@ -1794,16 +1794,6 @@
       "sourceUrl": "https://github.com/lauren-framework/lauren-ai.git",
       "updatedAt": "2026-11-15T09:01:28.331Z"
     },
-    "webapp-testing": {
-      "installedAt": "2026-08-25T14:13:05.912Z",
-      "pluginName": "example-skills",
-      "skillFolderHash": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
-      "skillPath": "skills/webapp-testing/SKILL.md",
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-08-25T14:13:05.912Z"
-    },
     "writing-beats": {
       "installedAt": "2026-11-03T18:18:24.341Z",
       "skillFolderHash": "3a28fb076fdaaec0927080718abb98fc0f340011",

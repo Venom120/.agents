@@ -33,6 +33,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `break` — `skills\break`
 - [ ] `browser-testing-with-devtools` — `skills\browser-testing-with-devtools`
 - [ ] `ci-cd-and-automation` — `skills\ci-cd-and-automation`
+- [ ] `claude-api` — `skills\claude-api`
 - [ ] `code-review-and-quality` — `skills\code-review-and-quality`
 - [ ] `code-simplification` — `skills\code-simplification`
 - [ ] `context-engineering` — `skills\context-engineering`
@@ -136,14 +137,28 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `vercel-react-view-transitions` — `skills\vercel-react-view-transitions`
 - [ ] `wayfinder` — `skills\wayfinder`
 - [ ] `web-design-guidelines` — `skills\web-design-guidelines`
-- [ ] `webapp-testing` — `skills\webapp-testing`
 - [ ] `writing-beats` — `skills\writing-beats`
 - [ ] `writing-for-agents` — `skills\writing-for-agents`
 - [ ] `writing-fragments` — `skills\writing-fragments`
 - [ ] `writing-shape` — `skills\writing-shape`
 
-## Library (253, off globally, linked per project)
+## Library (268, off globally, linked per project)
 
+- `algorithmic-art` — `library/anthropic/algorithmic-art`
+- `brand-guidelines` — `library/anthropic/brand-guidelines`
+- `canvas-design` — `library/anthropic/canvas-design`
+- `discernment-nudge` — `library/anthropic/discernment-nudge`
+- `doc-coauthoring` — `library/anthropic/doc-coauthoring`
+- `docx` — `library/anthropic/docx`
+- `frontend-design` — `library/anthropic/frontend-design`
+- `internal-comms` — `library/anthropic/internal-comms`
+- `pdf` — `library/anthropic/pdf`
+- `pptx` — `library/anthropic/pptx`
+- `skill-creator` — `library/anthropic/skill-creator`
+- `slack-gif-creator` — `library/anthropic/slack-gif-creator`
+- `theme-factory` — `library/anthropic/theme-factory`
+- `web-artifacts-builder` — `library/anthropic/web-artifacts-builder`
+- `xlsx` — `library/anthropic/xlsx`
 - `anatomy` — `library/design-media/anatomy`
 - `banner-design` — `library/design-media/banner-design`
 - `brag` — `library/design-media/brag`
