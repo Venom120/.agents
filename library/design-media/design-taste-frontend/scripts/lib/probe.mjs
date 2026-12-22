@@ -140,7 +140,7 @@ export function probe() {
       position: cx < 0.42 ? 'left' : cx > 0.58 ? 'right' : 'center',
       widthRatio: round(r.width / W), top: Math.round(r.top + SY), mixedFonts: fams.size > 1 ? [...fams] : undefined,
       gradientText: texts.some((o) => el.contains(o.el) && o.clipText) || undefined, tag: el.tagName.toLowerCase(),
-      // a title (h1–h6, or unmarked large text) or a statement (a paragraph, quotation or list item set large)
+      // a title (h1-h6, or unmarked large text) or a statement (a paragraph, quotation or list item set large)
       kind: el.closest('h1,h2,h3,h4,h5,h6,[role="heading"]') || el.querySelector('h1,h2,h3,h4,h5,h6,[role="heading"]') ? 'heading'
         : t.el.closest('p, blockquote, li, dd, q, figcaption') || text.length > 150 ? 'statement' : 'heading',
     };
@@ -204,7 +204,7 @@ export function probe() {
   }
 
   // --- decorative numbering: 01 / 02 / (03) / 04. / 001 / "Step 02"
-  const numbered = texts.filter((t) => !t.inCode && !t.inUI && (/^[(\[\/#]?\s?0\d{1,2}\s?[)\]\/.:—–-]?$/.test(t.text) || /^0\d\s?[\/.—–-]\s/.test(t.text) || /^(step|phase|no\.?|n°|nº|chapter|part|fig\.?)\s?0\d{1,2}\b/i.test(t.text)));
+  const numbered = texts.filter((t) => !t.inCode && !t.inUI && (/^[(\[\/#]?\s?0\d{1,2}\s?[)\]\/.:—--]?$/.test(t.text) || /^0\d\s?[\/.—--]\s/.test(t.text) || /^(step|phase|no\.?|n°|nº|chapter|part|fig\.?)\s?0\d{1,2}\b/i.test(t.text)));
 
   // --- type system
   const famChars = new Map(); const sizeChars = new Map(); let totalChars = 0; let monoChars = 0; let monoProse = 0; const monoFams = new Set(); const monoSamples = [];

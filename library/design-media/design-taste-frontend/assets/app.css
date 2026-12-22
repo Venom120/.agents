@@ -39,7 +39,7 @@
   --pad: 24px;                /* canvas padding */
   --gap: 16px;                /* one gutter, horizontal and vertical */
   --card-pad: 20px;
-  --radius-card: 8px;         /* radius is bimodal: tight 4–8 (controls 6) or soft 16–24 (controls full); never 11–12 */
+  --radius-card: 8px;         /* radius is bimodal: tight 4-8 (controls 6) or soft 16-24 (controls full); never 11-12 */
   --radius-control: 6px;
   --control-height: 32px;     /* every control in the title and filter rows */
   --row-height: 48px;         /* single-line table row */
