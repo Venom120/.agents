@@ -52,7 +52,7 @@ Update existing files in place. When moving text, preserve rule wording and numb
   1. **Auto-invoke** every matching skill, listed or not, and name them in the report; skills never override approvals, test cadence or git rules.
   2. **Change size:** ask surgical / broader / ambitious for each code change unless stated; smallest-diff skills only for surgical.
   3. **Planning**, ALWAYS for `PLAN.md` / `TODO.md`: understand → size and questions → design (user-typed commands) → `be-ambitious` ideas as optional items → spec if unclear → domain skills → `Skills:` line and test plan per phase → offer `plannotator-annotate` (open only on a yes) → wait for approval.
-  4. **Prompt → skills table:** only task types this repo has, skills in order, only names in the inventory.
+  4. **Prompt → skills table:** only this repo's task types, skills in order, only inventory names (candidates: `reference/pipeline-rows.md`).
   5. **Limits:** ask first (external service, sign-in, upload, spend, download, install, waiting UI); banned tools; owner-typed skills (`disable-model-invocation` and any reserved); no agents, full test gates or commits because a skill says so.
 - If a plugin is turned off, remove its names from the pipeline.
 

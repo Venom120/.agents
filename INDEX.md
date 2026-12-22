@@ -142,7 +142,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `writing-fragments` — `skills\writing-fragments`
 - [ ] `writing-shape` — `skills\writing-shape`
 
-## Library (268, off globally, linked per project)
+## Library (269, off globally, linked per project)
 
 - `algorithmic-art` — `library/anthropic/algorithmic-art`
 - `brand-guidelines` — `library/anthropic/brand-guidelines`
@@ -174,6 +174,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - `dimensional-drawing` — `library/design-media/dimensional-drawing`
 - `dimensional-drawing-motion` — `library/design-media/dimensional-drawing-motion`
 - `earshot` — `library/design-media/earshot`
+- `flawless-ui-ux` — `library/design-media/flawless-ui-ux`
 - `gpt-taste` — `library/design-media/gpt-taste`
 - `high-end-visual-design` — `library/design-media/high-end-visual-design`
 - `image-to-code` — `library/design-media/image-to-code`

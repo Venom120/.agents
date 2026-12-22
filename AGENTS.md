@@ -56,6 +56,7 @@ The skills/commands/MCP servers you actually have live in `~/.agents` (see §14)
 | Library/framework docs | a docs MCP | business-logic questions |
 | Architecture, schema, API shape | architect agent + DB-change checklist | trivial edits |
 | Backend / frontend code | implementer agent + the project's feature skill, **after the plan is approved** | unapproved or unresearched areas |
+| Design, redesign, refine or review a UI | `flawless-ui-ux` (library `design-media`; link per project, run its `init` once) + the project's frontend skills | backend-only work, tiny copy edits |
 | UI check on localhost | `agent-browser` CLI (own session) against the local gateway; **never Playwright** | production URLs |
 | Tests | test-engineer **writes**, the parent **runs** | a subagent running suites |
 | Review before commit | code-review skill/agent | before code exists |
