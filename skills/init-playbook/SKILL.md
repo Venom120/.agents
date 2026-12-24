@@ -42,7 +42,7 @@ On/off choices, the harness folders to create and link (typed plus existing; who
 Apply only approved on/off choices:
 - Skills (library or global): `bash ~/.agents/scripts/link-skill.sh <name> <repo>/.agents/skills` first. Never copy a shared skill into a repo; for an existing copy, compare, offer to move newer content to `~/.agents`, link.
 - **Last:** link each chosen harness folder to `.agents` per `reference/harness-folders.md` (whole folder if same format, else matching subfolders), links out of Git. MCP stays manual.
-- Plugins: `enabledPlugins` in `<repo>/.claude/settings.local.json`, keeping existing keys. MCP: only global ones (headroom) are on by default. Approved others go under `enable` in `<repo>/.agents/mcp/settings.local.json`, then `python ~/.agents/scripts/mcp-link.py --project <repo> --apply`.
+- Plugins: `enabledPlugins` in `<repo>/.claude/settings.local.json`, keeping existing keys. Claude connectors and unused plugin servers: off per project (`reference/connectors.md`). MCP: only global ones are on by default. Approved others go under `enable` in `<repo>/.agents/mcp/settings.local.json`, then `python ~/.agents/scripts/mcp-link.py --project <repo> --apply`.
 - claude.ai connectors and app-managed plugins: print a checklist.
 
 Update existing files in place. When moving text, preserve rule wording and numbering, then grep and update every pointer to it. Create `AGENTS.md` or other harness files only if they exist or the user asks. Tooling text names only what is on here.
