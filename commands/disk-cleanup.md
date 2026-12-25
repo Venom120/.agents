@@ -16,10 +16,11 @@ Detect the OS first; run the shared lines plus that OS's lines. Windows uses Pow
 - Admin (`sudo`) steps and closing apps are the user's: give one command per `powershell` or `bash` block, then verify the result yourself.
 
 ## 1. Scan
-- All: `node_modules`, folders with `pyvenv.cfg`, databases over 20 MB, files over 200 MB changed since the last cleanup; duplicate VS Code extension versions; Ollama models; apps that look unused (not running, no config).
-- Windows: folder sizes under the user profile, `AppData\Local` and `AppData\Roaming`; `*.vhdx` files (Docker, Claude VM); `hiberfil.sys`; Ollama update installers.
-- macOS: `df -h /`; `du -sh` under `~`, `~/Library/Caches`, `~/Library/Application Support`, `~/Library/Developer`; `Docker.raw` (`du -h`, it is sparse).
-- Linux: `df -h /`; `du -xh --max-depth=1 ~ | sort -h`; `journalctl --disk-usage`; the package manager's cache.
+Run the saved read-only script; don't write a new one. If it fails or misses something, fix the script.
+- Windows (whole-drive walk, several minutes: run in the background): `powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.agents\commands\disk-cleanup\scan.ps1"`
+- macOS and Linux: `bash ~/.agents/commands/disk-cleanup/scan.sh`
+
+Judge from its output: which apps look unused (not running, no config) and which big files (over 200 MB) changed since the last cleanup.
 
 ## 2. Caches
 - All: `npm cache clean --force`, `pip cache purge`, `uv cache clean`, `pnpm store prune` (check below first). Files held by running MCP servers stay locked: say so; `--force` only if approved.
