@@ -18,6 +18,7 @@ Canonical: `~/.agents/CLAUDE.md` (`~/.claude/CLAUDE.md` imports it). Project ins
 - Every who-may-see/do, required-field and disabled-button rule gets a test while built: the refused case, each account-type × permission combination (incl. wildcard permission on a restricted type), data in its stored shape, all screens applying the rule in one test file.
 - A check that walks every account also needs, per role, an invite with no profile row.
 - Escaped bug: failing test first, then the fix, then add the lesson to these rules.
+- Git scripts and hooks: test on throwaway repos, including branches that share no history and uncommitted edits.
 - E-mail checks (lookup, duplicate, already taken) ignore case and surrounding spaces; test them with a capitals spelling.
 
 ## Git, versions and publishing (never act without asking)

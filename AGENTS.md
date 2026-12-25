@@ -165,9 +165,9 @@ For a laptop installation or post-pull synchronization, the agent must read
 `SETUP.md`. A fresh clone runs `python scripts/postpull.py --install` once; the
 tracked hooks (`post-merge`, `post-rewrite`, `pre-commit`, `pre-push`) keep
 `local` untracked, block direct commits on `main`, prevent publishing `local`,
-and run the sync pipeline after pulls on `main`. To update `local`, run
-`python scripts/postpull.py`; it stashes uncommitted work, merges the latest
-`main` into `local`, runs `scripts/sync.py --apply` and restores the stash.
+and, after a `git pull` on `main`, copy what is new into `local` and run the sync
+pipeline. From `local`, `python scripts/postpull.py` does the same. When there is
+something new to copy, uncommitted changes to tracked files are **discarded**.
 When the output contains
 `CHOICE_REQUIRED: harnesses`, the user has not chosen harnesses yet: ask once
 (multi-select over the detected list, flag `"verified": false` ones), then run

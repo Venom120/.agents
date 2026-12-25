@@ -24,17 +24,17 @@ from `main` without an upstream, initializes submodules, and runs
 may still show a Publish action; the pre-push hook rejects any attempt to push
 the private branch.
 
-On `main`, `git pull` runs the post-pull sync hooks. To update the private
-working branch while on `local`, run `python scripts/postpull.py`; it fetches
-the latest public `main`, merges it into `local`, and refreshes the harness
-links. The sync flow:
+On `main`, `git pull` runs the post-pull sync hooks. While on `local`, run
+`python scripts/postpull.py`; it fetches the latest public `main` first. Either
+way the flow is:
 
-1. stashes uncommitted work (untracked files included);
-2. fast-forwards local `main` from `origin/main` when needed and merges it into
-   `local`; a conflicting merge is
-   aborted and reported, never left half done;
+1. fast-forwards local `main` from `origin/main` when needed;
+2. when `main` has something new, **discards uncommitted changes to tracked
+   files** (commit first if you want them; untracked files are kept) and copies it
+   into `local`: a merge when the two share history, otherwise a cherry-pick of
+   the new commits. A conflict is aborted and reported, never left half done;
 3. runs `scripts/sync.py --apply` with the harness choices saved for this clone;
-4. restores the stash and leaves the checkout on `local`.
+4. leaves the checkout on `local`.
 
 The pre-commit hook blocks direct commits on public `main` but allows CP
 cherry-picks. The pre-push hook refuses pushes from `local` or pushes targeting

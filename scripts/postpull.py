@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Sync the private `local` branch from `main`, then re-sync harness links.
+"""Copy what is new on `main` into the private `local` branch, then re-sync harness links.
 
-Run by the tracked hooks in .githooks (post-merge, post-rewrite) once installed:
+Run by the tracked hooks in .githooks (a `git pull` on main) once installed:
 
     python scripts/postpull.py --install      # one time per clone: enable the hooks, run once
-    python scripts/postpull.py                # manually refresh local from origin/main
+    python scripts/postpull.py                # from local: fetch origin/main and copy it
 
-Steps: stash uncommitted work -> update `main` -> merge `main` into `local` (created
-from `main` on a fresh clone) -> init submodules -> scripts/sync.py --apply -> restore
-the stash. Nothing is ever pushed. Harness choices come from sync.py (asked once).
+Steps: update `main` -> when it has something new, DISCARD uncommitted changes to tracked
+files and copy it into `local` (merge if the two share history, else cherry-pick; `local`
+is created from `main` on a fresh clone) -> init submodules -> scripts/sync.py --apply.
+Ends on `local`. Untracked files are left alone. Nothing is ever pushed.
 """
 from __future__ import annotations
 
@@ -16,11 +17,11 @@ import argparse
 import os
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GUARD = "AGENTS_POSTPULL"  # our own checkout and merge fire hooks again
+MARK = "refs/agents/synced-main"  # last main commit cherry-picked into local
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
@@ -62,6 +63,67 @@ def prepare_local() -> bool:
     return True
 
 
+def changed() -> str:
+    return git("status", "--porcelain", "--untracked-files=no", "--ignore-submodules").stdout.rstrip()
+
+
+def force_local() -> bool:
+    """Switch to local, throwing away uncommitted changes to tracked files."""
+    if changed():
+        say(f"discarding uncommitted changes:\n{changed()}")
+    for command in (("checkout", "-f", "local"), ("reset", "--hard", "-q")):
+        done = git(*command)
+        if done.returncode != 0:
+            say(f"cannot switch to local: {done.stderr.strip()}")
+            return False
+    return True
+
+
+def is_ancestor(old: str, new: str) -> bool:
+    return git("merge-base", "--is-ancestor", old, new).returncode == 0
+
+
+def copy_main(before: str) -> int:
+    """Bring what is new on main into local. `before` is main's tip before this update."""
+    if git("merge-base", "main", "local").returncode == 0:
+        if is_ancestor("main", "local"):
+            return 0
+        if not force_local():
+            return 1
+        if git("merge", "--no-edit", "main").returncode != 0:
+            git("merge", "--abort")
+            say("merging main into local conflicts; aborted, resolve it by hand: git merge main")
+            return 1
+        say("merged main into local")
+        return 0
+
+    # main is a separate public history, which git cannot merge: cherry-pick the new commits.
+    # ponytail: conflict fixes made inside a merge commit on main are not copied.
+    base = out("rev-parse", "-q", "--verify", MARK) or before
+    if not is_ancestor(base, "main"):
+        git("update-ref", MARK, "main")
+        say("main was rewritten, nothing copied; compare the branches by hand: git diff local main")
+        return 1
+    git("update-ref", MARK, base)  # if a pick fails, the next run starts here again
+    new = [line[2:] for line in out("cherry", "local", "main", base).splitlines() if line.startswith("+ ")]
+    if new:
+        if not force_local():
+            return 1
+        for commit in new:
+            if git("cherry-pick", commit).returncode == 0:
+                continue
+            if out("rev-parse", "-q", "--verify", "CHERRY_PICK_HEAD") and not changed():
+                git("cherry-pick", "--skip")  # local already has this change
+                continue
+            git("cherry-pick", "--abort")
+            say(f"main commit {commit[:7]} conflicts with local; stopped there. Copy it and any later "
+                f"ones by hand, then run: git update-ref {MARK} main")
+            return 1
+        say(f"copied {len(new)} commit(s) from main into local")
+    git("update-ref", MARK, "main")
+    return 0
+
+
 def run(skip_submodules: bool, skip_sync: bool) -> int:
     if os.environ.get(GUARD):
         return 0
@@ -70,45 +132,25 @@ def run(skip_submodules: bool, skip_sync: bool) -> int:
     if not branch:
         say("detached HEAD, nothing to do")
         return 0
+    if not prepare_local():
+        return 1
 
-    stashed = False
-    if out("status", "--porcelain", "--untracked-files=all"):
-        stash = git("stash", "push", "--include-untracked", "-m", f"agents-postpull {time.strftime('%Y-%m-%d %H:%M:%S')}")
-        stashed = stash.returncode == 0 and "No local changes" not in stash.stdout
-        if stashed:
-            say("uncommitted changes stashed, they are restored at the end")
-        elif stash.returncode != 0:
-            say(f"could not stash uncommitted changes, leaving branches alone: {stash.stderr.strip()}")
-            return 1
+    # Where main was before this update: ORIG_HEAD after a pull on main, else main right now.
+    before = out("rev-parse", "-q", "--verify", "ORIG_HEAD") if branch == "main" else ""
+    if not before or not is_ancestor(before, "main"):
+        before = out("rev-parse", "-q", "--verify", "main")
+    if branch != "main" and has_ref("refs/remotes/origin/main"):
+        git("fetch", "origin", "main:main")  # fast-forward only; fails quietly if main diverged
 
     code = 0
-    try:
-        if not prepare_local():
-            code = 1
-        if code == 0 and branch != "main" and has_ref("refs/remotes/origin/main"):
-            git("fetch", "origin", "main:main")  # fast-forward only; fails quietly if main diverged
-        if code == 0 and has_ref("refs/heads/local"):
-            if out("symbolic-ref", "--short", "-q", "HEAD") != "local":
-                moved = git("checkout", "local")
-                if moved.returncode != 0:
-                    say(f"cannot switch to local: {moved.stderr.strip()}")
-                    code = 1
-            if code == 0 and has_ref("refs/heads/main") and git("merge-base", "--is-ancestor", "main", "local").returncode != 0:
-                merged = git("merge", "--no-edit", "main")
-                if merged.returncode != 0:
-                    git("merge", "--abort")
-                    say("merging main into local conflicts; aborted, resolve it by hand: git merge main")
-                    code = 1
-                else:
-                    say("merged main into local")
-    finally:
-        if stashed:
-            popped = git("stash", "pop")
-            if popped.returncode != 0:
-                say("could not restore the stash cleanly; your changes are kept: git stash list")
+    if has_ref("refs/heads/local"):
+        if has_ref("refs/heads/main"):
+            code = copy_main(before)
+        if code == 0 and out("symbolic-ref", "--short", "-q", "HEAD") != "local":
+            moved = git("checkout", "local")
+            if moved.returncode != 0:
+                say(f"cannot switch to local: {moved.stderr.strip()}")
                 code = 1
-            else:
-                say("uncommitted changes restored")
 
     if git("config", "--bool", "agents.submodules").stdout.strip() == "false":
         skip_submodules = True  # opt out of the download: git config agents.submodules false

@@ -151,8 +151,9 @@ repository.
 
 - `local` is the private working branch used by local harnesses. It is not
   pushed to `origin` and intentionally has no upstream. Run
-  `python scripts/postpull.py` from `local` to fetch the latest `main` and merge
-  it into the private branch.
+  `python scripts/postpull.py` from `local` to fetch the latest `main` and copy
+  it into the private branch. This discards uncommitted changes to tracked files
+  when there is something new.
 - `main` is the sanitized public branch. Changes are copied to it explicitly,
   never merged from `local`, and only `main` is pushed.
 - Keep the working tree on `local` when running harnesses that need local
