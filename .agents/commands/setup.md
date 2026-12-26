@@ -17,6 +17,7 @@ Set up this repository on this machine. Run it inside the clone (normally `~/.ag
    - links this repo's own layer, `.agents/commands` and `.agents/skills`, into its harness folders.
 4. **Tools the skills call.** Only after step 3, because these installers write into `~/.agents`. Check each with `--version`; for a missing one, ask, then install:
    - **plannotator** (plan and code review): follow https://github.com/backnotprop/plannotator.
+     Its installer can change or remove skills in this clone. Run `git status` afterwards; if tracked files under `skills` or `commands` changed or were deleted, show them and ask before `git restore skills commands`. Leave new files where they are.
    - **graphify** (the `/graphify` skill; package `graphifyy`, double y): `uv tool install graphifyy`, then `graphify install --platform agents` to put the skill in `~/.agents/skills/graphify`, then `python scripts/sync.py --apply` to link it into the chosen harnesses. Needs `uv` (https://docs.astral.sh/uv).
 5. **Report** each line the script printed: what was linked, and every `MANUAL` or `SKIP` with what the user must do by hand. MCP servers are not part of setup; they stay manual (`scripts/mcp-link.py`).
 6. **Verify**: `git branch --show-current` prints `local`, and tell the user to restart the harnesses they linked.
