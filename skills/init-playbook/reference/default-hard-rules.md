@@ -1,6 +1,6 @@
 # Default hard rules (approved by the owner)
 
-Written into every project's `CLAUDE.md` / `AGENTS.md` as a numbered "Hard rules" list, wording kept. Source: `~/.agents/CLAUDE.md` and `~/.agents/AGENTS.md`, plus the owner's shared cross-project rules repository. Do not ask the user about these; ask only for rules specific to this repo (its deploy command, protected files, stack-specific "never do this").
+Written into every project's `CLAUDE.md` / `AGENTS.md` as a numbered "Hard rules" list, wording kept. Source: `~/.agents/AGENTS.md`, plus the owner's shared cross-project rules repository. Do not ask the user about these; ask only for rules specific to this repo (its deploy command, protected files, stack-specific "never do this").
 
 1. **Ask, don't assume.** For anything new, out of scope or ambiguous, present the plan and any options with a recommendation, then wait.
 2. **Change size:** for every code change, ask surgical, broader or ambitious unless the request already says.

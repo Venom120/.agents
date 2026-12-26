@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (126)
+## Skills (125)
 
 - [ ] `afk` — `skills\afk`
 - [ ] `agent-reach-skill` — `skills\agent-reach-skill`
@@ -97,7 +97,6 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `plannotator-setup-goal` — `skills\plannotator-setup-goal`
 - [ ] `plannotator-visual-explainer` — `skills\plannotator-visual-explainer`
 - [ ] `project-blueprint` — `skills\project-blueprint`
-- [ ] `rebuild-combos` — `skills\rebuild-combos`
 - [ ] `revamp-frontend` — `skills\revamp-frontend`
 - [ ] `security-and-hardening` — `skills\security-and-hardening`
 - [ ] `security-audit` — `skills\security-audit`

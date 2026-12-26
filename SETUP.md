@@ -11,7 +11,15 @@ copy, or modify credentials, OAuth files, `.env` files, or MCP secrets.
 
 ## One-time setup after cloning
 
-A fresh clone sits on `main`. Run this once, with or without an agent:
+Open the clone in a harness and run `/setup` (`.agents/commands/setup.md`, backed by
+`scripts/setup.py`: dry run by default, `--apply` to change). It links `~/.agents` to
+the clone, runs the steps below, asks which detected harnesses to link (asked once;
+a later run asks only about harnesses not linked or declined before), links skills,
+commands and `~/.agents/AGENTS.md` into them, and links this repo's `.agents/`
+layer. A harness whose own global instruction file already has text is never
+overwritten; the script prints the line to add. MCP servers stay manual.
+
+Without an agent, or in a harness without `/setup`, run this once:
 
 ```powershell
 python scripts/postpull.py --install

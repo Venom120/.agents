@@ -9,9 +9,16 @@ configure, runs the sync pipeline, and refreshes [INDEX.md](INDEX.md).
 
 ## Local setup
 
-Place the repository at `~/.agents` so supported harnesses can discover the
-shared skills. Use the linking scripts and the harness-specific instructions
-under [AGENTS.md](AGENTS.md) when enabling skills.
+Clone the repository (ideally at `~/.agents`), open it in a harness and run
+`/setup`. It points `~/.agents` at the clone, enables the git hooks, creates the
+private `local` branch, asks which installed harnesses to link (skills, commands
+and the global instructions in [AGENTS.md](AGENTS.md)) and links this repo's own
+layer from `.agents/`. Run it again later to add harnesses that are not linked
+yet. `/setup` is a Claude Code command; in another harness, attach
+[SETUP.md](SETUP.md) or run `python scripts/setup.py` (dry run) and
+`python scripts/setup.py --harness <names> --apply`.
+
+Rules for editing this repo itself are in [.agents/AGENTS.md](.agents/AGENTS.md).
 
 ### Enable Git hooks on each laptop
 
