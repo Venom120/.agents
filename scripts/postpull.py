@@ -6,9 +6,10 @@ Run by the tracked hooks in .githooks (a `git pull` on main) once installed:
     python scripts/postpull.py --install      # one time per clone: enable the hooks, run once
     python scripts/postpull.py                # from local: fetch origin/main and copy it
 
-Steps: update `main` -> when it has something new, DISCARD uncommitted changes to tracked
-files and copy it into `local` (merge if the two share history, else cherry-pick; `local`
-is created from `main` on a fresh clone) -> init submodules -> scripts/sync.py --apply.
+Steps: update `main` -> when it has something new, set uncommitted changes to tracked files
+aside (git stash), copy it into `local` (merge if the two share history, else cherry-pick; `local`
+is created from `main` on a fresh clone) -> put the changes back -> init submodules ->
+scripts/sync.py --apply.
 Ends on `local`. Untracked files are left alone. Nothing is ever pushed.
 """
 from __future__ import annotations
@@ -19,12 +20,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import relocate  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[1]
 GUARD = "AGENTS_POSTPULL"  # our own checkout and merge fire hooks again
 MARK = "refs/agents/synced-main"  # last main commit cherry-picked into local
+GENERATED = ["INDEX.md"]  # sync.py rewrites these, so a local edit is never worth keeping
+stashed = False
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
@@ -71,16 +71,36 @@ def changed() -> str:
 
 
 def force_local() -> bool:
-    """Switch to local, throwing away uncommitted changes to tracked files."""
+    """Switch to a clean local, keeping uncommitted changes to tracked files in a stash."""
+    global stashed
+    for path in GENERATED:
+        git("checkout", "-q", "--", path)
     if changed():
-        say(f"discarding uncommitted changes:\n{changed()}")
-    for command in (("checkout", "-f", "local"), ("reset", "--hard", "-q")):
-        done = git(*command)
+        say(f"setting uncommitted changes aside:\n{changed()}")
+        done = git("stash", "push", "-q", "-m", "postpull")
         if done.returncode != 0:
-            say(f"cannot switch to local: {done.stderr.strip()}")
+            say(f"cannot stash them, nothing updated: {done.stderr.strip()}")
             return False
-    relocate.apply(reverse=True)  # original paths, so main applies cleanly; run() redoes them
+        stashed = True
+    done = git("checkout", "local")
+    if done.returncode != 0:
+        say(f"cannot switch to local: {done.stderr.strip()}")
+        return False
     return True
+
+
+def restore() -> int:
+    """Put the stashed changes back. On a clash, keep them in the stash and leave a clean tree."""
+    global stashed
+    if not stashed:
+        return 0
+    stashed = False
+    if git("stash", "pop", "-q").returncode == 0:
+        say("your uncommitted changes are back")
+        return 0
+    git("reset", "--hard", "-q")
+    say("your changes clash with the update; they are safe in the stash: git stash pop, then fix the files")
+    return 1
 
 
 def is_ancestor(old: str, new: str) -> bool:
@@ -138,6 +158,10 @@ def run(skip_submodules: bool, skip_sync: bool) -> int:
         return 0
     if not prepare_local():
         return 1
+    if not out("config", "user.email"):  # merge and stash need a name; a new user has none
+        for role in ("AUTHOR", "COMMITTER"):
+            os.environ.setdefault(f"GIT_{role}_NAME", "agents-setup")
+            os.environ.setdefault(f"GIT_{role}_EMAIL", "agents-setup@localhost")
 
     # Where main was before this update: ORIG_HEAD after a pull on main, else main right now.
     before = out("rev-parse", "-q", "--verify", "ORIG_HEAD") if branch == "main" else ""
@@ -155,9 +179,7 @@ def run(skip_submodules: bool, skip_sync: bool) -> int:
             if moved.returncode != 0:
                 say(f"cannot switch to local: {moved.stderr.strip()}")
                 code = 1
-    moved_paths = relocate.apply()  # also after a conflict, so local is never left un-relocated
-    if moved_paths:
-        say(f"pointed {len(moved_paths)} file(s) at ~/{relocate.folder()}")
+    code = restore() or code
 
     if git("config", "--bool", "agents.submodules").stdout.strip() == "false":
         skip_submodules = True  # opt out of the download: git config agents.submodules false

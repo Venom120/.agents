@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 HOME = Path.home()
-AGENTS = Path(__file__).resolve().parents[1]  # the clone, wherever it lives
+AGENTS = HOME / ".agents"
 MAN = AGENTS / "manifests"
 REP = AGENTS / "reports"
 

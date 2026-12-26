@@ -43,8 +43,6 @@ class PostPull(unittest.TestCase):
         shutil.copytree(ROOT / ".githooks", self.other / ".githooks")
         (self.other / "scripts").mkdir()
         shutil.copy2(ROOT / "scripts" / "postpull.py", self.other / "scripts")
-        shutil.copy2(ROOT / "scripts" / "relocate.py", self.other / "scripts")
-        (self.other / ".gitignore").write_text("__pycache__/\n")
         (self.other / "scripts" / "sync.py").write_text("")  # stand-in: nothing to link
         (self.other / "shared.txt").write_text("base\n")
         git(self.other, "add", ".")
@@ -74,11 +72,12 @@ class PostPull(unittest.TestCase):
     def read(self, name):
         return (self.me / name).read_text()
 
-    def assert_copied_and_discarded(self):
+    def assert_copied_and_kept(self):
         self.assertEqual(git(self.me, "branch", "--show-current"), "local")
         self.assertEqual(self.read("new.txt"), "from main\n")
         self.assertEqual(self.read("private.txt"), "mine\n")
-        self.assertEqual(self.read("shared.txt"), "base\n")
+        self.assertEqual(self.read("shared.txt"), "unsaved\n")
+        self.assertEqual(git(self.me, "stash", "list"), "")
         self.assertEqual(self.read("keep.txt"), "untracked\n")
 
     def test_pull_on_main_copies_into_local(self):
@@ -89,7 +88,7 @@ class PostPull(unittest.TestCase):
                 self.edit_uncommitted()
                 git(self.me, "checkout", "-q", "main")
                 git(self.me, "pull", "-q")
-                self.assert_copied_and_discarded()
+                self.assert_copied_and_kept()
 
     def test_run_from_local_copies_without_switching_first(self):
         self.setup_repos(shared=False)
@@ -97,7 +96,7 @@ class PostPull(unittest.TestCase):
         self.edit_uncommitted()
         done = self.postpull()
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        self.assert_copied_and_discarded()
+        self.assert_copied_and_kept()
 
     def test_nothing_new_keeps_uncommitted_edits(self):
         self.setup_repos(shared=False)
@@ -161,26 +160,18 @@ class PostPull(unittest.TestCase):
         self.assertEqual(self.read("shared.txt"), "unsaved\n")
         self.assertFalse((self.me / "new.txt").exists())
 
-    def test_relocated_paths_survive_a_pull(self):
-        text = "a ~/.agents/x\nb $HOME/.agents\nc <repo>/.agents ~/.agents-backup\nd\ne\nf\n"
-        done_text = text.replace("~/.agents/x", "~/ai-orchestration/x").replace("$HOME/.agents", "$HOME/ai-orchestration")
+    def test_clashing_edit_stays_in_the_stash(self):
         for shared in (False, True):
             with self.subTest(shared=shared):
                 self.setup_repos(shared)
-                self.publish("AGENTS.md", text)
-                self.assertEqual(self.postpull().returncode, 0)
-                git(self.me, "config", "agents.relocate", "ai-orchestration")
-                self.assertEqual(self.postpull().returncode, 0)
-                self.assertEqual(self.read("AGENTS.md"), done_text)
-                self.publish("AGENTS.md", text + "g ~/.agents/new\n")  # upstream edits a rewritten file
+                self.publish("shared.txt", "main side\n")
+                self.edit_uncommitted()
                 done = self.postpull()
-                self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-                self.assertEqual(self.read("AGENTS.md"), done_text + "g ~/ai-orchestration/new\n")
-                self.assertEqual(self.read("private.txt"), "mine\n")
-                self.assertEqual(git(self.me, "status", "--porcelain"), "")
-                head = git(self.me, "rev-parse", "HEAD")
-                self.assertEqual(self.postpull().returncode, 0)
-                self.assertEqual(git(self.me, "rev-parse", "HEAD"), head)  # nothing new, no churn
+                self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+                self.assertIn("safe in the stash", done.stdout)
+                self.assertEqual(self.read("shared.txt"), "main side\n")
+                self.assertIn("postpull", git(self.me, "stash", "list"))
+                self.assertIn("unsaved", git(self.me, "stash", "show", "-p"))
 
 
 if __name__ == "__main__":

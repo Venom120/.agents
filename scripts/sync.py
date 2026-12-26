@@ -252,13 +252,7 @@ def sync_harness(name: str, found: dict[str, dict], exclude: set[str], apply: bo
     shared_commands = ROOT / "commands"
     info = found[name]
     out: list[str] = []
-    home_agents = HOME / ".agents"
-    if info["mode"] == "native" and home_agents.exists() and home_agents.resolve() != ROOT.resolve():
-        # Clone lives elsewhere: codex reads the other ~/.agents, so link ours into its own folder.
-        for skill in source_skills():
-            if skill.name not in exclude:
-                out.append(link_directory(skill, HOME / f".{name}" / "skills" / skill.name, f"{name} skill {skill.name}", apply))
-    elif info["mode"] == "native":
+    if info["mode"] == "native":
         out.append(f"OK {name}: reads {shared_skills} directly")
     elif info["mode"] == "folder":
         out.append(link_directory(shared_skills, Path(info["path"]), f"{name} skills", apply))

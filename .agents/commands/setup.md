@@ -6,8 +6,8 @@ Set up this repository on this machine. Run it inside the clone (normally `~/.ag
 
 1. **Look first.** Run `python scripts/setup.py` (a dry run: it changes nothing).
    - If it prints `CHOICE_REQUIRED: harnesses`, show the list of harnesses that are not linked yet (flag the unverified ones). Ask once which to add (multi-select, plus `none`). Then run `python scripts/setup.py --harness <answers>` again for the plan.
-   - If `~/.agents` is a different folder than this clone, the script says `SIDE`: that folder is left alone and this clone is used from where it is (for example `~/ai-orchestration`). On `--apply` it rewrites `~/.agents` paths in skills and instructions and commits that on `local` only. Point out every `retarget` line: those links currently lead somewhere else.
-   - If it says `STOP`, stop and tell the user; do not move or delete anything.
+   - **Skills already on this machine are kept, not replaced.** If `~/.agents` is a different folder than this clone (the script says `STOP`; a Plannotator or `npx skills` install creates one), ask, then rename it to `~/.agents.bak`, clone into `~/.agents` and run setup from there. Also ask before moving any real (not linked) skill folder in a harness, such as `~/.claude/skills/<name>`, into `~/.agents.bak/skills/`. Never delete either.
+   - Setup lists the backup's skills as `PLAN import` and on `--apply` copies them into `library/imported`, committed on the private `local` branch. They stay off until linked (`scripts/link-skill.sh <name>`); say so, and offer to link the ones the user still uses.
 2. **Show the plan** (links to create, files written, branches) and wait for approval.
 3. **Apply.** Run `python scripts/setup.py --harness <answers> --apply` (omit `--harness` when nothing new was chosen). It then:
    - makes `~/.agents` point at this clone (junction on Windows, symlink on macOS/Linux);
@@ -17,5 +17,7 @@ Set up this repository on this machine. Run it inside the clone (normally `~/.ag
    - links this repo's own layer, `.agents/commands` and `.agents/skills`, into its harness folders.
 4. **Report** each line the script printed: what was linked, and every `MANUAL` or `SKIP` with what the user must do by hand. MCP servers are not part of setup; they stay manual (`scripts/mcp-link.py`).
 5. **Verify**: `git branch --show-current` prints `local`, and tell the user to restart the harnesses they linked.
+
+Updates: `git pull` on `main` (or `python scripts/postpull.py`) keeps uncommitted edits by stashing and restoring them. If they clash with the update they stay in `git stash`; tell the user.
 
 Rules: ask before applying; link only the harnesses the user chose; never overwrite an existing real file; do not commit or push.

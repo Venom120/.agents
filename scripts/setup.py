@@ -4,6 +4,9 @@
 Dry run by default; add --apply to change anything. Safe to run again: it asks
 only about harnesses that are not linked yet, and never overwrites a real file.
 
+If an older ~/.agents was renamed to ~/.agents.bak before cloning, the skills in it are
+copied into library/imported on the private `local` branch (the backup is left as it is).
+
 Steps: 1 make ~/.agents point at this clone (junction on Windows, symlink
 elsewhere); 2 enable the git hooks and the private `local` branch (postpull.py);
 3 link skills and commands into the chosen harnesses (sync.py); 4 give each
@@ -12,12 +15,11 @@ layer (.agents/commands, .agents/skills) into its harness folders.
 
 Exit codes: 0 ok, 2 error, 3 harness choice needed (nothing changed).
 """
-import argparse, importlib.util, json, subprocess, sys
+import argparse, importlib.util, json, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import relocate  # noqa: E402
 import sync  # noqa: E402
 
 ROOT, HOME = sync.ROOT, sync.HOME
@@ -36,11 +38,7 @@ def home_link(apply):
     target = HOME / ".agents"
     if target.exists() or target.is_symlink():
         same = target.resolve() == ROOT.resolve()
-        if same:
-            return "OK ~/.agents is this clone"
-        if not ROOT.is_relative_to(HOME):
-            return f"STOP ~/.agents is another folder; put this clone inside your home folder (e.g. ~/ai-orchestration), then rerun"
-        return f"SIDE ~/.agents is another folder and stays as it is; this clone stays at {ROOT}"
+        return "OK ~/.agents is this clone" if same else f"STOP ~/.agents is another folder ({target.resolve()}); rename it to ~/.agents.bak, clone to ~/.agents, then rerun"
     return sync.link_directory(ROOT, target, "~/.agents", apply)
 
 
@@ -58,13 +56,32 @@ def exclude(paths, apply):
         f.write_text("\n".join(have + new) + "\n", encoding="utf-8")
 
 
-def instructions(harness, apply, mcp, side):
+def import_backup(apply):
+    """Copy the skills of a renamed ~/.agents into library/imported, committed on `local`."""
+    old = HOME / ".agents.bak"
+    found = sorted(old.glob("skills/*/SKILL.md")) + sorted(old.glob("library/*/*/SKILL.md"))
+    added = []
+    for skill in (f.parent for f in found):
+        dst = ROOT / "library" / "imported" / skill.name
+        if dst.exists() or skill.name in added:
+            continue
+        if apply:
+            shutil.copytree(skill, dst, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"))
+        added.append(skill.name)
+    if apply and added and git("branch", "--show-current") == "local":
+        who = [] if git("config", "user.email") else ["-c", "user.name=agents-setup", "-c", "user.email=agents-setup@localhost"]
+        git("add", "--", "library/imported")
+        git(*who, "commit", "-qm", "import skills from ~/.agents.bak")
+    return [f"{'IMPORTED' if apply else 'PLAN import'} from ~/.agents.bak into library/imported (off until linked): {', '.join(added)}"] if added else []
+
+
+def instructions(harness, apply, mcp):
     src = ROOT / "AGENTS.md"
     if harness == "claude":  # Claude reads CLAUDE.md, so import the shared file
         f = HOME / ".claude" / "CLAUDE.md"
-        want = f"@~/{side or '.agents'}/AGENTS.md\n"
+        want = "@~/.agents/AGENTS.md\n"
         text = f.read_text(encoding="utf-8") if f.exists() else ""
-        if want.strip() in text:
+        if "@~/.agents/AGENTS.md" in text:
             return "OK claude: ~/.claude/CLAUDE.md imports AGENTS.md"
         if text.strip() in ("", "@~/.agents/CLAUDE.md"):
             if apply:
@@ -74,7 +91,7 @@ def instructions(harness, apply, mcp, side):
         return f"MANUAL claude: {f} has its own text; add the line {want.strip()}"
     if harness == "opencode":
         return f"{harness}: " + mcp.link(src, HOME / ".config" / "opencode" / "AGENTS.md", apply)
-    return f"MANUAL {harness}: add {src} to its global instructions (path not verified)"
+    return f"MANUAL {harness}: add ~/.agents/AGENTS.md to its global instructions (path not verified)"
 
 
 def layer(harness, apply, mcp):
@@ -130,12 +147,8 @@ def main():
         return 2
     if a.apply:
         subprocess.run([sys.executable, str(HERE / "postpull.py"), "--install", "--no-sync"], cwd=ROOT, check=True)
-    side = ROOT.relative_to(HOME).as_posix() if msg.startswith("SIDE") else ""
-    if side:
-        if a.apply:
-            git("config", "agents.relocate", side)
-        moved = relocate.apply(name=side, write=a.apply)
-        print(f"{'RELOCATED' if a.apply else 'PLAN'}: point ~/.agents paths at ~/{side} in {len(moved)} file(s), committed on local only")
+    for line in import_backup(a.apply):
+        print(line)
     cmd = [sys.executable, str(HERE / "sync.py"), "--harness", ",".join(chosen) or "none"] + (["--apply"] if a.apply else [])
     res = subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True)
     lines = [l for l in res.stdout.splitlines() if l.startswith(("LINK", "PLAN", "SKIP", "MANUAL", "ERROR", "Saved", "Refreshed"))]
@@ -146,7 +159,7 @@ def main():
         data["declined"] = sorted(set(declined) | {h for h in detected if h not in chosen})
         sync.choices_path().write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     for h in chosen:
-        print(instructions(h, a.apply, mcp, side))
+        print(instructions(h, a.apply, mcp))
         for line in layer(h, a.apply, mcp):
             print(line)
     print(f"branch: {git('branch', '--show-current')}" + ("" if a.apply else "  (dry run: nothing changed)"))
