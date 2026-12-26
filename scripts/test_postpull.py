@@ -43,6 +43,8 @@ class PostPull(unittest.TestCase):
         shutil.copytree(ROOT / ".githooks", self.other / ".githooks")
         (self.other / "scripts").mkdir()
         shutil.copy2(ROOT / "scripts" / "postpull.py", self.other / "scripts")
+        shutil.copy2(ROOT / "scripts" / "relocate.py", self.other / "scripts")
+        (self.other / ".gitignore").write_text("__pycache__/\n")
         (self.other / "scripts" / "sync.py").write_text("")  # stand-in: nothing to link
         (self.other / "shared.txt").write_text("base\n")
         git(self.other, "add", ".")
@@ -158,6 +160,27 @@ class PostPull(unittest.TestCase):
         git(self.me, "merge", "-q", "side")
         self.assertEqual(self.read("shared.txt"), "unsaved\n")
         self.assertFalse((self.me / "new.txt").exists())
+
+    def test_relocated_paths_survive_a_pull(self):
+        text = "a ~/.agents/x\nb $HOME/.agents\nc <repo>/.agents ~/.agents-backup\nd\ne\nf\n"
+        done_text = text.replace("~/.agents/x", "~/ai-orchestration/x").replace("$HOME/.agents", "$HOME/ai-orchestration")
+        for shared in (False, True):
+            with self.subTest(shared=shared):
+                self.setup_repos(shared)
+                self.publish("AGENTS.md", text)
+                self.assertEqual(self.postpull().returncode, 0)
+                git(self.me, "config", "agents.relocate", "ai-orchestration")
+                self.assertEqual(self.postpull().returncode, 0)
+                self.assertEqual(self.read("AGENTS.md"), done_text)
+                self.publish("AGENTS.md", text + "g ~/.agents/new\n")  # upstream edits a rewritten file
+                done = self.postpull()
+                self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+                self.assertEqual(self.read("AGENTS.md"), done_text + "g ~/ai-orchestration/new\n")
+                self.assertEqual(self.read("private.txt"), "mine\n")
+                self.assertEqual(git(self.me, "status", "--porcelain"), "")
+                head = git(self.me, "rev-parse", "HEAD")
+                self.assertEqual(self.postpull().returncode, 0)
+                self.assertEqual(git(self.me, "rev-parse", "HEAD"), head)  # nothing new, no churn
 
 
 if __name__ == "__main__":

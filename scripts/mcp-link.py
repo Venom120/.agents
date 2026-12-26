@@ -10,7 +10,7 @@ import argparse, json, os, re, shutil, sys
 from pathlib import Path
 
 HOME = Path.home()
-SERVERS = HOME / ".agents/mcp/servers.json"
+SERVERS = Path(__file__).resolve().parents[1] / "mcp/servers.json"
 APP_MANAGED = {"codex": {"node_repl"}}  # installed by the harness app itself: never touched
 
 

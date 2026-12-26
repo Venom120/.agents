@@ -17,6 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import relocate  # noqa: E402
 import sync  # noqa: E402
 
 ROOT, HOME = sync.ROOT, sync.HOME
@@ -35,7 +36,11 @@ def home_link(apply):
     target = HOME / ".agents"
     if target.exists() or target.is_symlink():
         same = target.resolve() == ROOT.resolve()
-        return "OK ~/.agents is this clone" if same else f"STOP ~/.agents is another folder ({target.resolve()}); move it, then rerun"
+        if same:
+            return "OK ~/.agents is this clone"
+        if not ROOT.is_relative_to(HOME):
+            return f"STOP ~/.agents is another folder; put this clone inside your home folder (e.g. ~/ai-orchestration), then rerun"
+        return f"SIDE ~/.agents is another folder and stays as it is; this clone stays at {ROOT}"
     return sync.link_directory(ROOT, target, "~/.agents", apply)
 
 
@@ -53,13 +58,13 @@ def exclude(paths, apply):
         f.write_text("\n".join(have + new) + "\n", encoding="utf-8")
 
 
-def instructions(harness, apply, mcp):
+def instructions(harness, apply, mcp, side):
     src = ROOT / "AGENTS.md"
     if harness == "claude":  # Claude reads CLAUDE.md, so import the shared file
         f = HOME / ".claude" / "CLAUDE.md"
-        want = "@~/.agents/AGENTS.md\n"
+        want = f"@~/{side or '.agents'}/AGENTS.md\n"
         text = f.read_text(encoding="utf-8") if f.exists() else ""
-        if "@~/.agents/AGENTS.md" in text:
+        if want.strip() in text:
             return "OK claude: ~/.claude/CLAUDE.md imports AGENTS.md"
         if text.strip() in ("", "@~/.agents/CLAUDE.md"):
             if apply:
@@ -69,7 +74,7 @@ def instructions(harness, apply, mcp):
         return f"MANUAL claude: {f} has its own text; add the line {want.strip()}"
     if harness == "opencode":
         return f"{harness}: " + mcp.link(src, HOME / ".config" / "opencode" / "AGENTS.md", apply)
-    return f"MANUAL {harness}: add ~/.agents/AGENTS.md to its global instructions (path not verified)"
+    return f"MANUAL {harness}: add {src} to its global instructions (path not verified)"
 
 
 def layer(harness, apply, mcp):
@@ -125,6 +130,12 @@ def main():
         return 2
     if a.apply:
         subprocess.run([sys.executable, str(HERE / "postpull.py"), "--install", "--no-sync"], cwd=ROOT, check=True)
+    side = ROOT.relative_to(HOME).as_posix() if msg.startswith("SIDE") else ""
+    if side:
+        if a.apply:
+            git("config", "agents.relocate", side)
+        moved = relocate.apply(name=side, write=a.apply)
+        print(f"{'RELOCATED' if a.apply else 'PLAN'}: point ~/.agents paths at ~/{side} in {len(moved)} file(s), committed on local only")
     cmd = [sys.executable, str(HERE / "sync.py"), "--harness", ",".join(chosen) or "none"] + (["--apply"] if a.apply else [])
     res = subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True)
     lines = [l for l in res.stdout.splitlines() if l.startswith(("LINK", "PLAN", "SKIP", "MANUAL", "ERROR", "Saved", "Refreshed"))]
@@ -135,7 +146,7 @@ def main():
         data["declined"] = sorted(set(declined) | {h for h in detected if h not in chosen})
         sync.choices_path().write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     for h in chosen:
-        print(instructions(h, a.apply, mcp))
+        print(instructions(h, a.apply, mcp, side))
         for line in layer(h, a.apply, mcp):
             print(line)
     print(f"branch: {git('branch', '--show-current')}" + ("" if a.apply else "  (dry run: nothing changed)"))

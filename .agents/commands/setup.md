@@ -6,7 +6,8 @@ Set up this repository on this machine. Run it inside the clone (normally `~/.ag
 
 1. **Look first.** Run `python scripts/setup.py` (a dry run: it changes nothing).
    - If it prints `CHOICE_REQUIRED: harnesses`, show the list of harnesses that are not linked yet (flag the unverified ones). Ask once which to add (multi-select, plus `none`). Then run `python scripts/setup.py --harness <answers>` again for the plan.
-   - If `~/.agents` is a different folder than this clone, stop and tell the user (the script says `STOP`); do not move or delete it.
+   - If `~/.agents` is a different folder than this clone, the script says `SIDE`: that folder is left alone and this clone is used from where it is (for example `~/ai-orchestration`). On `--apply` it rewrites `~/.agents` paths in skills and instructions and commits that on `local` only. Point out every `retarget` line: those links currently lead somewhere else.
+   - If it says `STOP`, stop and tell the user; do not move or delete anything.
 2. **Show the plan** (links to create, files written, branches) and wait for approval.
 3. **Apply.** Run `python scripts/setup.py --harness <answers> --apply` (omit `--harness` when nothing new was chosen). It then:
    - makes `~/.agents` point at this clone (junction on Windows, symlink on macOS/Linux);

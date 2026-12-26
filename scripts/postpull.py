@@ -19,6 +19,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import relocate  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 GUARD = "AGENTS_POSTPULL"  # our own checkout and merge fire hooks again
 MARK = "refs/agents/synced-main"  # last main commit cherry-picked into local
@@ -76,6 +79,7 @@ def force_local() -> bool:
         if done.returncode != 0:
             say(f"cannot switch to local: {done.stderr.strip()}")
             return False
+    relocate.apply(reverse=True)  # original paths, so main applies cleanly; run() redoes them
     return True
 
 
@@ -151,6 +155,9 @@ def run(skip_submodules: bool, skip_sync: bool) -> int:
             if moved.returncode != 0:
                 say(f"cannot switch to local: {moved.stderr.strip()}")
                 code = 1
+    moved_paths = relocate.apply()  # also after a conflict, so local is never left un-relocated
+    if moved_paths:
+        say(f"pointed {len(moved_paths)} file(s) at ~/{relocate.folder()}")
 
     if git("config", "--bool", "agents.submodules").stdout.strip() == "false":
         skip_submodules = True  # opt out of the download: git config agents.submodules false
