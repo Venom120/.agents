@@ -14,6 +14,8 @@ skills/*/examples/private/
 # Generated canonical copies extracted from nested skill submodules by sync.py
 skills/agent-reach-skill/
 skills/karpathy-guidelines/
+# Installed by `graphify install --platform agents` (see /setup), not tracked
+skills/graphify/
 
 # local secrets and runtime data
 .env

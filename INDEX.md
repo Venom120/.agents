@@ -13,7 +13,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] Run `scripts/inventory.py` and inspect broken links or duplicates.
 - [ ] Restart the selected desktop agents.
 
-## Skills (125)
+## Skills (126)
 
 - [ ] `afk` — `skills\afk`
 - [ ] `agent-reach-skill` — `skills\agent-reach-skill`
@@ -58,6 +58,7 @@ adding a skill, command, or mod so the laptop agent can see the current set.
 - [ ] `find-skills` — `skills\find-skills`
 - [ ] `frontend-ui-engineering` — `skills\frontend-ui-engineering`
 - [ ] `git-workflow-and-versioning` — `skills\git-workflow-and-versioning`
+- [ ] `graphify` — `skills\graphify`
 - [ ] `grill-me` — `skills\grill-me`
 - [ ] `grill-with-docs` — `skills\grill-with-docs`
 - [ ] `grilling` — `skills\grilling`

@@ -15,8 +15,11 @@ Set up this repository on this machine. Run it inside the clone (normally `~/.ag
    - links every global skill, the shared commands and the Claude mods into each chosen harness;
    - gives each harness the global instructions, `~/.agents/AGENTS.md` (Claude imports it from `~/.claude/CLAUDE.md`; a harness whose own file already has text is left alone and you get the line to add);
    - links this repo's own layer, `.agents/commands` and `.agents/skills`, into its harness folders.
-4. **Report** each line the script printed: what was linked, and every `MANUAL` or `SKIP` with what the user must do by hand. MCP servers are not part of setup; they stay manual (`scripts/mcp-link.py`).
-5. **Verify**: `git branch --show-current` prints `local`, and tell the user to restart the harnesses they linked.
+4. **Tools the skills call.** Only after step 3, because these installers write into `~/.agents`. Check each with `--version`; for a missing one, ask, then install:
+   - **plannotator** (plan and code review): follow https://github.com/backnotprop/plannotator.
+   - **graphify** (the `/graphify` skill; package `graphifyy`, double y): `uv tool install graphifyy`, then `graphify install --platform agents` to put the skill in `~/.agents/skills/graphify`, then `python scripts/sync.py --apply` to link it into the chosen harnesses. Needs `uv` (https://docs.astral.sh/uv).
+5. **Report** each line the script printed: what was linked, and every `MANUAL` or `SKIP` with what the user must do by hand. MCP servers are not part of setup; they stay manual (`scripts/mcp-link.py`).
+6. **Verify**: `git branch --show-current` prints `local`, and tell the user to restart the harnesses they linked.
 
 Updates: `git pull` on `main` (or `python scripts/postpull.py`) keeps uncommitted edits by stashing and restoring them. If they clash with the update they stay in `git stash`; tell the user.
 
