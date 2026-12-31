@@ -23,3 +23,4 @@
 | Soft delete + audit for destructive actions | Recoverable, accountable |
 | Errors logged once, by one global handler | No duplicate noise |
 | Spec-Kit before any code (EGM for large blast radius) | Approved spec first |
+| `models/` is the only schema source; only the startup `migrate` module runs DDL; only repositories query | Fresh and upgraded databases cannot drift |

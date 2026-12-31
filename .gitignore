@@ -16,6 +16,7 @@ skills/agent-reach-skill/
 skills/karpathy-guidelines/
 # Installed by `graphify install --platform agents` (see /setup), not tracked
 skills/graphify/
+__pycache__
 
 # local secrets and runtime data
 .env

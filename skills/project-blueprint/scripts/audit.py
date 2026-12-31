@@ -88,7 +88,7 @@ def module_of(repo: Path, files):
         elif server & set(stack) or names & {"requirements.txt", "req.txt", "pyproject.toml", "go.mod", "pom.xml", "build.gradle", "Cargo.toml", "composer.json", "Gemfile"} \
                 or any(re.search(r"\.(py|go|java|rb|php|rs|cs)$", x) for x in fs):
             kind = "backend"
-        elif any("nginx" in x.lower() for x in fs):
+        elif any("nginx" in x.lower() and not x.lower().endswith(".md") for x in fs):
             kind = "gateway"
         out.append({"name": name, "kind": kind, "stack": stack, "files": len(fs),
                     "has_readme": any(Path(x).name.lower() == "readme.md" and x.count("/") == 1 for x in fs)})
@@ -177,6 +177,54 @@ def detect_capabilities(repo: Path, mods, files, dirs):
     }
 
 
+def database_checks(repo: Path, files):
+    """Rules section 11. Text heuristics: they point at files to read, they do not prove a bug."""
+    code_rx = re.compile(r"\.(py|ts|js|go|java|rb|php|cs)$", re.I)
+    driver_rx = re.compile(r"\b(sqlalchemy|sqlmodel|mysql\.connector|psycopg2?|asyncpg|sqlite3|pymysql|pymongo|mongoose|sequelize|typeorm|prisma|knex|drizzle)\b")
+    ddl_rx = re.compile(r"\b(CREATE|ALTER|DROP)\s+TABLE\b")
+    sql_rx = re.compile(r"\bSELECT\s[\s\S]{1,400}?\sFROM\s|\bINSERT\s+(IGNORE\s+)?INTO\s|\bUPDATE\s+\w+\s+SET\s|\bDELETE\s+FROM\s")
+    skip_rx = re.compile(r"(^|/)(tests?|__tests__|scripts)/|(^|/)test_[^/]*$|\.(test|spec)\.\w+$")
+    has_db, ddl, sql, dumps, migrate = False, [], [], [], []
+    for f in files:
+        is_sql = f.lower().endswith(".sql")
+        if not (is_sql or code_rx.search(f)) or skip_rx.search(f):
+            continue
+        try:
+            raw = (repo / f).read_bytes()
+        except OSError:
+            continue
+        # Windows mysqldump redirects are UTF-16
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="ignore")
+        if is_sql:
+            found = [w for w, rx in (("tables", r"CREATE TABLE"), ("data rows", r"(?m)^INSERT INTO")) if re.search(rx, text)]
+            if found and "migrations/" not in f:
+                has_db = True
+                dumps.append(f"{f} ({' + '.join(found)})")
+            continue
+        is_migrate = re.search(r"migrat", f, re.I) is not None
+        if is_migrate:
+            migrate.append(f)
+        if driver_rx.search(text):
+            has_db = True
+        if ddl_rx.search(text) and not is_migrate and not re.search(r"(^|/)(models|entities)/", f):
+            ddl.append(f)
+        if sql_rx.search(text) and not is_migrate and not re.search(r"(^|/)(repositories|repos)/", f):
+            sql.append(f)
+    if not has_db:
+        return []
+
+    def row(cid, label, ok, why, examples, bad="DIFFERENT"):
+        # every offender is listed: a truncated list hides work
+        return {"id": cid, "label": label, "status": "OK" if ok else bad, "why": why, "examples": examples}
+
+    return [
+        row("db.migrate", "migrate module", bool(migrate), "the only place that changes the schema", migrate, "MISSING"),
+        row("db.ddl", "DDL only in migrate / models", not ddl, "one schema source", ddl),
+        row("db.sql", "SQL only in repositories", not sql, "only repositories query", sql),
+        row("db.dump", "no SQL dump as schema or data in git", not dumps, "drifts from models; data rows may hold personal data", dumps),
+    ]
+
+
 def docker_checks(repo: Path, mods, files, caps):
     """Dockerfile + env files per module, compose in root, and no env values inside compose."""
     if not caps["has_docker"]:
@@ -195,8 +243,8 @@ def docker_checks(repo: Path, mods, files, caps):
         if m["kind"] in ("frontend", "backend"):
             top = {x.split("/")[1] for x in fileset if x.startswith(n + "/") and x.count("/") == 1}
             has_example = any(re.match(r"^\.env[.-]example$", t) for t in top)
-            has_server = any(re.match(r"^\.env\.server([.-]example)?$", t) for t in top)
-            add(f"env.{n}", f"{n}/.env example + .env.server (or its example)", has_example and has_server,
+            has_server = any(re.match(r"^(\.server\.env|\.env\.server)([.-]example)?$", t) for t in top)
+            add(f"env.{n}", f"{n}/.env.example + .server.env (or its example)", has_example and has_server,
                 "env values live in env files, never in compose")
         if m["kind"] == "frontend":
             add(f"docker.server.{n}", f"{n}/server.Dockerfile (bundle build for the server)", f"{n}/server.Dockerfile" in fileset,
@@ -242,6 +290,9 @@ def run(repo: Path, out: Path):
             results.append({"id": "readme." + m["name"], "label": f"README in {m['name']}/", "status": "MISSING",
                             "why": "each module documents itself", "examples": []})
     results += docker_checks(repo, mods, files, caps)
+    db = database_checks(repo, files)
+    caps["has_database"] = bool(db)
+    results += db
     out.mkdir(parents=True, exist_ok=True)
     count = lambda s: sum(r["status"] == s for r in results)
     audit = {"repo": str(repo), "capabilities": caps, "modules": mods, "checks": results,
@@ -301,7 +352,7 @@ def target_diagram(mods, dirs, caps):
             parts = [("repo", (f"{repos}/", "only DB access")), ("svc", (f"{services}/", "business rules")),
                      ("routes", (route_lbl, route_sub)),
                      ("dto", (f"{dto}/<domain>/<Endpoint>", "MessageResponse | ErrorResponse"))]
-            files_ = ["Dockerfile", ".env.example", ".env.server.example", "README.md"] if caps["has_docker"] else ["README.md"]
+            files_ = ["Dockerfile", ".env.example", ".server.env.example", "README.md"] if caps["has_docker"] else ["README.md"]
             links += [f"  db <-->|rows| {g}_repo", f"  {g}_repo <-->|DTO| {g}_svc", f"  {g}_svc <-->|DTO| {g}_routes",
                       f"  {g}_svc --> {g}_dto", f"  {g}_routes --> {g}_dto"]
         elif kind == "frontend":
@@ -314,7 +365,7 @@ def target_diagram(mods, dirs, caps):
                 api_lines = (f"{api}/<role>/", f"{api}/shared/") if caps["has_rbac"] else (f"{api}/",)
                 parts += [("api", api_lines), ("mock", (f"{mock}/<domain>", "typed with the DTO"))]
                 links += [f"  {g}_page --> {g}_api", f"  {g}_api <-->|DTO if mock flag| {g}_mock"]
-            files_ = (["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".env.server.example", "README.md"]
+            files_ = (["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".server.env.example", "README.md"]
                       if caps["has_docker"] else ["README.md"])
         else:
             parts, files_ = [], ["Dockerfile", "nginx.conf", "security-headers.conf"]

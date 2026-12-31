@@ -143,7 +143,9 @@ Replace the harness list with the user's answer. The sync is idempotent:
 - Claude, OpenCode and every other per-skill harness receive one link per skill;
 - Codex reads the shared source directly;
 - Antigravity receives a whole-folder link;
-- shared commands are linked for Claude and OpenCode;
+- shared commands are linked for Claude and OpenCode; Antigravity has no
+  commands folder, so each command becomes a pointer skill under
+  `~/.gemini/antigravity-cli/skills/<name>/SKILL.md`;
 - every tracked mod under `mods/<name>` is linked to Claude's
   `~/.claude/mods/<name>` as a complete directory;
 - existing real directories are never overwritten.
