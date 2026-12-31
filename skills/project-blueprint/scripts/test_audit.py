@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as d:
     target = md.split("## Target structure")[1].split("## Checklist")[0]
     groups = {g.split("/")[0].split('"')[1]: g.split("\n  end")[0] for g in target.split("subgraph ")[1:]}
     for name in ("Backend", "Frontend"):  # each module keeps its own docker/env files inside its group
-        for item in ("Dockerfile", ".env.example", ".server.env.example", "README.md"):
+        for item in ("Dockerfile", ".env.example", ".env.server.example", "README.md"):
             assert item in groups[name], (name, item)
     assert "server.Dockerfile" in groups["Frontend"] and "server.Dockerfile" not in groups["Backend"]
     current = md.split("## Target structure")[0]

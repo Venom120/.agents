@@ -244,7 +244,7 @@ def docker_checks(repo: Path, mods, files, caps):
             top = {x.split("/")[1] for x in fileset if x.startswith(n + "/") and x.count("/") == 1}
             has_example = any(re.match(r"^\.env[.-]example$", t) for t in top)
             has_server = any(re.match(r"^(\.server\.env|\.env\.server)([.-]example)?$", t) for t in top)
-            add(f"env.{n}", f"{n}/.env.example + .server.env (or its example)", has_example and has_server,
+            add(f"env.{n}", f"{n}/.env.example + .env.server (or its example)", has_example and has_server,
                 "env values live in env files, never in compose")
         if m["kind"] == "frontend":
             add(f"docker.server.{n}", f"{n}/server.Dockerfile (bundle build for the server)", f"{n}/server.Dockerfile" in fileset,
@@ -352,7 +352,7 @@ def target_diagram(mods, dirs, caps):
             parts = [("repo", (f"{repos}/", "only DB access")), ("svc", (f"{services}/", "business rules")),
                      ("routes", (route_lbl, route_sub)),
                      ("dto", (f"{dto}/<domain>/<Endpoint>", "MessageResponse | ErrorResponse"))]
-            files_ = ["Dockerfile", ".env.example", ".server.env.example", "README.md"] if caps["has_docker"] else ["README.md"]
+            files_ = ["Dockerfile", ".env.example", ".env.server.example", "README.md"] if caps["has_docker"] else ["README.md"]
             links += [f"  db <-->|rows| {g}_repo", f"  {g}_repo <-->|DTO| {g}_svc", f"  {g}_svc <-->|DTO| {g}_routes",
                       f"  {g}_svc --> {g}_dto", f"  {g}_routes --> {g}_dto"]
         elif kind == "frontend":
@@ -365,7 +365,7 @@ def target_diagram(mods, dirs, caps):
                 api_lines = (f"{api}/<role>/", f"{api}/shared/") if caps["has_rbac"] else (f"{api}/",)
                 parts += [("api", api_lines), ("mock", (f"{mock}/<domain>", "typed with the DTO"))]
                 links += [f"  {g}_page --> {g}_api", f"  {g}_api <-->|DTO if mock flag| {g}_mock"]
-            files_ = (["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".server.env.example", "README.md"]
+            files_ = (["Dockerfile", "server.Dockerfile (built bundle)", ".env.example", ".env.server.example", "README.md"]
                       if caps["has_docker"] else ["README.md"])
         else:
             parts, files_ = [], ["Dockerfile", "nginx.conf", "security-headers.conf"]

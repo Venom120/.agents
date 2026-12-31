@@ -52,10 +52,10 @@ See `validate-and-tests.md`: scoped tests while iterating, full suite once per b
 - **Local vs server is decided by compose, not by the image:**
   - `docker-compose.yml` (dev): bind mounts (`./Backend:/app`), `command:` override with reload, host ports.
   - `docker-compose-server.yml`: no bind mounts, no reload, builds `server.Dockerfile` where it exists, only the gateway publishes a port.
-- **Env values come from env files, not from compose.** Every service loads its module's file with `env_file` (`<Module>/.env` for dev, `<Module>/.server.env` for server, `<Module>/.db.env` / `<Module>/.db.server.env` for database containers). Build args are `${VAR}` references resolved with `--env-file <Module>/.server.env`, never literals.
+- **Env values come from env files, not from compose.** Every service loads its module's file with `env_file` (`<Module>/.env` for dev, `<Module>/.env.server` for server, `<Module>/.db.env` / `<Module>/.db.server.env` for database containers). Build args are `${VAR}` references resolved with `--env-file <Module>/.env.server`, never literals.
   - **Allowed in compose `environment:`:** only a container / service name used as a host (`DB_HOST: db`, `REDIS_HOST: redis`), so Docker DNS wins over a `localhost` left in the env file.
   - **Never in compose:** an IP address, a full URL (a DB URL such as `postgresql://user:pass@host/db`, an API URL), a password, a key, a token. These live in the env file.
-- Each module has `.env.example` and `.server.env.example` (and `.db.env.example` / `.db.server.env.example` where a DB container is used). Real `*.env` / `.env` files are gitignored; only `*.example` templates are committed. Server env files are created by hand on the server.
+- Each module has `.env.example` and `.env.server.example` (and `.db.env.example` / `.db.server.env.example` where a DB container is used). Real `*.env` / `.env` files are gitignored; only `*.example` templates are committed. Server env files are created by hand on the server.
 - `post-receive` git hook: sync code on push, build; production restart stays a manual, confirmed step. It must not delete server-only env files.
 - nginx is the single gateway; security headers in one include file, included again in any `location` that adds a header.
 

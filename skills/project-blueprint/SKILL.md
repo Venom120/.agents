@@ -46,7 +46,7 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 1. **Audit.** Run `python <skill>/scripts/audit.py <repo>`. It detects the project's real capabilities (`has_backend`, `has_frontend`, `has_api_calls`, `has_rbac`, `has_docker`, `has_env`, `has_paas_deploy`) and writes `<repo>/.blueprint/audit.json` and `<repo>/.blueprint/blueprint.md`. Show the detected capabilities and checklist (`OK` / `MISSING` / `DIFFERENT` / `N/A`).
 2. **Confirm scope & optional infra with the user (before Research/Plannotator).** Ask the user explicitly (with recommended options first) which modules are in scope and whether to skip or add unconfigured items:
    - If `has_docker` is false: ask whether to skip Docker/Compose/nginx or set them up (recommend skipping when `has_paas_deploy` is true).
-   - If `has_env` is false: ask whether to skip `.env.example` / `.server.env.example` or add them (recommend skipping when no env vars are used).
+   - If `has_env` is false: ask whether to skip `.env.example` / `.env.server.example` or add them (recommend skipping when no env vars are used).
    - Confirm which project-specific improvements (e.g. `README.md`, `ThemeProvider`/`ThemeToggle`, `docs/`, tests) the user actually wants. Wait for user approval.
 3. **Research.** Read the code the audit points to (use `graphify` if installed). Trace the real data/component flow for the approved scope only. If the project has a database, also check it against `reference/rules.md` section 11 and report each violation and schema defect with `file:line`, what breaks, and the suggested fix, most severe first. The `db.*` rows of the audit only say where to look: also read what runs at startup (deletes, backfills, concurrent workers), build the database from nothing on paper (does `migrate` alone create every table?), and follow each delete and status change to its dependent rows. While reading, report missing authentication or permission checks on the routes too, even though they are not a database rule.
    - **Asked only to find bugs** (or nobody can answer): skip the step 2 questions, take the whole area asked about as scope, write under the folder given (`audit.py --out`), report, and stop before Plannotator. Write findings to `<repo>/.blueprint/research.md` (short: flow, gaps, risks).
@@ -61,7 +61,7 @@ For a new project (Mode A) the repo may not exist yet: do this check after the t
 - `reference/flow.md`: data-flow diagrams (backend and frontend).
 - `reference/validate-and-tests.md`: validator order, fixtures vs bulk mock, test cadence.
 - `reference/adr-catalog.md`: reusable architectural decisions with one-line why.
-- `templates/`: `api/`, `dto/`, `mock/`, `theme/` (palette + context + toggle); `modules/<backend|frontend|nginx>/` (Dockerfile, server.Dockerfile where needed, `.env.example`, `.server.env.example`, `.db.env.example`, `.db.server.env.example`); `root/` (docker-compose.yml, docker-compose-server.yml, post-receive); `MODULE_README.md`.
+- `templates/`: `api/`, `dto/`, `mock/`, `theme/` (palette + context + toggle); `modules/<backend|frontend|nginx>/` (Dockerfile, server.Dockerfile where needed, `.env.example`, `.env.server.example`, `.db.env.example`, `.db.server.env.example`); `root/` (docker-compose.yml, docker-compose-server.yml, post-receive); `MODULE_README.md`.
 - `scripts/audit.py`: stdlib-only auditor and `blueprint.md` generator (`scripts/test_audit.py` checks it).
 
 ## Learn
